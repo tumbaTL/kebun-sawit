@@ -1092,7 +1092,7 @@
         </div>
     </aside>
 
-    <main class="main">
+    <main class="main">         
 
         <header class="topbar">
 

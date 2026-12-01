@@ -1452,7 +1452,7 @@
 
                 <div class="page-title">
 
-                    Dashboard Pemilik
+                    Sihombing Group
 
                 </div>
 

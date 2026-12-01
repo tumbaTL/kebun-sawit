@@ -1590,7 +1590,7 @@
         }
     </style>
 
-<link rel="stylesheet" href="{{ asset('css/staff-background.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/staff-background.css') }}">
 
 </head>
 
@@ -1828,19 +1828,7 @@
                     </div>
                 @endif
 
-                <!-- PAGE HEADING -->
 
-                <div class="page-heading">
-
-                    <h1>Input Pekerjaan</h1>
-
-                    <p>
-
-                        Kelola dan buat tugas pekerjaan untuk anggota tim.
-
-                    </p>
-
-                </div>
 
                 <!-- =================================================
 
@@ -2132,14 +2120,6 @@
                         </div>
 
                         <div class="table-tools">
-
-                            <button type="button" class="table-btn">
-
-                                <i data-lucide="list-filter"></i>
-
-                                <span>Filter</span>
-
-                            </button>
 
                             <button type="button" class="table-btn" onclick="exportTasksCsv()">
 
