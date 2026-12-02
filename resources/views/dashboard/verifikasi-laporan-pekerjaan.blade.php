@@ -140,7 +140,7 @@
         }
 
         .topbar {
-            height: 68px;
+            height: 62px;
             background: #fff;
             border-bottom: 1px solid #d9ded9;
             display: flex;
@@ -152,8 +152,10 @@
 
         .top-brand {
             color: #086b22;
-            font-size: 17px;
-            font-weight: 700
+            font-size: 18px;
+            font-weight: 700;
+            margin-left: -3px;
+            transform: translateY(0px);
         }
 
         .top-user {
@@ -598,7 +600,7 @@
         <aside class="sidebar">
             <div class="brand">
                 <div class="brand-name">Sihombing Group</div>
-                <div class="brand-subtitle">Dashboard</div>
+                <div class="brand-subtitle">Verifikasi Laporan</div>
             </div>
             <nav class="menu">
                 <a href="{{ $dashboardRoute }}"
@@ -645,15 +647,8 @@
         <main class="main">
             <header class="topbar">
                 <div class="top-brand">Verifikasi Laporan Pekerjaan</div>
-                <div class="top-user">{{ auth()->user()->name }} · Staf Kebun</div>
             </header>
             <section class="content">
-                <div class="heading">
-                    <div>
-                        <h1>Verifikasi Laporan Pekerjaan</h1>
-                        <p>Periksa catatan dan dokumentasi dari pekerja sebelum menyetujui atau menolak laporan.</p>
-                    </div>
-                </div>
 
                 @if (session('success'))
                 <div class="alert success">{{ session('success') }}</div> @endif
