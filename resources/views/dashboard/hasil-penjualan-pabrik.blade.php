@@ -639,46 +639,46 @@
             }
         }
 
+        
+/* HEADER HALAMAN — disamakan dengan Laporan Penjualan */
+.main {
+    padding: 24px 22px 38px;
+}
 
-        /* HEADER HALAMAN — disamakan dengan Laporan Penjualan */
-        .main {
-            padding: 24px 22px 38px;
-        }
+.topbar {
+    width: auto;
+    min-height: 62px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 0 28px;
+    margin: -24px -22px 24px;
+    background: #ffffff;
+    border-bottom: 1px solid #d9ded9;
+}
 
-        .topbar {
-            width: auto;
-            min-height: 62px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 15px;
-            padding: 0 28px;
-            margin: -24px -22px 24px;
-            background: #ffffff;
-            border-bottom: 1px solid #d9ded9;
-        }
+.topbar h1 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 800;
+    color: #08752a;
+    line-height: 1.5;
+    margin-left: -3px;
+}
 
-        .topbar h1 {
-            margin: 0;
-            font-size: 18px;
-            font-weight: 800;
-            color: #08752a;
-            line-height: 1.5;
-            margin-left: -3px;
-        }
+.top-user {
+    font-size: 12px;
+    color: #667066;
+    white-space: nowrap;
+}
 
-        .top-user {
-            font-size: 12px;
-            color: #667066;
-            white-space: nowrap;
-        }
-
-        .page-description {
-            color: #6b746b;
-            font-size: 12px;
-            margin: 5px 0 0;
-            line-height: 1.5;
-        }
+.page-description {
+    color: #6b746b;
+    font-size: 12px;
+    margin: 5px 0 0;
+    line-height: 1.5;
+}
 
 
         .page-description {
