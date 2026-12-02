@@ -639,44 +639,47 @@
             }
         }
 
-        /* HEADER HALAMAN — diseragamkan dengan halaman dashboard lainnya */
+
+        /* HEADER HALAMAN — disamakan dengan Laporan Penjualan */
         .main {
-            padding: 0 22px 38px;
+            padding: 24px 22px 38px;
         }
 
         .topbar {
-            width: calc(100% + 44px);
+            width: auto;
             min-height: 62px;
-            height: 62px;
-            margin: 0 -22px 18px;
-            padding: 0 28px;
             display: flex;
-            flex-direction: row;
             align-items: center;
             justify-content: space-between;
-            gap: 16px;
-            background: #fff;
+            gap: 15px;
+            padding: 0 28px;
+            margin: -24px -22px 24px;
+            background: #ffffff;
             border-bottom: 1px solid #d9ded9;
-            box-sizing: border-box;
         }
 
         .topbar h1 {
             margin: 0;
+            font-size: 18px;
+            font-weight: 800;
             color: #08752a;
-            font-family: 'Poppins', sans-serif;
-            font-size: 19.5px;
-            font-weight: 700;
-            line-height: 1.2;
-            transform: translate(0.3px, 0);
+            line-height: 1.5;
+            margin-left: -3px;
         }
 
         .top-user {
-            color: #667066;
-            font-family: 'Poppins', sans-serif;
             font-size: 12px;
-            font-weight: 400;
+            color: #667066;
             white-space: nowrap;
         }
+
+        .page-description {
+            color: #6b746b;
+            font-size: 12px;
+            margin: 5px 0 0;
+            line-height: 1.5;
+        }
+
 
         .page-description {
             margin: 0 0 22px;
