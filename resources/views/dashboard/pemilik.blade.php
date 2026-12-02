@@ -271,7 +271,7 @@
 
         .topbar {
 
-            height: 45px;
+            height: 63px;
 
             background: #ffffff;
 
@@ -291,9 +291,15 @@
 
             color: #086b22;
 
-            font-size: 11.5px;
+            font-size: 18px;
 
-            font-weight: 600;
+            font-weight: 700;
+
+            line-height: 1.15;
+
+            letter-spacing: -0.4px;
+
+            margin-left: 6px;
 
         }
 
@@ -1452,7 +1458,7 @@
 
                 <div class="page-title">
 
-                    Sihombing Group
+                    Dashboard
 
                 </div>
 
