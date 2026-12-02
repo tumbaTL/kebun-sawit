@@ -144,14 +144,20 @@
         }
 
         .topbar {
-            height: 54px;
+            height: 52px;
             background: #fff;
             border-bottom: 1px solid #d8e0d5;
             display: flex;
             align-items: center;
-            justify-content: flex-end;
-            padding: 0 17px 0 25px;
-            gap: 16px;
+            justify-content: space-between;
+            padding: 0 22px;
+        }
+
+        .topbar-title {
+            font-size: 13px;
+            font-weight: 700;
+            color: #126524;
+            white-space: nowrap;
         }
 
         .topbar-right {
@@ -646,12 +652,15 @@
 
     <main class="main">
         <header class="topbar">
+            <div class="topbar-title">Kirim Laporan Pekerjaan</div>
+
             <div class="topbar-right">
                 <label class="search-top">
                     <i data-lucide="search"></i>
                     <input type="search" id="search-history" placeholder="Search tasks...">
                 </label>
                 <i data-lucide="bell" title="Notifikasi"></i>
+                <i data-lucide="settings" title="Pengaturan"></i>
                 <div class="avatar"><i data-lucide="user-round"></i></div>
             </div>
         </header>
@@ -669,8 +678,6 @@
                     </ul>
                 </div>
             @endif
-
-            <h1 class="page-title">Kirim Laporan Pekerjaan</h1>
 
             <div class="page-layout">
                 <section class="panel form-panel">
