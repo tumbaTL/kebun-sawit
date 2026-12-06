@@ -137,29 +137,40 @@
             min-height: 100vh
         }
 
+        /* HEADER UTAMA — diseragamkan dengan halaman dashboard lainnya */
         .topbar {
+            width: auto;
+            min-height: 62px;
             display: flex;
             align-items: center;
             justify-content: space-between;
             gap: 15px;
-            margin-bottom: 24px
+            padding: 0 28px;
+            margin: -24px -22px 24px;
+            background: #ffffff;
+            border-bottom: 1px solid #d9ded9;
         }
 
         .topbar h1 {
-            font-size: 19px;
-            color: #08752a
+            margin: 0;
+            font-size: 18px;
+            font-weight: 800;
+            color: #08752a;
+            line-height: 1.5;
+            margin-left: -3px;
         }
 
         .top-user {
             font-size: 12px;
-            color: #667066
+            color: #667066;
+            white-space: nowrap;
         }
 
         .page-description {
             color: #6b746b;
             font-size: 12px;
-            margin-top: 6px;
-            line-height: 1.5
+            margin: 5px 0 0;
+            line-height: 1.5;
         }
 
         .alert {
@@ -515,7 +526,11 @@
 
             .topbar {
                 align-items: flex-start;
-                flex-direction: column
+                flex-direction: column;
+                justify-content: center;
+                min-height: 90px;
+                padding: 14px 18px;
+                margin: -15px -12px 20px;
             }
 
             .top-user {
@@ -815,9 +830,7 @@
             <header class="topbar">
                 <div>
                     <h1>Laporan Penjualan</h1>
-                    <p class="page-description">Catat hasil penjualan TBS ke pabrik dan pantau nilai penjualannya.</p>
                 </div>
-                <div class="top-user">{{ auth()->user()->name }} · Staf Kebun</div>
             </header>
 
             @if (session('success'))
@@ -838,7 +851,7 @@
                     </div>
                 </article>
                 <article class="summary-card">
-                    <div class="summary-label">Total Berat TBS(Kg)</div> 
+                    <div class="summary-label">Total Berat TBS(Kg)</div>
                     <div class="summary-value">
                         <span data-count-up="{{ (float) $totalTons }}"
                             data-count-decimals="0">{{ number_format($totalTons, 0, ',', '.') }}</span>
@@ -890,7 +903,7 @@
                                     <option value="Lunas" {{ old('status') === 'Lunas' ? 'selected' : '' }}>Lunas</option>
                                 </select></div>
                             <div class="field"><label>Perkiraan total penjualan</label>
-                                <div class="period-preview" id="totalPreview">Rp 0</div> 
+                                <div class="period-preview" id="totalPreview">Rp 0</div>
                                 <div class="help">Otomatis dihitung: berat (kg) × harga per kg.</div>
                             </div>
                             <div class="field full"><label for="notes">Catatan (opsional)</label><textarea id="notes"
@@ -913,9 +926,6 @@
                                 <option value="all" {{ $selectedMonth === 'all' ? 'selected' : '' }}>Semua Periode
                                 </option>@foreach ($monthOptions as $monthOption)
                                 <option value="{{ $monthOption['value'] }}" {{ $selectedMonth === $monthOption['value'] ? 'selected' : '' }}>{{ $monthOption['label'] }}</option>@endforeach
-                            </select>
-                            <button class="btn secondary" type="submit">Filter</button>
-                        </form>
                         <input id="searchSalesStaff" class="search-input" type="search"
                             placeholder="Cari pabrik atau petugas..." aria-label="Cari laporan">
                     </div>

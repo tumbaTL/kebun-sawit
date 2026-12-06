@@ -1697,7 +1697,7 @@
 
                 <div class="top-brand">
 
-                    Sihombing Group
+                    Data Pohon & Lokasi
 
                 </div>
 
@@ -1772,36 +1772,6 @@
                         </ul>
                     </div>
                 @endif
-
-                <!-- PAGE TITLE -->
-
-                <div class="page-heading">
-
-                    <div class="heading-left">
-
-                        <h1>
-
-                            Data Pohon & Lokasi
-
-                        </h1>
-
-                        <p>
-
-                            Kelola inventaris pohon sawit dan pantau kondisi setiap blok secara real-time.
-
-                        </p>
-
-                    </div>
-
-                    <button class="export-btn" onclick="exportCSV()">
-
-                        <i data-lucide="download"></i>
-
-                        Ekspor CSV
-
-                    </button>
-
-                </div>
 
                 <!-- =========================
 
@@ -1899,6 +1869,10 @@
                                 <button type="button" class="btn btn-danger"
                                     onclick="alert('Fitur hapus belum dihubungkan ke database. Tidak ada data yang dihapus.');">
                                     Hapus
+                                <button type="button" class="export-btn" onclick="exportCSV()">
+                                    <i data-lucide="download"></i>
+                                    Ekspor CSV
+                                </button>
                                 </button>
                             </div>
                         </form>
@@ -2116,7 +2090,8 @@
 
                         <div class="pagination">
                             @if ($trees->onFirstPage())
-                                <span class="page-btn disabled" aria-label="Halaman sebelumnya"><i data-lucide="chevron-left"></i></span>
+                                <span class="page-btn disabled" aria-label="Halaman sebelumnya"><i
+                                        data-lucide="chevron-left"></i></span>
                             @else
                                 <a class="page-btn" href="{{ $trees->previousPageUrl() }}" aria-label="Halaman sebelumnya"
                                     style="text-decoration: none;"><i data-lucide="chevron-left"></i></a>
@@ -2140,7 +2115,8 @@
                                 @if ($page === $current)
                                     <span class="page-btn active">{{ $page }}</span>
                                 @else
-                                    <a class="page-btn" href="{{ $trees->url($page) }}" style="text-decoration: none;">{{ $page }}</a>
+                                    <a class="page-btn" href="{{ $trees->url($page) }}"
+                                        style="text-decoration: none;">{{ $page }}</a>
                                 @endif
                             @endfor
 
@@ -2148,14 +2124,16 @@
                                 @if ($end < $last - 1)
                                     <span style="padding: 0 3px;">...</span>
                                 @endif
-                                <a class="page-btn" href="{{ $trees->url($last) }}" style="text-decoration: none;">{{ $last }}</a>
+                                <a class="page-btn" href="{{ $trees->url($last) }}"
+                                    style="text-decoration: none;">{{ $last }}</a>
                             @endif
 
                             @if ($trees->hasMorePages())
                                 <a class="page-btn" href="{{ $trees->nextPageUrl() }}" aria-label="Halaman berikutnya"
                                     style="text-decoration: none;"><i data-lucide="chevron-right"></i></a>
                             @else
-                                <span class="page-btn disabled" aria-label="Halaman berikutnya"><i data-lucide="chevron-right"></i></span>
+                                <span class="page-btn disabled" aria-label="Halaman berikutnya"><i
+                                        data-lucide="chevron-right"></i></span>
                             @endif
                         </div>
                     </div>

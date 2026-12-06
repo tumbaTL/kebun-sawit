@@ -206,23 +206,26 @@
         }
 
         .topbar {
-
-            height: 42px;
-
+            height: 52px;
             background: #fff;
-
             border-bottom: 1px solid var(--border);
-
             display: flex;
-
-            justify-content: flex-end;
-
             align-items: center;
+            justify-content: space-between;
+            padding: 0 22px;
+        }
 
-            gap: 17px;
+        .topbar-title {
+            font-size: 13px;
+            font-weight: 700;
+            color: #126524;
+            white-space: nowrap;
+        }
 
-            padding: 0 15px;
-
+        .topbar-right {
+            display: flex;
+            align-items: center;
+            gap: 15px;
         }
 
 
@@ -308,13 +311,9 @@
 
 
         .content {
-
-            padding: 38px 20px 35px 21px;
-
+            padding: 24px 20px 35px;
             max-width: 1200px;
-
             margin: 0 auto;
-
         }
 
 
@@ -1092,45 +1091,30 @@
         </div>
     </aside>
 
-    <main class="main">
+    <main class="main">         
 
         <header class="topbar">
+            <div class="topbar-title">Arahan Tugas</div>
 
-            <label class="search-top">
+            <div class="topbar-right">
+                <label class="search-top">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="topSearch" placeholder="Search tasks...">
+                </label>
 
-                <i class="fa-solid fa-magnifying-glass"></i>
+                <i class="fa-regular fa-bell top-icon" title="Notifikasi"></i>
+                <i class="fa-solid fa-gear top-icon" title="Pengaturan"></i>
 
-                <input type="text" id="topSearch" placeholder="Search tasks...">
-
-            </label>
-
-
-
-            <i class="fa-regular fa-bell top-icon" title="Notifikasi"></i>
-
-            <i class="fa-solid fa-gear top-icon" title="Pengaturan"></i>
-
-
-
-            <div class="avatar">
-
-                <i class="fa-regular fa-user"></i>
-
+                <div class="avatar">
+                    <i class="fa-regular fa-user"></i>
+                </div>
             </div>
-
         </header>
 
 
 
         <section class="content">
 
-            <h2 class="page-title">Arahan Tugas</h2>
-
-            <p class="page-description">
-
-                Kelola dan lacak tugas pemeliharaan perkebunan yang ditugaskan kepada Anda.
-
-            </p>
             @if (session('success'))
                 <div style="margin-top:12px; padding:10px 14px; border-radius:8px; background:#e1f3e3; border:1px solid #08752b; color:#08752b; font-size:11px; font-weight:600;">
                     {{ session('success') }}

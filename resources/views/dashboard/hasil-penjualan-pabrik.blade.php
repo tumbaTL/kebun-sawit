@@ -638,6 +638,87 @@
                 padding-right: 12px;
             }
         }
+
+        
+/* HEADER HALAMAN — disamakan dengan Laporan Penjualan */
+.main {
+    padding: 24px 22px 38px;
+}
+
+.topbar {
+    width: auto;
+    min-height: 62px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 0 28px;
+    margin: -24px -22px 24px;
+    background: #ffffff;
+    border-bottom: 1px solid #d9ded9;
+}
+
+.topbar h1 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 800;
+    color: #08752a;
+    line-height: 1.5;
+    margin-left: -3px;
+}
+
+.top-user {
+    font-size: 12px;
+    color: #667066;
+    white-space: nowrap;
+}
+
+.page-description {
+    color: #6b746b;
+    font-size: 12px;
+    margin: 5px 0 0;
+    line-height: 1.5;
+}
+
+
+        .page-description {
+            margin: 0 0 22px;
+            color: #6b746b;
+            font-family: 'Poppins', sans-serif;
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        @media (max-width: 950px) {
+            .topbar {
+                align-items: center;
+                flex-direction: row;
+            }
+        }
+
+        @media (max-width: 560px) {
+            .main {
+                padding: 0 12px 24px;
+            }
+
+            .topbar {
+                width: calc(100% + 24px);
+                min-height: 64px;
+                height: auto;
+                margin: 0 -12px 16px;
+                padding: 12px 16px;
+                align-items: center;
+                flex-direction: row;
+            }
+
+            .topbar h1 {
+                font-size: 17px;
+            }
+
+            .top-user {
+                font-size: 10px;
+            }
+        }
     </style>
 
     <link rel="stylesheet" href="{{ asset('css/staff-background.css') }}">
@@ -700,12 +781,7 @@
         </aside>
         <main class="main">
             <header class="topbar">
-                <div>
-                    <h1>Hasil Penjualan ke Pabrik</h1>
-                    <p class="page-description">Ringkasan tonase dan nilai penjualan berdasarkan periode panen 14 hari
-                        per pabrik.</p>
-                </div>
-                <div class="top-user">{{ auth()->user()->name }} · Staf Kebun</div>
+                <h1>Hasil Penjualan ke Pabrik</h1>
             </header>
             <section class="summary">
                 <article class="summary-card">

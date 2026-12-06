@@ -19,7 +19,6 @@
     <script src="https://unpkg.com/lucide@latest"></script>
 
     <style>
-
         :root {
 
             --green: #086b22;
@@ -82,32 +81,20 @@
 
         }
 
+        /* HEADER UTAMA — satu aturan dasar agar mudah diedit */
         .topbar {
-
             position: fixed;
-
             z-index: 10;
-
             top: 0;
-
             left: 195px;
-
             right: 0;
-
-            height: 70px;
-
+            height: 62px;
             display: flex;
-
             align-items: center;
-
-            padding: 0 14px;
-
+            padding: 0 18px;
             gap: 39px;
-
-            background: #fafbfa;
-
-            border-bottom: 1px solid #d9ded9;
-
+            background: #ffffff;
+            border-bottom: 1px solid #ffffff;
         }
 
         .brand {
@@ -459,7 +446,7 @@
 
         .page-title {
 
-            font-size: 22px;
+            font-size: 19px;
 
             line-height: 1.15;
 
@@ -467,6 +454,17 @@
 
             letter-spacing: -0.6px;
 
+        }
+
+        /* Samakan ukuran dan warna judul navbar dengan halaman Input Pekerjaan */
+        .topbar>.brand-subtitle {
+            font-size: 18px;
+            line-height: 1.15;
+            font-weight: 700;
+            letter-spacing: -0.6px;
+            color: #086b22;
+            margin-left: 4px;
+            transform: translateY(1px);
         }
 
         .page-status {
@@ -1414,8 +1412,14 @@
                 min-width: 195px;
                 flex-basis: 195px;
             }
-            .topbar { left: 195px; }
-            .main { margin-left: 195px; }
+
+            .topbar {
+                left: 195px;
+            }
+
+            .main {
+                margin-left: 195px;
+            }
         }
 
         /* Breakpoint sidebar mengikuti Kelola Jadwal */
@@ -1425,21 +1429,25 @@
                 min-width: 65px;
                 flex-basis: 65px;
             }
+
             .sidebar .brand {
                 height: 90px;
                 padding: 20px 0;
                 text-align: center;
             }
+
             .sidebar .brand-name {
                 font-size: 9px;
                 overflow: hidden;
             }
+
             .sidebar .brand-subtitle,
             .sidebar .menu-item span,
             .sidebar .support span,
             .sidebar .logout span {
                 display: none;
             }
+
             .sidebar .menu-item,
             .sidebar .support,
             .sidebar .logout {
@@ -1447,12 +1455,15 @@
                 padding: 0;
                 border-radius: 8px;
             }
+
             .sidebar .menu-item.active {
                 padding-left: 0;
             }
+
             .topbar {
                 left: 65px;
             }
+
             .main {
                 margin-left: 65px;
             }
@@ -1487,14 +1498,8 @@
             overflow: hidden;
         }
 
-        .topbar {
-            position: fixed !important;
-            top: 0;
-            left: 195px;
-            right: 0;
-            height: 70px;
-            z-index: 10;
-        }
+        /* Posisi dan ukuran header diatur pada .topbar di bagian awal CSS.
+           Aturan media query di bawah hanya mengubah posisi kiri pada layar kecil. */
 
         .main {
             display: flex;
@@ -1547,7 +1552,6 @@
                 width: calc(100% - 65px);
             }
         }
-
     </style>
 
     <link rel="stylesheet" href="{{ asset('css/staff-background.css') }}">
@@ -1558,17 +1562,7 @@
 
     <header class="topbar">
 
-        <div class="brand">Sihombing Group</div>
-
-        <nav class="top-nav">
-
-            <a href="{{ route('pemilik.dashboard') }}">Overview</a>
-
-            <a href="{{ route('pemilik.perawatan') }}" class="active">Maintenance</a>
-
-            <a href="{{ route('pemilik.input-pekerjaan') }}">Field Ops</a>
-
-        </nav>
+        <div class="brand-subtitle">Kelola Perawatan</div>
 
         <div class="topbar-right">
 
@@ -1577,7 +1571,6 @@
                 <i data-lucide="search"></i>
 
                 <input type="search" id="maintenance-search" placeholder="Search data..."
-
                     aria-label="Cari riwayat perawatan">
 
             </label>
@@ -1600,32 +1593,41 @@
 
         <nav class="menu">
             @if (auth()->check() && auth()->user()->role === 'staf')
-                <a href="{{ route('pemilik.dashboard') }}" class="menu-item {{ request()->routeIs('pemilik.dashboard') ? 'active' : '' }}">
+                <a href="{{ route('pemilik.dashboard') }}"
+                    class="menu-item {{ request()->routeIs('pemilik.dashboard') ? 'active' : '' }}">
                     <i data-lucide="grid-2x2"></i><span>Dashboard</span>
                 </a>
-                <a href="{{ route('pemilik.pohon-lokasi') }}" class="menu-item {{ request()->routeIs('pemilik.pohon-lokasi') ? 'active' : '' }}">
+                <a href="{{ route('pemilik.pohon-lokasi') }}"
+                    class="menu-item {{ request()->routeIs('pemilik.pohon-lokasi') ? 'active' : '' }}">
                     <i data-lucide="map"></i><span>Data Pohon &amp; Lokasi</span>
                 </a>
-                <a href="{{ route('pemilik.input-pekerjaan') }}" class="menu-item {{ request()->routeIs('pemilik.input-pekerjaan') ? 'active' : '' }}">
+                <a href="{{ route('pemilik.input-pekerjaan') }}"
+                    class="menu-item {{ request()->routeIs('pemilik.input-pekerjaan') ? 'active' : '' }}">
                     <i data-lucide="tractor"></i><span>Input Pekerjaan</span>
                 </a>
-                <a href="{{ route('pemilik.perawatan') }}" class="menu-item {{ request()->routeIs('pemilik.perawatan') ? 'active' : '' }}">
+                <a href="{{ route('pemilik.perawatan') }}"
+                    class="menu-item {{ request()->routeIs('pemilik.perawatan') ? 'active' : '' }}">
                     <i data-lucide="archive"></i><span>Kelola Perawatan</span>
                 </a>
-                <a href="{{ route('pemilik.jadwal') }}" class="menu-item {{ request()->routeIs('pemilik.jadwal') ? 'active' : '' }}">
+                <a href="{{ route('pemilik.jadwal') }}"
+                    class="menu-item {{ request()->routeIs('pemilik.jadwal') ? 'active' : '' }}">
                     <i data-lucide="calendar-days"></i><span>Kelola Jadwal</span>
                 </a>
-                <a href="{{ route('pemilik.verifikasi-laporan') }}" class="menu-item {{ request()->routeIs('pemilik.verifikasi-laporan*') ? 'active' : '' }}">
+                <a href="{{ route('pemilik.verifikasi-laporan') }}"
+                    class="menu-item {{ request()->routeIs('pemilik.verifikasi-laporan*') ? 'active' : '' }}">
                     <i data-lucide="clipboard-check"></i><span>Verifikasi Laporan</span>
                 </a>
-                <a href="{{ route('staf.penjualan') }}" class="menu-item {{ request()->routeIs('staf.penjualan*') ? 'active' : '' }}">
+                <a href="{{ route('staf.penjualan') }}"
+                    class="menu-item {{ request()->routeIs('staf.penjualan*') ? 'active' : '' }}">
                     <i data-lucide="chart-no-axes-combined"></i><span>Laporan Penjualan</span>
                 </a>
-                <a href="{{ route('staf.hasil-penjualan') }}" class="menu-item {{ request()->routeIs('staf.hasil-penjualan') ? 'active' : '' }}">
+                <a href="{{ route('staf.hasil-penjualan') }}"
+                    class="menu-item {{ request()->routeIs('staf.hasil-penjualan') ? 'active' : '' }}">
                     <i data-lucide="factory"></i><span>Hasil Penjualan ke Pabrik</span>
                 </a>
             @elseif (auth()->check() && auth()->user()->role === 'pemilik')
-                <a href="{{ route('pemilik.keuangan') }}" class="menu-item {{ request()->routeIs('pemilik.keuangan') ? 'active' : '' }}">
+                <a href="{{ route('pemilik.keuangan') }}"
+                    class="menu-item {{ request()->routeIs('pemilik.keuangan') ? 'active' : '' }}">
                     <i data-lucide="chart-no-axes-combined"></i><span>Laporan Penjualan</span>
                 </a>
             @endif
@@ -1636,7 +1638,8 @@
             <a href="#" class="support" onclick="alert('Silakan hubungi administrator untuk bantuan.'); return false;">
                 <i data-lucide="circle-help"></i><span>Support</span>
             </a>
-            <a href="{{ route('logout') }}" class="logout" onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
+            <a href="{{ route('logout') }}" class="logout"
+                onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
                 <i data-lucide="log-out"></i><span>Logout</span>
             </a>
             <form id="logout-form" action="{{ route('logout') }}" method="POST" style="display:none;">
@@ -1650,8 +1653,6 @@
         <section class="content">
 
             <div class="page-header">
-
-                <h1 class="page-title">Kelola Perawatan</h1>
 
                 <div class="page-status">
 
@@ -1692,9 +1693,7 @@
                     <h2 class="card-title"><i data-lucide="list-checks"></i><span>Form Perawatan</span></h2>
 
                     <form id="maintenance-form" method="POST" action="{{ route('pemilik.perawatan.store') }}"
-
                         data-store-url="{{ route('pemilik.perawatan.store') }}"
-
                         data-update-base="{{ url('/dashboard/pemilik/kelola-perawatan') }}">
 
                         @csrf
@@ -1710,7 +1709,6 @@
                                 <label class="form-label" for="maintenance-code">ID Perawatan</label>
 
                                 <input class="form-control" id="maintenance-code" name="maintenance_code" type="text"
-
                                     value="{{ old('maintenance_code', $nextMaintenanceCode) }}" readonly required>
 
                             </div>
@@ -1720,7 +1718,6 @@
                                 <label class="form-label" for="maintenance-date">Tanggal Perawatan</label>
 
                                 <input class="form-control" id="maintenance-date" name="maintenance_date" type="date"
-
                                     value="{{ old('maintenance_date') }}" required>
 
                             </div>
@@ -1804,7 +1801,6 @@
                             <label class="form-label" for="maintenance-notes">Keterangan</label>
 
                             <textarea class="form-control" id="maintenance-notes" name="notes" maxlength="3000"
-
                                 placeholder="Tambahkan catatan perawatan detail di sini...">{{ old('notes') }}</textarea>
 
                         </div>
@@ -1812,11 +1808,9 @@
                         <div class="form-actions">
 
                             <button type="submit" class="btn btn-save" id="save-button"><i data-lucide="save"></i><span
-
                                     id="save-label">Simpan</span></button>
 
                             <button type="button" class="btn btn-edit" id="edit-button"><i
-
                                     data-lucide="pencil"></i>Edit</button>
 
                         </div>
@@ -1824,7 +1818,6 @@
                         <div class="delete-row">
 
                             <button type="button" class="btn btn-delete" id="delete-button"><i
-
                                     data-lucide="trash-2"></i>Hapus</button>
 
                         </div>
@@ -1896,23 +1889,14 @@
                                     @endphp
 
                                     <tr tabindex="0" role="button"
-
                                         aria-label="Pilih perawatan {{ $maintenance->maintenance_code }}"
-
                                         data-maintenance-id="{{ $maintenance->id }}"
-
                                         data-code="{{ $maintenance->maintenance_code }}"
-
                                         data-date="{{ $maintenance->maintenance_date->format('Y-m-d') }}"
-
                                         data-type="{{ $maintenance->maintenance_type }}"
-
                                         data-tree-id="{{ $maintenance->tree_id }}"
-
                                         data-worker-id="{{ $maintenance->worker_id }}"
-
                                         data-notes="{{ $maintenance->notes ?? '' }}" onclick="selectMaintenance(this)"
-
                                         onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectMaintenance(this);}">
 
                                         <td>{{ $maintenance->maintenance_code }}</td>
@@ -1920,7 +1904,6 @@
                                         <td class="tree-name">{{ $maintenance->tree->tree_code ?? 'Pohon dihapus' }}</td>
 
                                         <td><span
-
                                                 class="type-badge {{ $typeClass }}">{{ $maintenance->maintenance_type }}</span>
 
                                         </td>
@@ -1934,15 +1917,11 @@
                                             <div class="table-actions">
 
                                                 <button type="button" class="table-action" title="Edit perawatan"
-
                                                     onclick="event.stopPropagation();selectMaintenance(this.closest('tr'));prepareEdit();"><i
-
                                                         data-lucide="pencil"></i></button>
 
                                                 <button type="button" class="table-action delete" title="Hapus perawatan"
-
                                                     onclick="event.stopPropagation();selectMaintenance(this.closest('tr'));deleteSelectedMaintenance();"><i
-
                                                         data-lucide="trash-2"></i></button>
 
                                             </div>
@@ -1980,7 +1959,6 @@
                         @if ($maintenances->previousPageUrl())
 
                             <a class="page-button" href="{{ $maintenances->previousPageUrl() }}"
-
                                 aria-label="Halaman sebelumnya"><i data-lucide="chevron-left"></i></a>
 
                         @else
@@ -1996,7 +1974,6 @@
                         @if ($maintenances->nextPageUrl())
 
                             <a class="page-button" href="{{ $maintenances->nextPageUrl() }}"
-
                                 aria-label="Halaman berikutnya"><i data-lucide="chevron-right"></i></a>
 
                         @else

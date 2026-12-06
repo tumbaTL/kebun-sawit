@@ -1002,8 +1002,6 @@
 
                 <div class="page-header">
                     <div class="page-heading">
-                        <h1>Kelola Jadwal</h1>
-                        <p>Atur dan pantau jadwal pemeliharaan kebun sawit.</p>
                         <div class="page-status">
                             <span class="status-badge status-active">{{ $schedules->total() }} Jadwal Terdaftar</span>
                             <span
@@ -1137,8 +1135,6 @@
                         <div class="table-head">
                             <div class="table-title">Daftar Jadwal Pemeliharaan</div>
                             <div class="table-actions">
-                                <button type="button" onclick="filterSchedules()"><i
-                                        data-lucide="list-filter"></i>Filter</button>
                                 <button type="button" onclick="exportSchedule()"><i
                                         data-lucide="download"></i>Export</button>
                             </div>
