@@ -8,6 +8,7 @@ use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
+use App\Models\WorkTask; 
 
 class KelolaPerawatanController extends Controller
 {
@@ -49,19 +50,43 @@ class KelolaPerawatanController extends Controller
     {
         $validated = $request->validate($this->rules());
 
-        MaintenanceRecord::create([
+        $record = MaintenanceRecord::create([
             'maintenance_code' => $validated['maintenance_code'],
-            'tree_id' => $validated['tree_id'],
-            'worker_id' => $validated['worker_id'],
+            'tree_id'          => $validated['tree_id'],
+            'worker_id'        => $validated['worker_id'],
             'maintenance_type' => $validated['maintenance_type'],
             'maintenance_date' => $validated['maintenance_date'],
-            'notes' => $validated['notes'] ?? null,
-            'created_by' => $request->user()->id,
+            'notes'            => $validated['notes'] ?? null,
+            'created_by'       => $request->user()->id,
+        ]);
+
+        // Otomatis buat tugas kerja untuk pekerja terpilih
+        $tree = Tree::with('block')->find($validated['tree_id']);
+        $lokasi = $tree?->block?->name ?? 'Area Kebun';
+        $kodePohon = $tree?->tree_code ?? '';
+
+        $year = now()->format('Y');
+        $seq = 1;
+        do {
+            $taskCode = sprintf('TSK-%s-%03d', $year, $seq);
+            $seq++;
+        } while (WorkTask::where('task_code', $taskCode)->exists());
+
+        WorkTask::create([
+            'task_code'   => $taskCode,
+            'name'        => $validated['maintenance_type'] . ($kodePohon ? " ({$kodePohon})" : ''),
+            'worker_id'   => $validated['worker_id'],
+            'location'    => $lokasi,
+            'start_date'  => $validated['maintenance_date'],
+            'deadline'    => \Carbon\Carbon::parse($validated['maintenance_date'])->addDays(3)->toDateString(),
+            'description' => $validated['notes'] ?? "Tugas perawatan {$validated['maintenance_type']} dari kode {$record->maintenance_code}.",
+            'status'      => 'Belum Dimulai',
+            'created_by'  => $request->user()->id,
         ]);
 
         return redirect()
             ->route('pemilik.perawatan')
-            ->with('success', 'Perawatan ' . $validated['maintenance_code'] . ' berhasil disimpan.');
+            ->with('success', 'Perawatan ' . $validated['maintenance_code'] . ' disimpan & otomatis masuk ke daftar tugas pekerja (' . $taskCode . ').');
     }
 
     public function update(Request $request, MaintenanceRecord $maintenance): RedirectResponse
