@@ -191,10 +191,56 @@
             height: 14px
         }
 
-        .filter-form {
+        .panel-controls {
             display: flex;
             align-items: center;
-            gap: 8px
+            gap: 8px;
+            margin-left: auto;
+        }
+
+        .month-filter-form {
+            display: flex;
+            align-items: center;
+            margin: 0;
+        }
+
+        .month-select {
+            min-width: 126px;
+            cursor: pointer;
+        }
+
+        .factory-search {
+            width: 220px;
+            height: 34px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 0 11px;
+            border: 1px solid #d5dad5;
+            border-radius: 20px;
+            background: #f8f9f8;
+        }
+
+        .factory-search svg {
+            width: 14px;
+            height: 14px;
+            flex: 0 0 14px;
+            color: #596259;
+        }
+
+        .factory-search input {
+            width: 100%;
+            min-width: 0;
+            border: 0;
+            outline: 0;
+            background: transparent;
+            color: #455045;
+            font-family: inherit;
+            font-size: 11px;
+        }
+
+        .factory-search input::placeholder {
+            color: #8b908b;
         }
 
         .summary {
@@ -437,12 +483,23 @@
                 flex-direction: column
             }
 
-            .filter-form {
-                width: 100%
+            .panel-controls {
+                width: 100%;
+                display: grid;
+                grid-template-columns: minmax(118px, 0.85fr) minmax(0, 1.4fr);
+                gap: 8px;
+                margin-left: 0;
             }
 
-            .month-select {
-                flex: 1
+            .month-filter-form,
+            .month-select,
+            .factory-search {
+                width: 100%;
+                min-width: 0;
+            }
+
+            .factory-search {
+                height: 32px;
             }
         }
 
@@ -799,9 +856,7 @@
             color: #555;
         }
 
-        .search-top input::placeholder {
-            color: #8b908b;
-        }
+        .search-top input::placeholder { color: #8b908b; }
 
         .dropdown-wrapper {
             position: relative;
@@ -826,21 +881,9 @@
             flex-shrink: 0;
         }
 
-        .top-icon:hover {
-            background: #e9f4e9;
-            color: #167a37;
-        }
-
-        .top-icon:focus-visible {
-            outline: 2px solid #16803b;
-            outline-offset: 3px;
-        }
-
-        .top-icon svg {
-            width: 19px;
-            height: 19px;
-            stroke-width: 1.8;
-        }
+        .top-icon:hover { background: #e9f4e9; color: #167a37; }
+        .top-icon:focus-visible { outline: 2px solid #16803b; outline-offset: 3px; }
+        .top-icon svg { width: 19px; height: 19px; stroke-width: 1.8; }
 
         .notification-dot {
             width: 7px;
@@ -868,21 +911,11 @@
             overflow: hidden;
         }
 
-        .dropdown-panel.show {
-            display: block;
-            animation: dropdownFade .18s ease;
-        }
+        .dropdown-panel.show { display: block; animation: dropdownFade .18s ease; }
 
         @keyframes dropdownFade {
-            from {
-                opacity: 0;
-                transform: translateY(-5px);
-            }
-
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
+            from { opacity: 0; transform: translateY(-5px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
         .dropdown-header {
@@ -919,15 +952,9 @@
             white-space: nowrap;
         }
 
-        .text-action:disabled {
-            opacity: .45;
-            cursor: default;
-        }
+        .text-action:disabled { opacity: .45; cursor: default; }
 
-        .notification-list {
-            max-height: 330px;
-            overflow-y: auto;
-        }
+        .notification-list { max-height: 330px; overflow-y: auto; }
 
         .notification-item {
             width: 100%;
@@ -943,13 +970,8 @@
             cursor: pointer;
         }
 
-        .notification-item:hover {
-            background: #f7faf7;
-        }
-
-        .notification-item.is-read {
-            background: #fafbfa;
-        }
+        .notification-item:hover { background: #f7faf7; }
+        .notification-item.is-read { background: #fafbfa; }
 
         .notification-symbol {
             width: 30px;
@@ -963,15 +985,8 @@
             background: #edf7ee;
         }
 
-        .notification-symbol svg {
-            width: 15px;
-            height: 15px;
-        }
-
-        .notification-copy {
-            min-width: 0;
-            flex: 1;
-        }
+        .notification-symbol svg { width: 15px; height: 15px; }
+        .notification-copy { min-width: 0; flex: 1; }
 
         .notification-copy strong {
             display: block;
@@ -997,9 +1012,7 @@
 
         .notification-item.is-read .notification-copy strong,
         .notification-item.is-read .notification-copy p,
-        .notification-item.is-read .notification-copy time {
-            color: #929a92;
-        }
+        .notification-item.is-read .notification-copy time { color: #929a92; }
 
         .unread-indicator {
             width: 7px;
@@ -1010,9 +1023,7 @@
             background: #e32929;
         }
 
-        .notification-item.is-read .unread-indicator {
-            display: none;
-        }
+        .notification-item.is-read .unread-indicator { display: none; }
 
         .dropdown-empty {
             padding: 25px 18px;
@@ -1022,16 +1033,8 @@
             line-height: 1.6;
         }
 
-        .dropdown-empty svg {
-            width: 24px;
-            height: 24px;
-            color: #91a091;
-            margin-bottom: 7px;
-        }
-
-        .settings-panel {
-            width: 290px;
-        }
+        .dropdown-empty svg { width: 24px; height: 24px; color: #91a091; margin-bottom: 7px; }
+        .settings-panel { width: 290px; }
 
         .settings-option {
             display: flex;
@@ -1056,19 +1059,8 @@
             margin-top: 3px;
         }
 
-        .switch {
-            position: relative;
-            display: inline-block;
-            width: 37px;
-            height: 21px;
-            flex-shrink: 0;
-        }
-
-        .switch input {
-            opacity: 0;
-            width: 0;
-            height: 0;
-        }
+        .switch { position: relative; display: inline-block; width: 37px; height: 21px; flex-shrink: 0; }
+        .switch input { opacity: 0; width: 0; height: 0; }
 
         .switch-slider {
             position: absolute;
@@ -1091,17 +1083,9 @@
             transition: .2s;
         }
 
-        .switch input:checked+.switch-slider {
-            background: #16813a;
-        }
-
-        .switch input:checked+.switch-slider:before {
-            transform: translateX(16px);
-        }
-
-        .settings-footer {
-            padding: 12px 16px;
-        }
+        .switch input:checked + .switch-slider { background: #16813a; }
+        .switch input:checked + .switch-slider:before { transform: translateX(16px); }
+        .settings-footer { padding: 12px 16px; }
 
         .settings-footer button {
             display: flex;
@@ -1115,29 +1099,12 @@
             cursor: pointer;
         }
 
-        .settings-footer svg {
-            width: 14px;
-            height: 14px;
-        }
+        .settings-footer svg { width: 14px; height: 14px; }
 
-        .main.compact-mode .summary {
-            gap: 10px;
-            margin-bottom: 14px;
-        }
-
-        .main.compact-mode .summary-card {
-            padding: 12px;
-            min-height: 100px;
-        }
-
-        .main.compact-mode .panel-head {
-            padding-top: 11px;
-            padding-bottom: 11px;
-        }
-
-        .main.reduce-motion *,
-        .main.reduce-motion *::before,
-        .main.reduce-motion *::after {
+        .main.compact-mode .summary { gap: 10px; margin-bottom: 14px; }
+        .main.compact-mode .summary-card { padding: 12px; min-height: 100px; }
+        .main.compact-mode .panel-head { padding-top: 11px; padding-bottom: 11px; }
+        .main.reduce-motion *, .main.reduce-motion *::before, .main.reduce-motion *::after {
             animation: none !important;
             transition: none !important;
         }
@@ -1150,81 +1117,25 @@
             min-width: 0;
         }
 
-        .page-description {
-            margin-top: 0;
-        }
+        .page-description { margin-top: 0; }
 
         @media (max-width: 720px) {
-            .topbar {
-                left: 65px;
-                padding: 0 12px;
-                gap: 8px;
-            }
-
-            .top-brand {
-                font-size: 15px;
-                transform: none;
-                overflow: hidden;
-                text-overflow: ellipsis;
-            }
-
-            .top-right {
-                gap: 7px;
-            }
-
-            .search-top {
-                width: min(175px, 31vw);
-                height: 34px;
-                padding: 0 9px;
-            }
-
-            .search-top input {
-                font-size: 9px;
-            }
-
-            .top-icon {
-                width: 34px;
-                height: 34px;
-            }
-
-            .main {
-                width: calc(100% - 65px);
-                margin-left: 65px;
-                padding: 72px 12px 24px;
-            }
-
-            .dropdown-panel {
-                position: fixed;
-                top: 74px;
-                right: 12px;
-                left: 75px;
-                width: auto;
-                max-width: 340px;
-            }
+            .topbar { left: 65px; padding: 0 12px; gap: 8px; }
+            .top-brand { font-size: 15px; transform: none; overflow: hidden; text-overflow: ellipsis; }
+            .top-right { gap: 7px; }
+            .search-top { width: min(175px, 31vw); height: 34px; padding: 0 9px; }
+            .search-top input { font-size: 9px; }
+            .top-icon { width: 34px; height: 34px; }
+            .main { width: calc(100% - 65px); margin-left: 65px; padding: 72px 12px 24px; }
+            .dropdown-panel { position: fixed; top: 74px; right: 12px; left: 75px; width: auto; max-width: 340px; }
         }
 
         @media (max-width: 560px) {
-            .topbar {
-                height: 55px;
-                min-height: 55px;
-            }
-
-            .top-brand {
-                font-size: 13px;
-                max-width: 34vw;
-            }
-
-            .search-top {
-                width: min(145px, 29vw);
-            }
-
-            .top-right {
-                gap: 5px;
-            }
-
-            .main {
-                padding-top: 70px;
-            }
+            .topbar { height: 55px; min-height: 55px; }
+            .top-brand { font-size: 13px; max-width: 34vw; }
+            .search-top { width: min(145px, 29vw); }
+            .top-right { gap: 5px; }
+            .main { padding-top: 70px; }
         }
     </style>
 
@@ -1298,12 +1209,6 @@
                     }
                 @endphp
                 <div class="top-right">
-                    <label class="search-top" for="salesResultSearch">
-                        <i data-lucide="search"></i>
-                        <input type="search" id="salesResultSearch" placeholder="Cari hasil penjualan..."
-                            aria-label="Cari hasil penjualan" autocomplete="off">
-                    </label>
-
                     <div class="dropdown-wrapper" id="notificationWrapper">
                         <button type="button" class="top-icon" id="notificationButton" aria-label="Buka notifikasi"
                             aria-expanded="false">
@@ -1325,15 +1230,13 @@
                                         <span class="notification-symbol"><i data-lucide="clipboard-list"></i></span>
                                         <span class="notification-copy">
                                             <strong>{{ data_get($notification->data, 'title', data_get($notification->data, 'judul', 'Notifikasi baru')) }}</strong>
-                                            <p>{{ data_get($notification->data, 'message', data_get($notification->data, 'pesan', data_get($notification->data, 'body', 'Ada pembaruan pada sistem kebun.'))) }}
-                                            </p>
+                                            <p>{{ data_get($notification->data, 'message', data_get($notification->data, 'pesan', data_get($notification->data, 'body', 'Ada pembaruan pada sistem kebun.'))) }}</p>
                                             <time>{{ $notification->created_at?->diffForHumans() }}</time>
                                         </span>
                                         @if (!$notification->read_at)<span class="unread-indicator"></span>@endif
                                     </button>
                                 @empty
-                                    <div class="dropdown-empty"><i data-lucide="bell-off"></i><br>Belum ada notifikasi
-                                        terbaru.</div>
+                                    <div class="dropdown-empty"><i data-lucide="bell-off"></i><br>Belum ada notifikasi terbaru.</div>
                                 @endforelse
                             </div>
                         </div>
@@ -1348,19 +1251,15 @@
                                 <div><strong>Pengaturan</strong><small>Sesuaikan tampilan halaman</small></div>
                             </div>
                             <div class="settings-option">
-                                <div><strong>Tampilan ringkas</strong><small>Mengurangi jarak antar komponen</small>
-                                </div>
-                                <label class="switch"><input type="checkbox" id="compactMode"><span
-                                        class="switch-slider"></span></label>
+                                <div><strong>Tampilan ringkas</strong><small>Mengurangi jarak antar komponen</small></div>
+                                <label class="switch"><input type="checkbox" id="compactMode"><span class="switch-slider"></span></label>
                             </div>
                             <div class="settings-option">
                                 <div><strong>Kurangi animasi</strong><small>Mengurangi efek transisi</small></div>
-                                <label class="switch"><input type="checkbox" id="reduceMotion"><span
-                                        class="switch-slider"></span></label>
+                                <label class="switch"><input type="checkbox" id="reduceMotion"><span class="switch-slider"></span></label>
                             </div>
                             <div class="settings-footer">
-                                <button type="button" id="resetSettings"><i data-lucide="rotate-ccw"></i>Reset
-                                    pengaturan</button>
+                                <button type="button" id="resetSettings"><i data-lucide="rotate-ccw"></i>Reset pengaturan</button>
                             </div>
                         </div>
                     </div>
@@ -1393,13 +1292,25 @@
             <section class="panel">
                 <div class="panel-head">
                     <h2>Rekap Penjualan per 2 Minggu Panen</h2>
-                    <form class="filter-form" method="GET" action="{{ route('staf.hasil-penjualan') }}"><select
-                            name="month" class="month-select" aria-label="Pilih bulan">
-                            <option value="all" {{ $selectedMonth === 'all' ? 'selected' : '' }}>Semua Periode</option>
-                            @foreach ($monthOptions as $monthOption)
-                            <option value="{{ $monthOption['value'] }}" {{ $selectedMonth === $monthOption['value'] ? 'selected' : '' }}>{{ $monthOption['label'] }}</option>@endforeach
-                        </select><button class="btn" type="submit"><i data-lucide="list-filter"></i> Terapkan
-                            Filter</button></form>
+                    <div class="panel-controls">
+                        <form class="month-filter-form" method="GET" action="{{ route('staf.hasil-penjualan') }}">
+                            <select name="month" class="month-select" aria-label="Pilih bulan"
+                                onchange="this.form.submit()">
+                                <option value="all" {{ $selectedMonth === 'all' ? 'selected' : '' }}>Semua Periode</option>
+                                @foreach ($monthOptions as $monthOption)
+                                    <option value="{{ $monthOption['value'] }}" {{ $selectedMonth === $monthOption['value'] ? 'selected' : '' }}>
+                                        {{ $monthOption['label'] }}
+                                    </option>
+                                @endforeach
+                            </select>
+                        </form>
+
+                        <label class="factory-search" for="salesResultSearch">
+                            <i data-lucide="search"></i>
+                            <input type="search" id="salesResultSearch" placeholder="Cari pabrik tujuan..."
+                                aria-label="Cari pabrik tujuan" autocomplete="off">
+                        </label>
+                    </div>
                 </div>
                 <div class="table-wrap">
                     <table>
@@ -1434,8 +1345,7 @@
                                 </tr>
                             @endforelse
                             <tr id="salesNoMatchRow" style="display:none;">
-                                <td colspan="6" class="empty">Tidak ada hasil penjualan yang cocok dengan pencarian.
-                                </td>
+                                <td colspan="6" class="empty">Tidak ada pabrik tujuan yang cocok dengan pencarian.</td>
                             </tr>
                         </tbody>
                     </table>
@@ -1459,8 +1369,9 @@
                 let visibleCount = 0;
 
                 salesRows.forEach(function (row) {
-                    const content = row.textContent.toLocaleLowerCase('id');
-                    const matched = !keyword || content.includes(keyword);
+                    // Kolom kedua adalah nama pabrik tujuan.
+                    const factoryName = (row.cells[1]?.textContent || '').trim().toLocaleLowerCase('id');
+                    const matched = !keyword || factoryName.includes(keyword);
                     row.style.display = matched ? '' : 'none';
                     if (matched) visibleCount++;
                 });
