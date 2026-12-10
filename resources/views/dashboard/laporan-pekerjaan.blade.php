@@ -547,14 +547,226 @@
 
         .view-btn {
             display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 30px;
+            height: 28px;
+            padding: 0;
+            border: 0;
+            border-radius: 6px;
             color: #354237;
-            text-decoration: none;
+            background: transparent;
+            cursor: pointer;
+            transition: background .18s ease, color .18s ease;
+        }
+
+        .view-btn:hover {
+            color: #08752b;
+            background: #edf7ee;
+        }
+
+        .view-btn:focus-visible {
+            outline: 2px solid #16803b;
+            outline-offset: 2px;
         }
 
         .view-btn svg {
-            width: 13px;
-            height: 13px;
+            width: 15px;
+            height: 15px;
         }
+
+        .detail-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 3000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .detail-modal.show { display: flex; }
+
+        .detail-modal-backdrop {
+            position: absolute;
+            inset: 0;
+            background: rgba(17, 31, 20, .48);
+            backdrop-filter: blur(2px);
+        }
+
+        .detail-modal-card {
+            position: relative;
+            z-index: 1;
+            width: min(620px, 100%);
+            max-height: min(82vh, 760px);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            border: 1px solid #dce6da;
+            border-radius: 13px;
+            background: #fff;
+            box-shadow: 0 18px 55px rgba(0, 0, 0, .2);
+        }
+
+        .detail-modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 17px 20px;
+            border-bottom: 1px solid #e7ede6;
+        }
+
+        .detail-modal-eyebrow {
+            display: block;
+            margin-bottom: 4px;
+            color: #23813a;
+            font-size: 8px;
+            font-weight: 700;
+            letter-spacing: .8px;
+        }
+
+        .detail-modal-header h2 {
+            margin: 0;
+            color: #263329;
+            font-size: 16px;
+        }
+
+        .detail-modal-close {
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 0;
+            border-radius: 8px;
+            background: #f1f5f0;
+            color: #435044;
+            cursor: pointer;
+        }
+
+        .detail-modal-close:hover { background: #e5f1e5; color: #08752b; }
+        .detail-modal-close svg { width: 17px; height: 17px; }
+
+        .detail-modal-content {
+            padding: 18px 20px;
+            overflow-y: auto;
+        }
+
+        .detail-summary {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+        }
+
+        .detail-field {
+            min-width: 0;
+            padding: 11px 12px;
+            border: 1px solid #e5ece3;
+            border-radius: 8px;
+            background: #fafcfa;
+        }
+
+        .detail-field-wide { grid-column: 1 / -1; }
+        .detail-field span {
+            display: block;
+            margin-bottom: 5px;
+            color: #788278;
+            font-size: 9px;
+        }
+        .detail-field strong {
+            display: block;
+            color: #2d382e;
+            font-size: 11px;
+            font-weight: 600;
+            overflow-wrap: anywhere;
+        }
+
+        .detail-status {
+            width: fit-content;
+            padding: 4px 9px;
+            border-radius: 20px;
+        }
+        .detail-status.verified { color: #075f27; background: #dff5e2; }
+        .detail-status.pending { color: #586258; background: #ecefec; }
+
+        .detail-section { margin-top: 16px; }
+        .detail-section h3 {
+            margin: 0 0 7px;
+            color: #263329;
+            font-size: 11px;
+        }
+        .detail-section p {
+            margin: 0;
+            padding: 11px 12px;
+            border: 1px solid #e5ece3;
+            border-radius: 8px;
+            background: #fff;
+            color: #4d584e;
+            font-size: 10px;
+            line-height: 1.65;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+        .detail-section .detail-muted {
+            border: 0;
+            padding: 0;
+            color: #879087;
+            background: transparent;
+        }
+
+        .detail-photos {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+        }
+        .detail-photos a {
+            display: block;
+            width: 160px;
+            height: 160px;
+            overflow: hidden;
+            border: 1px solid #dce6da;
+            border-radius: 8px;
+            background: #f4f7f3;
+        }
+        .detail-photos img {
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: contain;
+            background: #f4f7f3;
+        }
+        .detail-photos a.photo-load-error {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px;
+            color: #697369;
+            font-size: 10px;
+            text-align: center;
+            text-decoration: none;
+        }
+
+        .detail-modal-footer {
+            display: flex;
+            justify-content: flex-end;
+            padding: 12px 20px;
+            border-top: 1px solid #e7ede6;
+            background: #fbfcfb;
+        }
+        .detail-close-button {
+            min-width: 76px;
+            padding: 8px 14px;
+            border: 0;
+            border-radius: 6px;
+            background: #287d35;
+            color: #fff;
+            font-family: inherit;
+            font-size: 10px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .detail-close-button:hover { background: #176b2d; }
 
         .empty-history {
             padding: 18px;
@@ -625,24 +837,26 @@
                 grid-column: auto;
             }
         }
+    
 
-
-        /* Header staf: tombol notifikasi dan pengaturan dengan dropdown */
+        /* Header disamakan persis dengan halaman Arahan Tugas. */
         .topbar {
+            height: 62px;
             min-height: 62px;
-            height: auto;
             padding: 0 28px;
-            gap: 20px;
+            gap: 16px;
             flex-shrink: 0;
         }
 
         .topbar-title {
             min-width: 0;
-            color: #117232;
-            font-size: 18px;
+            font-size: 16px;
             font-weight: 700;
+            color: #117232;
             line-height: 1.3;
-            letter-spacing: -.4px;
+            letter-spacing: -.3px;
+            transform: translateX(-6px);
+            white-space: nowrap;
         }
 
         .topbar-right {
@@ -711,15 +925,8 @@
         }
 
         @keyframes dropdownFade {
-            from {
-                opacity: 0;
-                transform: translateY(-5px);
-            }
-
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
+            from { opacity: 0; transform: translateY(-5px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
         .dropdown-header {
@@ -756,15 +963,8 @@
             white-space: nowrap;
         }
 
-        .text-action:disabled {
-            opacity: .45;
-            cursor: default;
-        }
-
-        .notification-list {
-            max-height: 330px;
-            overflow-y: auto;
-        }
+        .text-action:disabled { opacity: .45; cursor: default; }
+        .notification-list { max-height: 330px; overflow-y: auto; }
 
         .notification-item {
             width: 100%;
@@ -780,13 +980,8 @@
             cursor: pointer;
         }
 
-        .notification-item:hover {
-            background: #f7faf7;
-        }
-
-        .notification-item.is-read {
-            background: #fafbfa;
-        }
+        .notification-item:hover { background: #f7faf7; }
+        .notification-item.is-read { background: #fafbfa; }
 
         .notification-symbol {
             width: 30px;
@@ -800,16 +995,8 @@
             background: #edf7ee;
         }
 
-        .notification-symbol svg {
-            width: 15px;
-            height: 15px;
-        }
-
-        .notification-copy {
-            min-width: 0;
-            flex: 1;
-        }
-
+        .notification-symbol svg { width: 15px; height: 15px; }
+        .notification-copy { min-width: 0; flex: 1; }
         .notification-copy strong {
             display: block;
             color: #303830;
@@ -817,7 +1004,6 @@
             font-weight: 600;
             margin-bottom: 2px;
         }
-
         .notification-copy p {
             margin: 0;
             color: #687268;
@@ -825,19 +1011,15 @@
             line-height: 1.5;
             overflow-wrap: anywhere;
         }
-
         .notification-copy time {
             display: block;
             color: #929a92;
             font-size: 9px;
             margin-top: 4px;
         }
-
         .notification-item.is-read .notification-copy strong,
         .notification-item.is-read .notification-copy p,
-        .notification-item.is-read .notification-copy time {
-            color: #929a92;
-        }
+        .notification-item.is-read .notification-copy time { color: #929a92; }
 
         .unread-indicator {
             width: 7px;
@@ -847,10 +1029,7 @@
             border-radius: 50%;
             background: #e32929;
         }
-
-        .notification-item.is-read .unread-indicator {
-            display: none;
-        }
+        .notification-item.is-read .unread-indicator { display: none; }
 
         .notification-dot {
             width: 7px;
@@ -870,7 +1049,6 @@
             font-size: 11px;
             line-height: 1.6;
         }
-
         .dropdown-empty svg {
             width: 24px;
             height: 24px;
@@ -878,10 +1056,7 @@
             margin-bottom: 7px;
         }
 
-        .settings-panel {
-            width: 290px;
-        }
-
+        .settings-panel { width: 290px; }
         .settings-option {
             display: flex;
             align-items: center;
@@ -890,21 +1065,18 @@
             padding: 13px 16px;
             border-bottom: 1px solid #edf1ed;
         }
-
         .settings-option strong {
             display: block;
             color: #303830;
             font-size: 11px;
             font-weight: 600;
         }
-
         .settings-option small {
             display: block;
             color: #788278;
             font-size: 10px;
             margin-top: 3px;
         }
-
         .switch {
             position: relative;
             display: inline-block;
@@ -912,13 +1084,7 @@
             height: 21px;
             flex-shrink: 0;
         }
-
-        .switch input {
-            opacity: 0;
-            width: 0;
-            height: 0;
-        }
-
+        .switch input { opacity: 0; width: 0; height: 0; }
         .switch-slider {
             position: absolute;
             inset: 0;
@@ -927,7 +1093,6 @@
             cursor: pointer;
             transition: .2s;
         }
-
         .switch-slider:before {
             content: "";
             position: absolute;
@@ -939,19 +1104,9 @@
             border-radius: 50%;
             transition: .2s;
         }
-
-        .switch input:checked+.switch-slider {
-            background: #16813a;
-        }
-
-        .switch input:checked+.switch-slider:before {
-            transform: translateX(16px);
-        }
-
-        .settings-footer {
-            padding: 12px 16px;
-        }
-
+        .switch input:checked + .switch-slider { background: #16813a; }
+        .switch input:checked + .switch-slider:before { transform: translateX(16px); }
+        .settings-footer { padding: 12px 16px; }
         .settings-footer button {
             display: flex;
             align-items: center;
@@ -963,26 +1118,11 @@
             font-size: 10px;
             cursor: pointer;
         }
+        .settings-footer svg { width: 14px; height: 14px; }
 
-        .settings-footer svg {
-            width: 14px;
-            height: 14px;
-        }
-
-        body.compact-mode .content {
-            padding-top: 8px;
-            padding-bottom: 18px;
-        }
-
-        body.compact-mode .form-panel {
-            padding-top: 9px;
-            padding-bottom: 8px;
-        }
-
-        body.compact-mode .history-heading {
-            min-height: 48px;
-        }
-
+        body.compact-mode .content { padding-top: 8px; padding-bottom: 18px; }
+        body.compact-mode .form-panel { padding-top: 9px; padding-bottom: 8px; }
+        body.compact-mode .history-heading { min-height: 48px; }
         body.reduce-motion *,
         body.reduce-motion *::before,
         body.reduce-motion *::after {
@@ -1039,19 +1179,16 @@
             border-radius: 20px;
             background: #f8faf8;
         }
-
         .history-search:focus-within {
             border-color: #27833a;
             box-shadow: 0 0 0 2px rgba(39, 131, 58, .08);
         }
-
         .history-search svg {
             width: 15px;
             height: 15px;
             flex-shrink: 0;
             color: #38513c;
         }
-
         .history-search input {
             width: 100%;
             min-width: 0;
@@ -1062,11 +1199,7 @@
             font-size: 10px;
             color: #364139;
         }
-
-        .history-search input::placeholder {
-            color: #7b857b;
-        }
-
+        .history-search input::placeholder { color: #7b857b; }
         .history-see-all {
             color: #08752b;
             text-decoration: none;
@@ -1074,68 +1207,41 @@
             font-weight: 600;
             white-space: nowrap;
         }
-
-        .history-see-all:hover {
-            text-decoration: underline;
-        }
-
-        .history-table-wrap {
-            width: 100%;
-        }
-
-        .history-table-wrap table {
-            min-width: 520px;
-        }
+        .history-see-all:hover { text-decoration: underline; }
+        .history-table-wrap { width: 100%; }
+        .history-table-wrap table { min-width: 520px; }
 
         @media (max-width: 580px) {
-            .topbar {
-                min-height: 56px;
-                padding: 0 10px;
-                gap: 8px;
-            }
-
-            .topbar-title {
-                font-size: 14px;
-            }
-
-            .topbar-right {
-                gap: 7px;
-            }
-
-            .top-icon {
-                width: 34px;
-                height: 34px;
-            }
-
+            .topbar { height: 56px; min-height: 56px; padding: 0 12px; gap: 8px; }
+            .topbar-title { font-size: 12px; transform: none; }
+            .topbar-right { gap: 7px; }
+            .top-icon { width: 34px; height: 34px; }
             .history-heading {
                 align-items: flex-start;
                 flex-direction: column;
                 gap: 9px;
                 padding: 11px;
             }
-
-            .history-actions {
-                width: 100%;
-                justify-content: space-between;
-                gap: 8px;
-            }
-
-            .history-search {
-                width: auto;
-                max-width: none;
-                flex: 1;
-            }
-
+            .history-actions { width: 100%; justify-content: space-between; gap: 8px; }
+            .history-search { width: auto; max-width: none; flex: 1; }
             .dropdown-panel {
                 position: fixed;
                 top: 72px;
                 right: 10px;
                 width: min(340px, calc(100vw - 84px));
             }
+            .detail-modal { padding: 10px; }
+            .detail-modal-card { max-height: 88vh; }
+            .detail-modal-header, .detail-modal-content { padding-left: 14px; padding-right: 14px; }
+            .detail-modal-header h2 { font-size: 14px; }
+            .detail-summary { grid-template-columns: 1fr; }
+            .detail-field-wide { grid-column: auto; }
+            .detail-photos a { width: 112px; height: 112px; }
         }
+
     </style>
 
-    <link rel="stylesheet" href="{{ asset('css/staff-background.css') }}">
+<link rel="stylesheet" href="{{ asset('css/staff-background.css') }}">
 
 </head>
 
@@ -1200,8 +1306,8 @@
 
             <div class="topbar-right">
                 <div class="dropdown-wrapper" id="notificationWrapper">
-                    <button type="button" class="top-icon" id="notificationButton" aria-label="Buka notifikasi"
-                        aria-expanded="false" aria-controls="notificationPanel">
+                    <button type="button" class="top-icon" id="notificationButton"
+                        aria-label="Buka notifikasi" aria-expanded="false" aria-controls="notificationPanel">
                         <i data-lucide="bell"></i>
                         @if ($headerUnreadCount > 0)
                             <span class="notification-dot" id="notificationDot"></span>
@@ -1210,8 +1316,8 @@
                         @endif
                     </button>
 
-                    <section class="dropdown-panel notification-panel" id="notificationPanel" role="dialog"
-                        aria-label="Notifikasi terbaru" aria-hidden="true">
+                    <section class="dropdown-panel notification-panel" id="notificationPanel"
+                        role="dialog" aria-label="Notifikasi terbaru" aria-hidden="true">
                         <div class="dropdown-header">
                             <div>
                                 <strong>Notifikasi</strong>
@@ -1229,8 +1335,7 @@
                                     </span>
                                     <span class="notification-copy">
                                         <strong>{{ data_get($notification->data, 'title', data_get($notification->data, 'judul', 'Notifikasi baru')) }}</strong>
-                                        <p>{{ data_get($notification->data, 'message', data_get($notification->data, 'pesan', data_get($notification->data, 'body', 'Ada pembaruan pada sistem kebun.'))) }}
-                                        </p>
+                                        <p>{{ data_get($notification->data, 'message', data_get($notification->data, 'pesan', data_get($notification->data, 'body', 'Ada pembaruan pada sistem kebun.'))) }}</p>
                                         <time>{{ $notification->created_at?->diffForHumans() }}</time>
                                     </span>
                                     @if (!$notification->read_at)
@@ -1248,12 +1353,12 @@
                 </div>
 
                 <div class="dropdown-wrapper" id="settingsWrapper">
-                    <button type="button" class="top-icon" id="settingsButton" aria-label="Buka pengaturan"
-                        aria-expanded="false" aria-controls="settingsPanel">
+                    <button type="button" class="top-icon" id="settingsButton"
+                        aria-label="Buka pengaturan" aria-expanded="false" aria-controls="settingsPanel">
                         <i data-lucide="settings"></i>
                     </button>
-                    <section class="dropdown-panel settings-panel" id="settingsPanel" role="dialog"
-                        aria-label="Pengaturan tampilan" aria-hidden="true">
+                    <section class="dropdown-panel settings-panel" id="settingsPanel"
+                        role="dialog" aria-label="Pengaturan tampilan" aria-hidden="true">
                         <div class="dropdown-header">
                             <div>
                                 <strong>Pengaturan</strong>
@@ -1395,7 +1500,6 @@
                             <i data-lucide="search"></i>
                             <input type="search" id="historySearch" placeholder="Cari tugas..." autocomplete="off">
                         </label>
-                        <a href="{{ $laporanRoute }}" class="history-see-all">Lihat Semua</a>
                     </div>
                 </div>
                 <div class="table-wrap history-table-wrap">
@@ -1429,9 +1533,155 @@
                                         <td><span class="status {{ $verified ? 'verified' : 'pending' }}"><i
                                                     data-lucide="{{ $verified ? 'check-circle' : 'clock' }}"></i>{{ $statusText }}</span>
                                         </td>
-                                        <td><a class="view-btn" href="#" onclick="return false;" title="Detail laporan"><i
-                                                    data-lucide="eye"></i></a></td>
+                                        @php
+                                            $detailKey = data_get($laporan, 'id', $loop->index);
+                                            $detailId = 'report-detail-' . $detailKey;
+                                            $reportCode = data_get($laporan, 'report_code', data_get($laporan, 'id_laporan', '-'));
+                                            $reportLocation = data_get($laporan, 'task_location', data_get($laporan, 'lokasi', '-')) ?: '-';
+                                            $reportNotes = data_get($laporan, 'notes', data_get($laporan, 'catatan', '-')) ?: '-';
+                                            $verificationNotes = data_get($laporan, 'verification_notes', data_get($laporan, 'catatan_verifikasi', ''));
+                                            $reportPhotos = data_get($laporan, 'photo_paths', []);
+                                            if (is_string($reportPhotos)) {
+                                                $decodedPhotos = json_decode($reportPhotos, true);
+                                                $reportPhotos = is_array($decodedPhotos)
+                                                    ? $decodedPhotos
+                                                    : (trim($reportPhotos) !== '' ? [$reportPhotos] : []);
+                                            } elseif ($reportPhotos instanceof \Illuminate\Support\Collection) {
+                                                $reportPhotos = $reportPhotos->all();
+                                            } elseif ($reportPhotos instanceof \Traversable) {
+                                                $reportPhotos = iterator_to_array($reportPhotos);
+                                            }
+                                            if (!is_array($reportPhotos)) {
+                                                $reportPhotos = [];
+                                            }
+                                        @endphp
+                                        <td>
+                                            <button type="button" class="view-btn" data-report-detail="{{ $detailId }}"
+                                                aria-label="Lihat detail {{ $reportCode }}" title="Lihat detail laporan">
+                                                <i data-lucide="eye"></i>
+                                            </button>
+                                        </td>
                                     </tr>
+                                    <template id="{{ $detailId }}">
+                                        <div class="detail-summary">
+                                            <div class="detail-field">
+                                                <span>Nomor Laporan</span>
+                                                <strong>{{ $reportCode }}</strong>
+                                            </div>
+                                            <div class="detail-field">
+                                                <span>Tanggal Pekerjaan</span>
+                                                <strong>{{ $tanggal ? \Illuminate\Support\Carbon::parse($tanggal)->format('d M Y') : '-' }}</strong>
+                                            </div>
+                                            <div class="detail-field">
+                                                <span>Jenis Tugas</span>
+                                                <strong>{{ $namaTugas }}</strong>
+                                            </div>
+                                            <div class="detail-field">
+                                                <span>Lokasi</span>
+                                                <strong>{{ $reportLocation }}</strong>
+                                            </div>
+                                            <div class="detail-field detail-field-wide">
+                                                <span>Status Verifikasi</span>
+                                                <strong class="detail-status {{ $verified ? 'verified' : 'pending' }}">{{ $statusText }}</strong>
+                                            </div>
+                                        </div>
+                                        <div class="detail-section">
+                                            <h3>Hasil Pekerjaan &amp; Catatan</h3>
+                                            <p>{{ $reportNotes }}</p>
+                                        </div>
+                                        @if ($verificationNotes)
+                                            <div class="detail-section">
+                                                <h3>Catatan Verifikasi</h3>
+                                                <p>{{ $verificationNotes }}</p>
+                                            </div>
+                                        @endif
+                                        <div class="detail-section">
+                                            <h3>Dokumentasi Foto</h3>
+                                            @if (count($reportPhotos))
+                                                <div class="detail-photos">
+                                                    @foreach ($reportPhotos as $photoIndex => $photoPath)
+                                                        @php
+                                                            // Path dari database biasanya relatif, misalnya:
+                                                            // laporan-pekerjaan/3/nama-file.jpg
+                                                            $normalizedPhotoPath = str_replace('\\', '/', trim((string) $photoPath));
+                                                            $rawPhotoPath = $normalizedPhotoPath;
+                                                            $normalizedPhotoPath = preg_replace('#^.*?/(?:storage/app/(?:public|private)/)#i', '', $normalizedPhotoPath);
+                                                            $normalizedPhotoPath = preg_replace('#^(?:(?:storage/app/(?:public|private)|app/(?:public|private)|public/storage|storage|public|app)/)+#i', '', $normalizedPhotoPath);
+                                                            $normalizedPhotoPath = ltrim($normalizedPhotoPath, '/');
+                                                            $publicPhotoUrl = \Illuminate\Support\Facades\Storage::disk('public')->url($normalizedPhotoPath);
+
+                                                            $photoContents = null;
+                                                            $photoMimeType = 'image/jpeg';
+                                                            $photoDisplayUrl = '';
+
+                                                            // Cek kedua disk Laravel. Pada beberapa versi Laravel, disk local
+                                                            // berada di storage/app/private, bukan storage/app/public.
+                                                            foreach (['public', 'local'] as $photoDiskName) {
+                                                                try {
+                                                                    $photoDisk = \Illuminate\Support\Facades\Storage::disk($photoDiskName);
+                                                                    if ($photoDisk->exists($normalizedPhotoPath)) {
+                                                                        $photoContents = $photoDisk->get($normalizedPhotoPath);
+                                                                        $photoMimeType = $photoDisk->mimeType($normalizedPhotoPath) ?: 'image/jpeg';
+                                                                        break;
+                                                                    }
+                                                                } catch (\Throwable $photoReadError) {
+                                                                    // Lanjutkan ke disk/lokasi berikutnya.
+                                                                }
+                                                            }
+
+                                                            // Fallback untuk proyek lama atau konfigurasi storage khusus.
+                                                            if ($photoContents === null) {
+                                                                $photoCandidates = [
+                                                                    $rawPhotoPath,
+                                                                    storage_path('app/public/' . $normalizedPhotoPath),
+                                                                    storage_path('app/private/' . $normalizedPhotoPath),
+                                                                    storage_path('app/' . $normalizedPhotoPath),
+                                                                    public_path('storage/' . $normalizedPhotoPath),
+                                                                    public_path($normalizedPhotoPath),
+                                                                ];
+
+                                                                foreach ($photoCandidates as $photoCandidate) {
+                                                                    if (is_file($photoCandidate) && is_readable($photoCandidate)) {
+                                                                        $candidateContents = @file_get_contents($photoCandidate);
+                                                                        if ($candidateContents === false) {
+                                                                            continue;
+                                                                        }
+                                                                        $photoContents = $candidateContents;
+                                                                        if (function_exists('mime_content_type')) {
+                                                                            $photoMimeType = mime_content_type($photoCandidate) ?: 'image/jpeg';
+                                                                        }
+                                                                        break;
+                                                                    }
+                                                                }
+                                                            }
+
+                                                            // Jika database menyimpan URL lengkap, gunakan URL tersebut
+                                                            // setelah semua kemungkinan file lokal dicoba.
+                                                            if ($photoContents === null && preg_match('#^https?://#i', (string) $photoPath)) {
+                                                                $photoDisplayUrl = trim((string) $photoPath);
+                                                            } elseif ($photoContents !== null && strpos($photoMimeType, 'image/') === 0) {
+                                                                $photoDisplayUrl = 'data:' . $photoMimeType . ';base64,' . base64_encode($photoContents);
+                                                            }
+
+                                                            if ($photoDisplayUrl === '') {
+                                                                $photoDisplayUrl = \Illuminate\Support\Facades\Storage::disk('public')->url($normalizedPhotoPath);
+                                                            }
+                                                        @endphp
+                                                        <a href="{{ $photoDisplayUrl }}" target="_blank" rel="noopener noreferrer" title="Buka foto dokumentasi">
+                                                            <img
+                                                                src="{{ $photoDisplayUrl }}"
+                                                                data-fallback-src="{{ $publicPhotoUrl }}"
+                                                                alt="Dokumentasi laporan"
+                                                                loading="lazy"
+                                                                onerror="if (this.dataset.fallbackTried !== '1') { this.dataset.fallbackTried = '1'; this.src = this.dataset.fallbackSrc; this.parentElement.href = this.dataset.fallbackSrc; } else { this.style.display = 'none'; this.parentElement.classList.add('photo-load-error'); this.parentElement.textContent = 'Foto belum ditemukan pada disk public/local. Periksa photo_paths dan file di storage/app/private atau storage/app/public.'; }">
+                                                        </a>
+                                                    @endforeach
+                                                </div>
+                                            @else
+                                                <p class="detail-muted">Tidak ada foto yang dilampirkan.</p>
+                                            @endif
+                                        </div>
+                                    </template>
                                 @endforeach
                             </tbody>
                         </table>
@@ -1439,6 +1689,25 @@
                         <div class="empty-history">Belum ada riwayat laporan untuk ditampilkan.</div>
                     @endif
                 </div>
+            </section>
+        </div>
+
+        <div class="detail-modal" id="reportDetailModal" aria-hidden="true">
+            <div class="detail-modal-backdrop" data-close-report-detail></div>
+            <section class="detail-modal-card" role="dialog" aria-modal="true" aria-labelledby="detailModalTitle">
+                <header class="detail-modal-header">
+                    <div>
+                        <span class="detail-modal-eyebrow">INFORMASI LAPORAN</span>
+                        <h2 id="detailModalTitle">Detail Laporan Pekerjaan</h2>
+                    </div>
+                    <button type="button" class="detail-modal-close" data-close-report-detail aria-label="Tutup detail">
+                        <i data-lucide="x"></i>
+                    </button>
+                </header>
+                <div class="detail-modal-content" id="reportDetailContent"></div>
+                <footer class="detail-modal-footer">
+                    <button type="button" class="detail-close-button" data-close-report-detail>Tutup</button>
+                </footer>
             </section>
         </div>
     </main>
@@ -1490,6 +1759,49 @@
                 });
             });
         }
+
+        // Buka detail laporan melalui ikon mata.
+        const reportDetailModal = document.getElementById('reportDetailModal');
+        const reportDetailContent = document.getElementById('reportDetailContent');
+        let previousFocusedElement = null;
+
+        function closeReportDetail() {
+            if (!reportDetailModal) return;
+            reportDetailModal.classList.remove('show');
+            reportDetailModal.setAttribute('aria-hidden', 'true');
+            document.body.style.overflow = '';
+            if (previousFocusedElement) previousFocusedElement.focus();
+        }
+
+        document.querySelectorAll('[data-report-detail]').forEach(function (button) {
+            button.addEventListener('click', function () {
+                const templateId = this.getAttribute('data-report-detail');
+                const template = document.getElementById(templateId);
+                if (!template || !reportDetailModal || !reportDetailContent) return;
+
+                previousFocusedElement = this;
+                reportDetailContent.replaceChildren(template.content.cloneNode(true));
+                reportDetailModal.classList.add('show');
+                reportDetailModal.setAttribute('aria-hidden', 'false');
+                document.body.style.overflow = 'hidden';
+
+                if (window.lucide) lucide.createIcons();
+                const closeButton = reportDetailModal.querySelector('.detail-modal-close');
+                if (closeButton) closeButton.focus();
+            });
+        });
+
+        if (reportDetailModal) {
+            reportDetailModal.querySelectorAll('[data-close-report-detail]').forEach(function (element) {
+                element.addEventListener('click', closeReportDetail);
+            });
+        }
+
+        document.addEventListener('keydown', function (event) {
+            if (event.key === 'Escape' && reportDetailModal?.classList.contains('show')) {
+                closeReportDetail();
+            }
+        });
 
         document.addEventListener('DOMContentLoaded', function () {
             const notificationButton = document.getElementById('notificationButton');
