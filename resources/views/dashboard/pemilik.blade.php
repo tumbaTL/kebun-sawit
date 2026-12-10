@@ -1082,58 +1082,6 @@
 
         /* =====================================================
 
-           FLOATING BUTTON
-
-        ===================================================== */
-
-        .floating-button {
-
-            position: fixed;
-
-            right: 25px;
-
-            bottom: 17px;
-
-            width: 40px;
-
-            height: 40px;
-
-            border-radius: 50%;
-
-            background: #08751b;
-
-            color: white;
-
-            border: none;
-
-            display: flex;
-
-            align-items: center;
-
-            justify-content: center;
-
-            box-shadow: 0 3px 10px rgba(0, 0, 0, .2);
-
-            cursor: pointer;
-
-        }
-
-        .floating-button svg {
-
-            width: 20px;
-
-            height: 20px;
-
-        }
-
-        .floating-button:hover {
-
-            background: #066414;
-
-        }
-
-        /* =====================================================
-
            RESPONSIVE
 
         ===================================================== */
@@ -2373,14 +2321,6 @@
             </section>
 
         </main>
-
-        <!-- FLOATING BUTTON -->
-
-        <button class="floating-button">
-
-            <i data-lucide="plus"></i>
-
-        </button>
 
     </div>
 
