@@ -36,7 +36,7 @@
             font: inherit;
         }
 
-        /* SIDEBAR — disamakan dengan Input Pekerjaan */
+        /* APP DAN SIDEBAR */
         .app {
             width: 100%;
             min-height: 100vh;
@@ -91,6 +91,7 @@
             border-radius: 0 22px 22px 0;
             transition: .2s;
             font-size: 11.5px;
+            line-height: 1.35;
         }
 
         .menu-item svg {
@@ -128,6 +129,7 @@
         .sidebar-bottom {
             margin-top: auto;
             padding: 0 10px 16px;
+            flex-shrink: 0;
         }
 
         .sidebar-divider {
@@ -167,33 +169,48 @@
         .main {
             flex: 1;
             min-width: 0;
-            min-height: 100vh;
+            min-height: calc(100vh - 62px);
             display: flex;
             flex-direction: column;
+            padding-top: 62px;
         }
 
+        /* HEADER UTAMA — disamakan dengan Kelola Perawatan */
         .topbar {
+            position: fixed;
+            z-index: 30;
+            top: 0;
+            left: 195px;
+            right: 0;
+            height: 62px;
             min-height: 62px;
-            background: #fff;
-            border-bottom: 1px solid #dfe3df;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            padding: 0 22px;
-            flex-shrink: 0;
-            gap: 18px;
+            padding: 0 28px;
+            gap: 20px;
+            background: #ffffff;
+            border-bottom: 1px solid #e5eae5;
         }
 
         .top-brand {
-            color: #086b22;
+            min-width: 0;
+            color: #117232;
             font-size: 18px;
             font-weight: 700;
+            line-height: 1.3;
+            letter-spacing: -0.4px;
+            transform: translateX(-6px);
+            white-space: nowrap;
         }
 
         .top-right {
+            margin-left: auto;
             display: flex;
             align-items: center;
-            gap: 20px;
+            gap: 12px;
+            flex-shrink: 0;
+            transform: translateX(16px); /* kompensasi scrollbar agar sejajar dengan Kelola Perawatan */
         }
 
         .search-top {
@@ -206,11 +223,12 @@
             gap: 9px;
             padding: 0 12px;
             background: #f8f9f8;
+            flex-shrink: 0;
         }
 
         .search-top svg {
-            width: 15px;
-            height: 15px;
+            width: 13px;
+            height: 13px;
             color: #414841;
             flex-shrink: 0;
         }
@@ -218,50 +236,354 @@
         .search-top input {
             width: 100%;
             min-width: 0;
-            border: none;
-            outline: none;
+            border: 0;
+            outline: 0;
             background: transparent;
             font-family: inherit;
             font-size: 11px;
             color: #555;
         }
 
-        .top-icon {
+        .search-top input::placeholder {
+            color: #8b908b;
+        }
+
+        .dropdown-wrapper {
             position: relative;
-            color: #3f4640;
             display: flex;
+            align-items: center;
+            flex-shrink: 0;
         }
 
-        .top-icon svg {
-            width: 18px;
-            height: 18px;
-        }
-
-        .notification-dot {
-            position: absolute;
-            width: 6px;
-            height: 6px;
-            background: #ef2929;
-            border-radius: 50%;
-            right: -2px;
-            top: 0;
-        }
-
-        .profile-avatar {
-            width: 30px;
-            height: 30px;
-            border-radius: 50%;
-            background: #2c853d;
-            border: 2px solid #d7ead8;
-            color: white;
+        .top-icon {
+            width: 38px;
+            height: 38px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 10px;
-            font-weight: 600;
+            position: relative;
+            border: 0;
+            border-radius: 10px;
+            background: #f4f7f4;
+            color: #4e594f;
+            cursor: pointer;
+            transition: all .2s ease;
+            flex-shrink: 0;
+        }
+
+        .top-icon:hover {
+            background: #e9f4e9;
+            color: #167a37;
+        }
+
+        .top-icon:focus-visible {
+            outline: 2px solid #16803b;
+            outline-offset: 3px;
+        }
+
+        .top-icon svg {
+            width: 19px;
+            height: 19px;
+            stroke-width: 1.8;
+        }
+
+        .notification-dot {
+            width: 7px;
+            height: 7px;
+            position: absolute;
+            right: 8px;
+            top: 7px;
+            background: #e32929;
+            border: 1.5px solid #fff;
+            border-radius: 50%;
+        }
+
+        /* DROPDOWN NOTIFIKASI DAN PENGATURAN */
+        .dropdown-panel {
+            display: none;
+            position: absolute;
+            top: calc(100% + 12px);
+            right: 0;
+            width: 340px;
+            max-width: calc(100vw - 24px);
+            background: #fff;
+            border: 1px solid #e2e9e2;
+            border-radius: 12px;
+            box-shadow: 0 12px 32px rgba(25, 55, 30, .14);
+            z-index: 1500;
             overflow: hidden;
         }
 
+        .dropdown-panel.show {
+            display: block;
+            animation: dropdownFade .18s ease;
+        }
+
+        @keyframes dropdownFade {
+            from {
+                opacity: 0;
+                transform: translateY(-5px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .dropdown-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 14px 16px;
+            border-bottom: 1px solid #edf1ed;
+        }
+
+        .dropdown-header strong {
+            display: block;
+            color: #263329;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .dropdown-header small {
+            display: block;
+            color: #7c877d;
+            font-size: 10px;
+            margin-top: 3px;
+        }
+
+        .text-action {
+            border: 0;
+            background: transparent;
+            color: #08751b;
+            font-family: inherit;
+            font-size: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .text-action:disabled {
+            opacity: .45;
+            cursor: default;
+        }
+
+        .notification-list {
+            max-height: 330px;
+            overflow-y: auto;
+        }
+
+        .notification-item {
+            width: 100%;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 12px 16px;
+            border: 0;
+            border-bottom: 1px solid #f0f3f0;
+            background: #fff;
+            text-align: left;
+            font-family: inherit;
+            cursor: pointer;
+        }
+
+        .notification-item:hover {
+            background: #f7faf7;
+        }
+
+        .notification-item.is-read {
+            background: #fafbfa;
+        }
+
+        .notification-symbol {
+            width: 30px;
+            height: 30px;
+            min-width: 30px;
+            border-radius: 9px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #167a37;
+            background: #edf7ee;
+        }
+
+        .notification-symbol svg {
+            width: 15px;
+            height: 15px;
+        }
+
+        .notification-copy {
+            min-width: 0;
+            flex: 1;
+        }
+
+        .notification-copy strong {
+            display: block;
+            color: #303830;
+            font-size: 11px;
+            font-weight: 600;
+            margin-bottom: 2px;
+        }
+
+        .notification-copy p {
+            color: #687268;
+            font-size: 10px;
+            line-height: 1.5;
+            overflow-wrap: anywhere;
+        }
+
+        .notification-copy time {
+            display: block;
+            color: #929a92;
+            font-size: 9px;
+            margin-top: 4px;
+        }
+
+        .notification-item.is-read .notification-copy strong,
+        .notification-item.is-read .notification-copy p,
+        .notification-item.is-read .notification-copy time {
+            color: #929a92;
+        }
+
+        .unread-indicator {
+            width: 7px;
+            height: 7px;
+            min-width: 7px;
+            margin-top: 5px;
+            border-radius: 50%;
+            background: #e32929;
+        }
+
+        .notification-item.is-read .unread-indicator {
+            display: none;
+        }
+
+        .dropdown-empty {
+            padding: 25px 18px;
+            text-align: center;
+            color: #7b857b;
+            font-size: 11px;
+            line-height: 1.6;
+        }
+
+        .dropdown-empty svg {
+            width: 24px;
+            height: 24px;
+            color: #91a091;
+            margin-bottom: 7px;
+        }
+
+        .settings-panel {
+            width: 290px;
+        }
+
+        .settings-option {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 13px 16px;
+            border-bottom: 1px solid #edf1ed;
+        }
+
+        .settings-option strong {
+            display: block;
+            color: #303830;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .settings-option small {
+            display: block;
+            color: #788278;
+            font-size: 10px;
+            margin-top: 3px;
+        }
+
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 37px;
+            height: 21px;
+            flex-shrink: 0;
+        }
+
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .switch-slider {
+            position: absolute;
+            inset: 0;
+            background: #cdd5cd;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .switch-slider:before {
+            content: "";
+            position: absolute;
+            width: 15px;
+            height: 15px;
+            left: 3px;
+            top: 3px;
+            background: #fff;
+            border-radius: 50%;
+            transition: .2s;
+        }
+
+        .switch input:checked+.switch-slider {
+            background: #16813a;
+        }
+
+        .switch input:checked+.switch-slider:before {
+            transform: translateX(16px);
+        }
+
+        .settings-footer {
+            padding: 12px 16px;
+        }
+
+        .settings-footer button {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border: 0;
+            background: transparent;
+            color: #d33a3a;
+            font-family: inherit;
+            font-size: 10px;
+            cursor: pointer;
+        }
+
+        .settings-footer svg {
+            width: 14px;
+            height: 14px;
+        }
+
+        .main.compact-mode .content {
+            padding: 10px 14px 20px;
+        }
+
+        .main.compact-mode .card-head,
+        .main.compact-mode .table-head {
+            padding-top: 12px;
+            padding-bottom: 12px;
+        }
+
+        .main.reduce-motion *,
+        .main.reduce-motion *::before,
+        .main.reduce-motion *::after {
+            animation: none !important;
+            transition: none !important;
+        }
+
+        /* KONTEN */
         .content {
             flex: 1;
             padding: 16px 20px 26px;
@@ -551,6 +873,8 @@
             display: grid;
             place-items: center;
             min-height: 29px;
+            border: 0;
+            background: transparent;
             border-radius: 7px;
             font-size: 10px;
             color: #3e493f;
@@ -878,15 +1202,28 @@
             }
 
             .topbar {
+                left: 65px;
                 padding: 0 12px;
+                gap: 8px;
             }
 
             .top-brand {
                 font-size: 15px;
+                transform: none;
+            }
+
+            .top-right {
+                gap: 7px;
+                transform: none;
             }
 
             .search-top {
                 display: none;
+            }
+
+            .top-icon {
+                width: 34px;
+                height: 34px;
             }
 
             .content {
@@ -904,14 +1241,99 @@
             .field-row {
                 grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
             }
+
+            .dropdown-panel {
+                position: fixed;
+                top: 85px;
+                right: 12px;
+                left: 75px;
+                width: auto;
+                max-width: 340px;
+            }
         }
     </style>
-
-<link rel="stylesheet" href="{{ asset('css/staff-background.css') }}">
-
+    <link rel="stylesheet" href="{{ asset('css/staff-background.css') }}">
 </head>
 
 <body>
+            <header class="topbar">
+                <div class="top-brand">Kelola Jadwal</div>
+                @php
+                    $headerNotifications = collect();
+                    $headerUnreadCount = 0;
+                    if (auth()->check() && \Illuminate\Support\Facades\Schema::hasTable('notifications')) {
+                        $headerNotifications = auth()->user()->notifications()->latest()->take(5)->get();
+                        $headerUnreadCount = auth()->user()->unreadNotifications()->count();
+                    }
+                @endphp
+                <div class="top-right">
+                    <label class="search-top" for="scheduleSearch">
+                        <i data-lucide="search"></i>
+                        <input type="search" id="scheduleSearch" placeholder="Cari jadwal..."
+                            oninput="searchSchedules()" aria-label="Cari jadwal">
+                    </label>
+
+                    <div class="dropdown-wrapper" id="notificationWrapper">
+                        <button type="button" class="top-icon" id="notificationButton" aria-label="Buka notifikasi"
+                            aria-expanded="false">
+                            <i data-lucide="bell"></i>
+                            <span class="notification-dot" id="notificationDot"
+                                style="{{ $headerUnreadCount > 0 ? '' : 'display:none;' }}"></span>
+                        </button>
+                        <div class="dropdown-panel notification-panel" id="notificationPanel" role="dialog"
+                            aria-label="Notifikasi terbaru">
+                            <div class="dropdown-header">
+                                <div><strong>Notifikasi</strong><small>Informasi terbaru sistem kebun</small></div>
+                                <button type="button" class="text-action" id="markAllRead">Tandai dibaca</button>
+                            </div>
+                            <div class="notification-list" id="notificationList">
+                                @forelse ($headerNotifications as $notification)
+                                    <button type="button" class="notification-item"
+                                        data-notification-id="{{ $notification->id }}"
+                                        data-read="{{ $notification->read_at ? 'true' : 'false' }}">
+                                        <span class="notification-symbol"><i data-lucide="clipboard-list"></i></span>
+                                        <span class="notification-copy">
+                                            <strong>{{ data_get($notification->data, 'title', data_get($notification->data, 'judul', 'Notifikasi baru')) }}</strong>
+                                            <p>{{ data_get($notification->data, 'message', data_get($notification->data, 'pesan', data_get($notification->data, 'body', 'Ada pembaruan pada sistem kebun.'))) }}
+                                            </p>
+                                            <time>{{ $notification->created_at?->diffForHumans() }}</time>
+                                        </span>
+                                        @if (!$notification->read_at)<span class="unread-indicator"></span>@endif
+                                    </button>
+                                @empty
+                                    <div class="dropdown-empty"><i data-lucide="bell-off"></i><br>Belum ada notifikasi
+                                        terbaru.</div>
+                                @endforelse
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dropdown-wrapper" id="settingsWrapper">
+                        <button type="button" class="top-icon" id="settingsButton" aria-label="Buka pengaturan"
+                            aria-expanded="false"><i data-lucide="settings"></i></button>
+                        <div class="dropdown-panel settings-panel" id="settingsPanel" role="dialog"
+                            aria-label="Pengaturan dashboard">
+                            <div class="dropdown-header">
+                                <div><strong>Pengaturan</strong><small>Sesuaikan tampilan halaman</small></div>
+                            </div>
+                            <div class="settings-option">
+                                <div><strong>Tampilan ringkas</strong><small>Mengurangi jarak antar komponen</small>
+                                </div>
+                                <label class="switch"><input type="checkbox" id="compactMode"><span
+                                        class="switch-slider"></span></label>
+                            </div>
+                            <div class="settings-option">
+                                <div><strong>Kurangi animasi</strong><small>Mengurangi efek transisi</small></div>
+                                <label class="switch"><input type="checkbox" id="reduceMotion"><span
+                                        class="switch-slider"></span></label>
+                            </div>
+                            <div class="settings-footer"><button type="button" id="resetSettings"><i
+                                        data-lucide="rotate-ccw"></i>Reset pengaturan</button></div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
     <div class="app">
         <aside class="sidebar">
             <div class="brand">
@@ -934,30 +1356,16 @@
                             data-lucide="archive"></i><span>Kelola Perawatan</span></a>
                     <a href="{{ route('pemilik.jadwal') }}"
                         class="menu-item {{ request()->routeIs('pemilik.jadwal') ? 'active' : '' }}"><i
-                            data-lucide="calendar-days"></i><span>Kelola Jadwal</span>
-                    </a>
-
+                            data-lucide="calendar-days"></i><span>Kelola Jadwal</span></a>
                     <a href="{{ route('pemilik.verifikasi-laporan') }}"
-                        class="menu-item {{ request()->routeIs('pemilik.verifikasi-laporan*') ? 'active' : '' }}">
-
-                        <i data-lucide="clipboard-check"></i>
-
-                        <span>Verifikasi Laporan</span>
-                    </a>
-
+                        class="menu-item {{ request()->routeIs('pemilik.verifikasi-laporan*') ? 'active' : '' }}"><i
+                            data-lucide="clipboard-check"></i><span>Verifikasi Laporan</span></a>
                     <a href="{{ route('staf.penjualan') }}"
-                        class="menu-item {{ request()->routeIs('staf.penjualan*') ? 'active' : '' }}">
-                        <i data-lucide="chart-no-axes-combined"></i>
-                        <span>Laporan Penjualan</span>
-                    </a>
-
+                        class="menu-item {{ request()->routeIs('staf.penjualan*') ? 'active' : '' }}"><i
+                            data-lucide="chart-no-axes-combined"></i><span>Laporan Penjualan</span></a>
                     <a href="{{ route('staf.hasil-penjualan') }}"
-                        class="menu-item {{ request()->routeIs('staf.hasil-penjualan') ? 'active' : '' }}">
-                        <i data-lucide="factory"></i>
-                        <span>Hasil Penjualan ke Pabrik</span>
-                    </a>
-
-
+                        class="menu-item {{ request()->routeIs('staf.hasil-penjualan') ? 'active' : '' }}"><i
+                            data-lucide="factory"></i><span>Hasil Penjualan ke Pabrik</span></a>
                 @elseif (auth()->user()->role === 'pemilik')
                     <a href="{{ route('pemilik.keuangan') }}"
                         class="menu-item {{ request()->routeIs('pemilik.keuangan') ? 'active' : '' }}"><i
@@ -966,7 +1374,9 @@
             </nav>
             <div class="sidebar-bottom">
                 <div class="sidebar-divider"></div>
-                <a href="#" class="support"><i data-lucide="circle-help"></i><span>Support</span></a>
+                <a href="#" class="support"
+                    onclick="alert('Silakan hubungi administrator untuk bantuan.'); return false;"><i
+                        data-lucide="circle-help"></i><span>Support</span></a>
                 <a href="{{ route('logout') }}" class="logout"
                     onclick="event.preventDefault(); document.getElementById('logout-form').submit();"><i
                         data-lucide="log-out"></i><span>Logout</span></a>
@@ -975,30 +1385,11 @@
         </aside>
 
         <main class="main">
-            <header class="topbar">
-                <div class="top-brand">Kelola Jadwal</div>
-                <div class="top-right">
-                    <label class="search-top"><i data-lucide="search"></i><input type="search" id="scheduleSearch"
-                            placeholder="Cari jadwal..." oninput="searchSchedules()"></label>
-                    <div class="top-icon"><i data-lucide="bell"></i><span class="notification-dot"></span></div>
-                    <div class="top-icon"><i data-lucide="settings"></i></div>
-                    <div class="profile-avatar">
-                        @php
-                            $name = auth()->user()->name ?? 'Staf Kebun';
-                            $initials = collect(explode(' ', $name))->filter()->map(fn($word) => strtoupper(substr($word, 0, 1)))->take(2)->implode('');
-                        @endphp
-                        {{ $initials ?: 'SK' }}
-                    </div>
-                </div>
-            </header>
-
-            <section class="content">
+<section class="content">
                 @if (session('success'))
-                    <div class="flash success" role="status">{{ session('success') }}</div>
-                @endif
+                <div class="flash success" role="status">{{ session('success') }}</div>@endif
                 @if ($errors->any())
-                    <div class="flash error" role="alert">Periksa kembali formulir. {{ $errors->first() }}</div>
-                @endif
+                <div class="flash error" role="alert">Periksa kembali formulir. {{ $errors->first() }}</div>@endif
 
                 <div class="page-header">
                     <div class="page-heading">
@@ -1032,8 +1423,7 @@
                             @if ($selectedSchedule)
                                 <form class="form-body" id="scheduleForm"
                                     action="{{ route('pemilik.jadwal.update', $selectedSchedule) }}" method="POST">
-                                    @csrf
-                                    @method('PUT')
+                                    @csrf @method('PUT')
                             @else
                                     <form class="form-body" id="scheduleForm" action="{{ route('pemilik.jadwal.store') }}"
                                         method="POST">
@@ -1134,10 +1524,8 @@
                     <section class="card">
                         <div class="table-head">
                             <div class="table-title">Daftar Jadwal Pemeliharaan</div>
-                            <div class="table-actions">
-                                <button type="button" onclick="exportSchedule()"><i
-                                        data-lucide="download"></i>Export</button>
-                            </div>
+                            <div class="table-actions"><button type="button" onclick="exportSchedule()"><i
+                                        data-lucide="download"></i>Export</button></div>
                         </div>
                         <div class="table-wrap">
                             <table id="scheduleTable">
@@ -1200,15 +1588,135 @@
     <script>
         if (window.lucide) lucide.createIcons();
 
+        // DROPDOWN NOTIFIKASI DAN PENGATURAN
+        document.addEventListener('DOMContentLoaded', function () {
+            const notificationButton = document.getElementById('notificationButton');
+            const notificationPanel = document.getElementById('notificationPanel');
+            const settingsButton = document.getElementById('settingsButton');
+            const settingsPanel = document.getElementById('settingsPanel');
+            const notificationDot = document.getElementById('notificationDot');
+            const notificationItems = Array.from(document.querySelectorAll('[data-notification-id]'));
+            const markAllRead = document.getElementById('markAllRead');
+
+            function closeHeaderPanels() {
+                notificationPanel?.classList.remove('show');
+                settingsPanel?.classList.remove('show');
+                notificationButton?.setAttribute('aria-expanded', 'false');
+                settingsButton?.setAttribute('aria-expanded', 'false');
+            }
+
+            notificationButton?.addEventListener('click', function (event) {
+                event.stopPropagation();
+                const wasOpen = notificationPanel.classList.contains('show');
+                closeHeaderPanels();
+                if (!wasOpen) {
+                    notificationPanel.classList.add('show');
+                    notificationButton.setAttribute('aria-expanded', 'true');
+                }
+            });
+
+            settingsButton?.addEventListener('click', function (event) {
+                event.stopPropagation();
+                const wasOpen = settingsPanel.classList.contains('show');
+                closeHeaderPanels();
+                if (!wasOpen) {
+                    settingsPanel.classList.add('show');
+                    settingsButton.setAttribute('aria-expanded', 'true');
+                }
+            });
+
+            document.addEventListener('click', function (event) {
+                if (!event.target.closest('.dropdown-wrapper')) closeHeaderPanels();
+            });
+            document.addEventListener('keydown', function (event) {
+                if (event.key === 'Escape') closeHeaderPanels();
+            });
+
+            // Status baca disimpan di browser perangkat ini.
+            const READ_KEY = 'kebunsawit_jadwal_read_notifications';
+            function getReadIds() {
+                try {
+                    const parsed = JSON.parse(localStorage.getItem(READ_KEY) || '[]');
+                    return Array.isArray(parsed) ? parsed.map(String) : [];
+                } catch (error) { return []; }
+            }
+            function updateReadState() {
+                const savedIds = getReadIds();
+                let unreadCount = 0;
+                notificationItems.forEach(function (item) {
+                    const id = String(item.dataset.notificationId);
+                    const readInDatabase = item.dataset.read === 'true';
+                    const isRead = readInDatabase || savedIds.includes(id);
+                    item.classList.toggle('is-read', isRead);
+                    const indicator = item.querySelector('.unread-indicator');
+                    if (isRead && indicator) indicator.remove();
+                    if (!isRead) unreadCount++;
+                });
+                if (notificationDot) notificationDot.style.display = unreadCount > 0 ? 'block' : 'none';
+                if (markAllRead) markAllRead.disabled = unreadCount === 0;
+            }
+            notificationItems.forEach(function (item) {
+                item.addEventListener('click', function () {
+                    const ids = getReadIds();
+                    const id = String(item.dataset.notificationId);
+                    if (!ids.includes(id)) ids.push(id);
+                    try { localStorage.setItem(READ_KEY, JSON.stringify(ids)); }
+                    catch (error) { console.warn('Status baca tidak dapat disimpan:', error); }
+                    updateReadState();
+                });
+            });
+            markAllRead?.addEventListener('click', function () {
+                const ids = notificationItems.map(item => String(item.dataset.notificationId));
+                try { localStorage.setItem(READ_KEY, JSON.stringify(ids)); }
+                catch (error) { console.warn('Status baca tidak dapat disimpan:', error); }
+                updateReadState();
+            });
+            updateReadState();
+
+            // PREFERENSI TAMPILAN
+            const SETTINGS_KEY = 'kebunsawit_jadwal_settings';
+            const compactMode = document.getElementById('compactMode');
+            const reduceMotion = document.getElementById('reduceMotion');
+            const resetSettings = document.getElementById('resetSettings');
+            const mainArea = document.querySelector('.main');
+            function getSettings() {
+                try { return JSON.parse(localStorage.getItem(SETTINGS_KEY) || '{}') || {}; }
+                catch (error) { return {}; }
+            }
+            function applySettings(settings) {
+                if (!mainArea || !compactMode || !reduceMotion) return;
+                compactMode.checked = settings.compact === true;
+                reduceMotion.checked = settings.reduceMotion === true;
+                mainArea.classList.toggle('compact-mode', compactMode.checked);
+                mainArea.classList.toggle('reduce-motion', reduceMotion.checked);
+            }
+            function saveSettings() {
+                const settings = { compact: compactMode.checked, reduceMotion: reduceMotion.checked };
+                try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings)); }
+                catch (error) { console.warn('Pengaturan tidak dapat disimpan:', error); }
+                applySettings(settings);
+            }
+            if (compactMode && reduceMotion) {
+                applySettings(getSettings());
+                compactMode.addEventListener('change', saveSettings);
+                reduceMotion.addEventListener('change', saveSettings);
+            }
+            resetSettings?.addEventListener('click', function () {
+                try { localStorage.removeItem(SETTINGS_KEY); }
+                catch (error) { console.warn('Pengaturan tidak dapat direset:', error); }
+                applySettings({});
+            });
+        });
+
         function focusScheduleForm() {
             document.getElementById('scheduleFormCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
             document.getElementById('activity').focus({ preventScroll: true });
         }
 
         function deleteSelectedSchedule() {
-            if (confirm('Yakin ingin menghapus jadwal yang sedang dipilih?')) {
-                document.getElementById('deleteScheduleForm').submit();
-            }
+            const deleteForm = document.getElementById('deleteScheduleForm');
+            if (!deleteForm) return;
+            if (confirm('Yakin ingin menghapus jadwal yang sedang dipilih?')) deleteForm.submit();
         }
 
         function searchSchedules() {
@@ -1216,37 +1724,30 @@
             const rows = document.querySelectorAll('#scheduleTable tbody tr');
             let visible = 0;
             rows.forEach(row => {
-                const match = row.innerText.toLowerCase().includes(query);
+                const isEmpty = !!row.querySelector('.empty-state');
+                const match = isEmpty || row.innerText.toLowerCase().includes(query);
                 row.hidden = !match;
-                if (match && !row.querySelector('.empty-state')) visible++;
+                if (match && !isEmpty) visible++;
             });
-            document.getElementById('rowCount').textContent = query ? 'Menampilkan ' + visible + ' jadwal yang cocok' : 'Menampilkan {{ $schedules->firstItem() ?? 0 }}–{{ $schedules->lastItem() ?? 0 }} dari {{ $schedules->total() }} jadwal';
-        }
-
-        function filterSchedules() {
-            const choice = prompt('Filter status jadwal:\nKetik: Terjadwal, Dalam Proses, Selesai, atau Mendesak.\nKosongkan untuk menampilkan semua.');
-            if (choice === null) return;
-            const filter = choice.trim().toLowerCase();
-            const rows = document.querySelectorAll('#scheduleTable tbody tr');
-            let visible = 0;
-            rows.forEach(row => {
-                const match = !filter || row.innerText.toLowerCase().includes(filter);
-                row.hidden = !match;
-                if (match && !row.querySelector('.empty-state')) visible++;
-            });
-            document.getElementById('rowCount').textContent = 'Menampilkan ' + visible + ' jadwal';
+            document.getElementById('rowCount').textContent = query
+                ? 'Menampilkan ' + visible + ' jadwal yang cocok'
+                : 'Menampilkan {{ $schedules->firstItem() ?? 0 }}–{{ $schedules->lastItem() ?? 0 }} dari {{ $schedules->total() }} jadwal';
         }
 
         function exportSchedule() {
             const table = document.getElementById('scheduleTable');
-            const rows = Array.from(table.querySelectorAll('thead tr, tbody tr')).filter(row => !row.hidden && !row.querySelector('.empty-state'));
-            const csv = rows.map(row => Array.from(row.cells).map(cell => '"' + cell.innerText.replace(/"/g, '""').trim() + '"').join(',')).join('\r\n');
+            const rows = Array.from(table.querySelectorAll('thead tr, tbody tr'))
+                .filter(row => !row.hidden && !row.querySelector('.empty-state'));
+            const csv = rows.map(row => Array.from(row.cells)
+                .map(cell => '"' + cell.innerText.replace(/"/g, '""').trim() + '"').join(',')).join('\r\n');
             const blob = new Blob(['\ufeff' + csv], { type: 'text/csv;charset=utf-8;' });
             const url = URL.createObjectURL(blob);
             const link = document.createElement('a');
             link.href = url;
             link.download = 'daftar-jadwal-pemeliharaan.csv';
+            document.body.appendChild(link);
             link.click();
+            link.remove();
             URL.revokeObjectURL(url);
         }
 
@@ -1288,12 +1789,13 @@
                 if (allScheduleDates.has(dateValue)) day.classList.add('has-schedule');
                 if (currentInputDate === dateValue) day.classList.add('selected');
                 day.disabled = muted;
-                day.addEventListener('click', () => {
+                day.addEventListener('click', function () {
                     document.getElementById('scheduleDate').value = dateValue;
                     renderCalendar();
                 });
                 holder.appendChild(day);
             }
+            if (window.lucide) lucide.createIcons();
         }
         function changeMonth(delta) {
             currentMonth.setMonth(currentMonth.getMonth() + delta);
