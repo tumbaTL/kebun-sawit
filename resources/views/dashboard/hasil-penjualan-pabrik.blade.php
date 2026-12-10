@@ -639,47 +639,44 @@
             }
         }
 
-        
-/* HEADER HALAMAN — disamakan dengan Laporan Penjualan */
-.main {
-    padding: 24px 22px 38px;
-}
+        /* HEADER HALAMAN — diseragamkan dengan halaman dashboard lainnya */
+        .main {
+            padding: 0 22px 38px;
+        }
 
-.topbar {
-    width: auto;
-    min-height: 62px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 15px;
-    padding: 0 28px;
-    margin: -24px -22px 24px;
-    background: #ffffff;
-    border-bottom: 1px solid #d9ded9;
-}
+        .topbar {
+            width: calc(100% + 44px);
+            height: 55px;
+            min-height: 55px;
+            margin: 0 -22px 18px;
+            padding: 0 28px;
+            font-family: 'Poppins', sans-serif;
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            background: #fff;
+            border-bottom: 1px solid #d9ded9;
+            box-sizing: border-box;
+        }
 
-.topbar h1 {
-    margin: 0;
-    font-size: 18px;
-    font-weight: 800;
-    color: #08752a;
-    line-height: 1.5;
-    margin-left: -3px;
-}
+        .topbar h1 {
+            margin: 0;
+            color: #08752a;
+            font-family: 'Poppins', sans-serif;
+            font-size: 22px;
+            font-weight: 700;
+            line-height: 1.2;
+        }
 
-.top-user {
-    font-size: 12px;
-    color: #667066;
-    white-space: nowrap;
-}
-
-.page-description {
-    color: #6b746b;
-    font-size: 12px;
-    margin: 5px 0 0;
-    line-height: 1.5;
-}
-
+        .top-user {
+            color: #667066;
+            font-family: 'Poppins', sans-serif;
+            font-size: 12px;
+            font-weight: 400;
+            white-space: nowrap;
+        }
 
         .page-description {
             margin: 0 0 22px;
@@ -703,10 +700,10 @@
 
             .topbar {
                 width: calc(100% + 24px);
-                min-height: 64px;
-                height: auto;
+                height: 55px;
+                min-height: 55px;
                 margin: 0 -12px 16px;
-                padding: 12px 16px;
+                padding: 0 16px;
                 align-items: center;
                 flex-direction: row;
             }
@@ -717,6 +714,516 @@
 
             .top-user {
                 font-size: 10px;
+            }
+        }
+
+
+        /* Wrapper mengikuti tinggi konten agar tabel tetap bisa digulir. */
+        .app {
+            height: auto;
+            min-height: 100vh;
+            overflow: visible;
+        }
+
+        /* HEADER UTAMA — disamakan dengan Kelola Perawatan dan Kelola Jadwal */
+        .topbar {
+            position: fixed;
+            z-index: 300;
+            top: 0;
+            left: 195px;
+            right: 0;
+            width: auto;
+            height: 62px;
+            min-height: 62px;
+            margin: 0;
+            padding: 0 28px;
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            background: #fff;
+            border-bottom: 1px solid #e5eae5;
+            box-sizing: border-box;
+        }
+
+        .top-brand {
+            min-width: 0;
+            margin: 0;
+            color: #117232;
+            font-family: 'Poppins', sans-serif;
+            font-size: 18px;
+            font-weight: 700;
+            line-height: 1.3;
+            letter-spacing: -0.4px;
+            transform: translateX(-6px);
+            white-space: nowrap;
+        }
+
+        .top-right {
+            margin-left: auto;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-shrink: 0;
+        }
+
+        .search-top {
+            width: 220px;
+            height: 38px;
+            border: 1px solid #d5dad5;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            padding: 0 12px;
+            background: #f8f9f8;
+            flex-shrink: 0;
+        }
+
+        .search-top svg {
+            width: 13px;
+            height: 13px;
+            color: #414841;
+            flex-shrink: 0;
+        }
+
+        .search-top input {
+            width: 100%;
+            min-width: 0;
+            border: 0;
+            outline: 0;
+            background: transparent;
+            font-family: inherit;
+            font-size: 11px;
+            color: #555;
+        }
+
+        .search-top input::placeholder {
+            color: #8b908b;
+        }
+
+        .dropdown-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+            flex-shrink: 0;
+        }
+
+        .top-icon {
+            width: 38px;
+            height: 38px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            border: 0;
+            border-radius: 10px;
+            background: #f4f7f4;
+            color: #4e594f;
+            cursor: pointer;
+            transition: all .2s ease;
+            flex-shrink: 0;
+        }
+
+        .top-icon:hover {
+            background: #e9f4e9;
+            color: #167a37;
+        }
+
+        .top-icon:focus-visible {
+            outline: 2px solid #16803b;
+            outline-offset: 3px;
+        }
+
+        .top-icon svg {
+            width: 19px;
+            height: 19px;
+            stroke-width: 1.8;
+        }
+
+        .notification-dot {
+            width: 7px;
+            height: 7px;
+            position: absolute;
+            right: 8px;
+            top: 7px;
+            background: #e32929;
+            border: 1.5px solid #fff;
+            border-radius: 50%;
+        }
+
+        .dropdown-panel {
+            display: none;
+            position: absolute;
+            top: calc(100% + 12px);
+            right: 0;
+            width: 340px;
+            max-width: calc(100vw - 24px);
+            background: #fff;
+            border: 1px solid #e2e9e2;
+            border-radius: 12px;
+            box-shadow: 0 12px 32px rgba(25, 55, 30, .14);
+            z-index: 1500;
+            overflow: hidden;
+        }
+
+        .dropdown-panel.show {
+            display: block;
+            animation: dropdownFade .18s ease;
+        }
+
+        @keyframes dropdownFade {
+            from {
+                opacity: 0;
+                transform: translateY(-5px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .dropdown-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 14px 16px;
+            border-bottom: 1px solid #edf1ed;
+        }
+
+        .dropdown-header strong {
+            display: block;
+            color: #263329;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .dropdown-header small {
+            display: block;
+            color: #7c877d;
+            font-size: 10px;
+            margin-top: 3px;
+        }
+
+        .text-action {
+            border: 0;
+            background: transparent;
+            color: #08751b;
+            font-family: inherit;
+            font-size: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .text-action:disabled {
+            opacity: .45;
+            cursor: default;
+        }
+
+        .notification-list {
+            max-height: 330px;
+            overflow-y: auto;
+        }
+
+        .notification-item {
+            width: 100%;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 12px 16px;
+            border: 0;
+            border-bottom: 1px solid #f0f3f0;
+            background: #fff;
+            text-align: left;
+            font-family: inherit;
+            cursor: pointer;
+        }
+
+        .notification-item:hover {
+            background: #f7faf7;
+        }
+
+        .notification-item.is-read {
+            background: #fafbfa;
+        }
+
+        .notification-symbol {
+            width: 30px;
+            height: 30px;
+            min-width: 30px;
+            border-radius: 9px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #167a37;
+            background: #edf7ee;
+        }
+
+        .notification-symbol svg {
+            width: 15px;
+            height: 15px;
+        }
+
+        .notification-copy {
+            min-width: 0;
+            flex: 1;
+        }
+
+        .notification-copy strong {
+            display: block;
+            color: #303830;
+            font-size: 11px;
+            font-weight: 600;
+            margin-bottom: 2px;
+        }
+
+        .notification-copy p {
+            color: #687268;
+            font-size: 10px;
+            line-height: 1.5;
+            overflow-wrap: anywhere;
+        }
+
+        .notification-copy time {
+            display: block;
+            color: #929a92;
+            font-size: 9px;
+            margin-top: 4px;
+        }
+
+        .notification-item.is-read .notification-copy strong,
+        .notification-item.is-read .notification-copy p,
+        .notification-item.is-read .notification-copy time {
+            color: #929a92;
+        }
+
+        .unread-indicator {
+            width: 7px;
+            height: 7px;
+            min-width: 7px;
+            margin-top: 5px;
+            border-radius: 50%;
+            background: #e32929;
+        }
+
+        .notification-item.is-read .unread-indicator {
+            display: none;
+        }
+
+        .dropdown-empty {
+            padding: 25px 18px;
+            text-align: center;
+            color: #7b857b;
+            font-size: 11px;
+            line-height: 1.6;
+        }
+
+        .dropdown-empty svg {
+            width: 24px;
+            height: 24px;
+            color: #91a091;
+            margin-bottom: 7px;
+        }
+
+        .settings-panel {
+            width: 290px;
+        }
+
+        .settings-option {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 13px 16px;
+            border-bottom: 1px solid #edf1ed;
+        }
+
+        .settings-option strong {
+            display: block;
+            color: #303830;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .settings-option small {
+            display: block;
+            color: #788278;
+            font-size: 10px;
+            margin-top: 3px;
+        }
+
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 37px;
+            height: 21px;
+            flex-shrink: 0;
+        }
+
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .switch-slider {
+            position: absolute;
+            inset: 0;
+            background: #cdd5cd;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .switch-slider:before {
+            content: "";
+            position: absolute;
+            width: 15px;
+            height: 15px;
+            left: 3px;
+            top: 3px;
+            background: #fff;
+            border-radius: 50%;
+            transition: .2s;
+        }
+
+        .switch input:checked+.switch-slider {
+            background: #16813a;
+        }
+
+        .switch input:checked+.switch-slider:before {
+            transform: translateX(16px);
+        }
+
+        .settings-footer {
+            padding: 12px 16px;
+        }
+
+        .settings-footer button {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border: 0;
+            background: transparent;
+            color: #d33a3a;
+            font-family: inherit;
+            font-size: 10px;
+            cursor: pointer;
+        }
+
+        .settings-footer svg {
+            width: 14px;
+            height: 14px;
+        }
+
+        .main.compact-mode .summary {
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+
+        .main.compact-mode .summary-card {
+            padding: 12px;
+            min-height: 100px;
+        }
+
+        .main.compact-mode .panel-head {
+            padding-top: 11px;
+            padding-bottom: 11px;
+        }
+
+        .main.reduce-motion *,
+        .main.reduce-motion *::before,
+        .main.reduce-motion *::after {
+            animation: none !important;
+            transition: none !important;
+        }
+
+        /* Header desktop tetap sejajar dengan halaman Kelola Jadwal */
+        .main {
+            width: calc(100% - 195px);
+            margin-left: 195px;
+            padding: 80px 22px 38px;
+            min-width: 0;
+        }
+
+        .page-description {
+            margin-top: 0;
+        }
+
+        @media (max-width: 720px) {
+            .topbar {
+                left: 65px;
+                padding: 0 12px;
+                gap: 8px;
+            }
+
+            .top-brand {
+                font-size: 15px;
+                transform: none;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+
+            .top-right {
+                gap: 7px;
+            }
+
+            .search-top {
+                width: min(175px, 31vw);
+                height: 34px;
+                padding: 0 9px;
+            }
+
+            .search-top input {
+                font-size: 9px;
+            }
+
+            .top-icon {
+                width: 34px;
+                height: 34px;
+            }
+
+            .main {
+                width: calc(100% - 65px);
+                margin-left: 65px;
+                padding: 72px 12px 24px;
+            }
+
+            .dropdown-panel {
+                position: fixed;
+                top: 74px;
+                right: 12px;
+                left: 75px;
+                width: auto;
+                max-width: 340px;
+            }
+        }
+
+        @media (max-width: 560px) {
+            .topbar {
+                height: 55px;
+                min-height: 55px;
+            }
+
+            .top-brand {
+                font-size: 13px;
+                max-width: 34vw;
+            }
+
+            .search-top {
+                width: min(145px, 29vw);
+            }
+
+            .top-right {
+                gap: 5px;
+            }
+
+            .main {
+                padding-top: 70px;
             }
         }
     </style>
@@ -781,7 +1288,83 @@
         </aside>
         <main class="main">
             <header class="topbar">
-                <h1>Hasil Penjualan ke Pabrik</h1>
+                <div class="top-brand">Hasil Penjualan ke Pabrik</div>
+                @php
+                    $headerNotifications = collect();
+                    $headerUnreadCount = 0;
+                    if (auth()->check() && \Illuminate\Support\Facades\Schema::hasTable('notifications')) {
+                        $headerNotifications = auth()->user()->notifications()->latest()->take(5)->get();
+                        $headerUnreadCount = auth()->user()->unreadNotifications()->count();
+                    }
+                @endphp
+                <div class="top-right">
+                    <label class="search-top" for="salesResultSearch">
+                        <i data-lucide="search"></i>
+                        <input type="search" id="salesResultSearch" placeholder="Cari hasil penjualan..."
+                            aria-label="Cari hasil penjualan" autocomplete="off">
+                    </label>
+
+                    <div class="dropdown-wrapper" id="notificationWrapper">
+                        <button type="button" class="top-icon" id="notificationButton" aria-label="Buka notifikasi"
+                            aria-expanded="false">
+                            <i data-lucide="bell"></i>
+                            <span class="notification-dot" id="notificationDot"
+                                style="{{ $headerUnreadCount > 0 ? '' : 'display:none;' }}"></span>
+                        </button>
+                        <div class="dropdown-panel notification-panel" id="notificationPanel" role="dialog"
+                            aria-label="Notifikasi terbaru">
+                            <div class="dropdown-header">
+                                <div><strong>Notifikasi</strong><small>Informasi terbaru sistem kebun</small></div>
+                                <button type="button" class="text-action" id="markAllRead">Tandai dibaca</button>
+                            </div>
+                            <div class="notification-list" id="notificationList">
+                                @forelse ($headerNotifications as $notification)
+                                    <button type="button" class="notification-item"
+                                        data-notification-id="{{ $notification->id }}"
+                                        data-read="{{ $notification->read_at ? 'true' : 'false' }}">
+                                        <span class="notification-symbol"><i data-lucide="clipboard-list"></i></span>
+                                        <span class="notification-copy">
+                                            <strong>{{ data_get($notification->data, 'title', data_get($notification->data, 'judul', 'Notifikasi baru')) }}</strong>
+                                            <p>{{ data_get($notification->data, 'message', data_get($notification->data, 'pesan', data_get($notification->data, 'body', 'Ada pembaruan pada sistem kebun.'))) }}
+                                            </p>
+                                            <time>{{ $notification->created_at?->diffForHumans() }}</time>
+                                        </span>
+                                        @if (!$notification->read_at)<span class="unread-indicator"></span>@endif
+                                    </button>
+                                @empty
+                                    <div class="dropdown-empty"><i data-lucide="bell-off"></i><br>Belum ada notifikasi
+                                        terbaru.</div>
+                                @endforelse
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dropdown-wrapper" id="settingsWrapper">
+                        <button type="button" class="top-icon" id="settingsButton" aria-label="Buka pengaturan"
+                            aria-expanded="false"><i data-lucide="settings"></i></button>
+                        <div class="dropdown-panel settings-panel" id="settingsPanel" role="dialog"
+                            aria-label="Pengaturan dashboard">
+                            <div class="dropdown-header">
+                                <div><strong>Pengaturan</strong><small>Sesuaikan tampilan halaman</small></div>
+                            </div>
+                            <div class="settings-option">
+                                <div><strong>Tampilan ringkas</strong><small>Mengurangi jarak antar komponen</small>
+                                </div>
+                                <label class="switch"><input type="checkbox" id="compactMode"><span
+                                        class="switch-slider"></span></label>
+                            </div>
+                            <div class="settings-option">
+                                <div><strong>Kurangi animasi</strong><small>Mengurangi efek transisi</small></div>
+                                <label class="switch"><input type="checkbox" id="reduceMotion"><span
+                                        class="switch-slider"></span></label>
+                            </div>
+                            <div class="settings-footer">
+                                <button type="button" id="resetSettings"><i data-lucide="rotate-ccw"></i>Reset
+                                    pengaturan</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </header>
             <section class="summary">
                 <article class="summary-card">
@@ -832,7 +1415,7 @@
                         </thead>
                         <tbody>
                             @forelse ($periodReports as $report)
-                                <tr>
+                                <tr class="sales-result-row">
                                     <td>{{ $report['period_start']->format('d M Y') }} –
                                         {{ $report['period_end']->format('d M Y') }}
                                     </td>
@@ -850,6 +1433,10 @@
                                         Laporan Penjualan.</td>
                                 </tr>
                             @endforelse
+                            <tr id="salesNoMatchRow" style="display:none;">
+                                <td colspan="6" class="empty">Tidak ada hasil penjualan yang cocok dengan pencarian.
+                                </td>
+                            </tr>
                         </tbody>
                     </table>
                 </div>
@@ -858,7 +1445,168 @@
             </section>
         </main>
     </div>
-    <script>if (window.lucide) window.lucide.createIcons();</script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            if (window.lucide) window.lucide.createIcons();
+
+            // PENCARIAN REKAP PENJUALAN — menyaring baris yang sudah ditampilkan.
+            const salesSearch = document.getElementById('salesResultSearch');
+            const salesRows = Array.from(document.querySelectorAll('.sales-result-row'));
+            const noMatchRow = document.getElementById('salesNoMatchRow');
+
+            function filterSalesResults() {
+                const keyword = (salesSearch?.value || '').trim().toLocaleLowerCase('id');
+                let visibleCount = 0;
+
+                salesRows.forEach(function (row) {
+                    const content = row.textContent.toLocaleLowerCase('id');
+                    const matched = !keyword || content.includes(keyword);
+                    row.style.display = matched ? '' : 'none';
+                    if (matched) visibleCount++;
+                });
+
+                if (noMatchRow) {
+                    noMatchRow.style.display = keyword && salesRows.length > 0 && visibleCount === 0 ? '' : 'none';
+                }
+            }
+
+            salesSearch?.addEventListener('input', filterSalesResults);
+
+            // DROPDOWN NOTIFIKASI DAN PENGATURAN.
+            const notificationButton = document.getElementById('notificationButton');
+            const notificationPanel = document.getElementById('notificationPanel');
+            const settingsButton = document.getElementById('settingsButton');
+            const settingsPanel = document.getElementById('settingsPanel');
+            const notificationDot = document.getElementById('notificationDot');
+            const notificationItems = Array.from(document.querySelectorAll('[data-notification-id]'));
+            const markAllRead = document.getElementById('markAllRead');
+
+            function closeHeaderPanels() {
+                notificationPanel?.classList.remove('show');
+                settingsPanel?.classList.remove('show');
+                notificationButton?.setAttribute('aria-expanded', 'false');
+                settingsButton?.setAttribute('aria-expanded', 'false');
+            }
+
+            notificationButton?.addEventListener('click', function (event) {
+                event.stopPropagation();
+                const wasOpen = notificationPanel?.classList.contains('show');
+                closeHeaderPanels();
+                if (!wasOpen && notificationPanel) {
+                    notificationPanel.classList.add('show');
+                    notificationButton.setAttribute('aria-expanded', 'true');
+                }
+            });
+
+            settingsButton?.addEventListener('click', function (event) {
+                event.stopPropagation();
+                const wasOpen = settingsPanel?.classList.contains('show');
+                closeHeaderPanels();
+                if (!wasOpen && settingsPanel) {
+                    settingsPanel.classList.add('show');
+                    settingsButton.setAttribute('aria-expanded', 'true');
+                }
+            });
+
+            document.addEventListener('click', function (event) {
+                if (!event.target.closest('.dropdown-wrapper')) closeHeaderPanels();
+            });
+
+            document.addEventListener('keydown', function (event) {
+                if (event.key === 'Escape') closeHeaderPanels();
+            });
+
+            // Status baca lokal di browser perangkat ini.
+            const READ_KEY = 'kebunsawit_hasil_penjualan_read_notifications';
+            function getReadIds() {
+                try {
+                    const saved = JSON.parse(localStorage.getItem(READ_KEY) || '[]');
+                    return Array.isArray(saved) ? saved.map(String) : [];
+                } catch (error) {
+                    return [];
+                }
+            }
+
+            function updateReadState() {
+                const savedIds = getReadIds();
+                let unreadCount = 0;
+
+                notificationItems.forEach(function (item) {
+                    const id = String(item.dataset.notificationId);
+                    const readInDatabase = item.dataset.read === 'true';
+                    const isRead = readInDatabase || savedIds.includes(id);
+                    item.classList.toggle('is-read', isRead);
+                    const indicator = item.querySelector('.unread-indicator');
+                    if (isRead && indicator) indicator.remove();
+                    if (!isRead) unreadCount++;
+                });
+
+                if (notificationDot) notificationDot.style.display = unreadCount > 0 ? 'block' : 'none';
+                if (markAllRead) markAllRead.disabled = unreadCount === 0;
+            }
+
+            notificationItems.forEach(function (item) {
+                item.addEventListener('click', function () {
+                    const ids = getReadIds();
+                    const id = String(item.dataset.notificationId);
+                    if (!ids.includes(id)) ids.push(id);
+                    try { localStorage.setItem(READ_KEY, JSON.stringify(ids)); }
+                    catch (error) { console.warn('Status baca tidak dapat disimpan:', error); }
+                    updateReadState();
+                });
+            });
+
+            markAllRead?.addEventListener('click', function () {
+                const ids = notificationItems.map(item => String(item.dataset.notificationId));
+                try { localStorage.setItem(READ_KEY, JSON.stringify(ids)); }
+                catch (error) { console.warn('Status baca tidak dapat disimpan:', error); }
+                updateReadState();
+            });
+            updateReadState();
+
+            // PREFERENSI TAMPILAN disimpan pada browser perangkat ini.
+            const SETTINGS_KEY = 'kebunsawit_hasil_penjualan_settings';
+            const compactMode = document.getElementById('compactMode');
+            const reduceMotion = document.getElementById('reduceMotion');
+            const resetSettings = document.getElementById('resetSettings');
+            const mainArea = document.querySelector('.main');
+
+            function getSettings() {
+                try { return JSON.parse(localStorage.getItem(SETTINGS_KEY) || '{}') || {}; }
+                catch (error) { return {}; }
+            }
+
+            function applySettings(settings) {
+                if (!mainArea || !compactMode || !reduceMotion) return;
+                compactMode.checked = settings.compact === true;
+                reduceMotion.checked = settings.reduceMotion === true;
+                mainArea.classList.toggle('compact-mode', compactMode.checked);
+                mainArea.classList.toggle('reduce-motion', reduceMotion.checked);
+            }
+
+            function saveSettings() {
+                const settings = {
+                    compact: compactMode.checked,
+                    reduceMotion: reduceMotion.checked
+                };
+                try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings)); }
+                catch (error) { console.warn('Pengaturan tidak dapat disimpan:', error); }
+                applySettings(settings);
+            }
+
+            if (compactMode && reduceMotion) {
+                applySettings(getSettings());
+                compactMode.addEventListener('change', saveSettings);
+                reduceMotion.addEventListener('change', saveSettings);
+            }
+
+            resetSettings?.addEventListener('click', function () {
+                try { localStorage.removeItem(SETTINGS_KEY); }
+                catch (error) { console.warn('Pengaturan tidak dapat direset:', error); }
+                applySettings({});
+            });
+        });
+    </script>
 
     <script src="{{ asset('js/count-up.js') }}" defer></script>
 
