@@ -321,6 +321,7 @@
             font-weight: 700;
             line-height: 1.3;
             letter-spacing: -0.4px;
+            transform: translateX(-6px);
         }
 
         .top-right {
@@ -404,48 +405,186 @@
 
 
         /* DROPDOWN NOTIFIKASI DAN PENGATURAN */
-        .top-dropdown-wrap { position: relative; display: flex; align-items: center; }
-        .top-icon { border: 0; font: inherit; }
-        .top-icon:focus-visible { outline: 2px solid #16803b; outline-offset: 3px; }
+        .top-dropdown-wrap {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .top-icon {
+            border: 0;
+            font: inherit;
+        }
+
+        .top-icon:focus-visible {
+            outline: 2px solid #16803b;
+            outline-offset: 3px;
+        }
+
         .dropdown-panel {
-            display: none; position: absolute; top: calc(100% + 12px); right: 0;
-            width: 340px; max-width: calc(100vw - 24px); background: #fff;
-            border: 1px solid #e2e9e2; border-radius: 12px;
-            box-shadow: 0 12px 32px rgba(25, 55, 30, .14); z-index: 1500; overflow: hidden;
+            display: none;
+            position: absolute;
+            top: calc(100% + 12px);
+            right: 0;
+            width: 340px;
+            max-width: calc(100vw - 24px);
+            background: #fff;
+            border: 1px solid #e2e9e2;
+            border-radius: 12px;
+            box-shadow: 0 12px 32px rgba(25, 55, 30, .14);
+            z-index: 1500;
+            overflow: hidden;
         }
-        .top-dropdown-wrap.is-open .dropdown-panel { display: block; }
+
+        .top-dropdown-wrap.is-open .dropdown-panel {
+            display: block;
+        }
+
         .dropdown-heading {
-            display: flex; align-items: center; justify-content: space-between;
-            padding: 14px 16px; border-bottom: 1px solid #edf1ed;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 16px;
+            border-bottom: 1px solid #edf1ed;
         }
-        .dropdown-heading strong { color: #263329; font-size: 12px; font-weight: 600; }
-        .dropdown-heading small { color: #7c877d; font-size: 10px; }
-        .dropdown-list { max-height: 330px; overflow-y: auto; }
-        .notification-item { display: flex; gap: 10px; padding: 12px 16px; border-bottom: 1px solid #f0f3f0; }
-        .notification-item:last-child { border-bottom: 0; }
+
+        .dropdown-heading strong {
+            color: #263329;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .dropdown-heading small {
+            color: #7c877d;
+            font-size: 10px;
+        }
+
+        .dropdown-list {
+            max-height: 330px;
+            overflow-y: auto;
+        }
+
+        .notification-item {
+            display: flex;
+            gap: 10px;
+            padding: 12px 16px;
+            border-bottom: 1px solid #f0f3f0;
+        }
+
+        .notification-item:last-child {
+            border-bottom: 0;
+        }
+
         .notification-symbol {
-            width: 30px; height: 30px; min-width: 30px; border-radius: 9px;
-            display: flex; align-items: center; justify-content: center;
-            color: #167a37; background: #edf7ee;
+            width: 30px;
+            height: 30px;
+            min-width: 30px;
+            border-radius: 9px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #167a37;
+            background: #edf7ee;
         }
-        .notification-symbol svg { width: 15px; height: 15px; }
-        .notification-copy { min-width: 0; flex: 1; }
-        .notification-copy strong { display: block; color: #303830; font-size: 11px; font-weight: 600; margin-bottom: 2px; }
-        .notification-copy p { color: #687268; font-size: 10px; line-height: 1.5; overflow-wrap: anywhere; }
-        .notification-copy time { display: block; color: #929a92; font-size: 9px; margin-top: 4px; }
-        .dropdown-empty { padding: 25px 18px; text-align: center; color: #7b857b; font-size: 11px; line-height: 1.6; }
-        .dropdown-empty svg { width: 24px; height: 24px; color: #91a091; margin-bottom: 7px; }
-        .settings-account { padding: 13px 16px; background: #f8faf8; border-bottom: 1px solid #edf1ed; }
-        .settings-account strong { display: block; color: #303830; font-size: 11px; font-weight: 600; }
-        .settings-account span { display: block; color: #788278; font-size: 10px; margin-top: 3px; overflow-wrap: anywhere; }
+
+        .notification-symbol svg {
+            width: 15px;
+            height: 15px;
+        }
+
+        .notification-copy {
+            min-width: 0;
+            flex: 1;
+        }
+
+        .notification-copy strong {
+            display: block;
+            color: #303830;
+            font-size: 11px;
+            font-weight: 600;
+            margin-bottom: 2px;
+        }
+
+        .notification-copy p {
+            color: #687268;
+            font-size: 10px;
+            line-height: 1.5;
+            overflow-wrap: anywhere;
+        }
+
+        .notification-copy time {
+            display: block;
+            color: #929a92;
+            font-size: 9px;
+            margin-top: 4px;
+        }
+
+        .dropdown-empty {
+            padding: 25px 18px;
+            text-align: center;
+            color: #7b857b;
+            font-size: 11px;
+            line-height: 1.6;
+        }
+
+        .dropdown-empty svg {
+            width: 24px;
+            height: 24px;
+            color: #91a091;
+            margin-bottom: 7px;
+        }
+
+        .settings-account {
+            padding: 13px 16px;
+            background: #f8faf8;
+            border-bottom: 1px solid #edf1ed;
+        }
+
+        .settings-account strong {
+            display: block;
+            color: #303830;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .settings-account span {
+            display: block;
+            color: #788278;
+            font-size: 10px;
+            margin-top: 3px;
+            overflow-wrap: anywhere;
+        }
+
         .settings-action {
-            width: 100%; display: flex; align-items: center; gap: 9px; padding: 12px 16px;
-            border: 0; background: #fff; color: #d33a3a; font-family: inherit;
-            font-size: 11px; text-align: left; cursor: pointer;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            padding: 12px 16px;
+            border: 0;
+            background: #fff;
+            color: #d33a3a;
+            font-family: inherit;
+            font-size: 11px;
+            text-align: left;
+            cursor: pointer;
         }
-        .settings-action:hover { background: #fff5f5; }
-        .settings-action svg { width: 15px; height: 15px; }
-        @media (max-width: 480px) { .dropdown-panel { right: -4px; width: 310px; } }
+
+        .settings-action:hover {
+            background: #fff5f5;
+        }
+
+        .settings-action svg {
+            width: 15px;
+            height: 15px;
+        }
+
+        @media (max-width: 480px) {
+            .dropdown-panel {
+                right: -4px;
+                width: 310px;
+            }
+        }
 
         /* =========================
 
@@ -1713,8 +1852,8 @@
 
                     <!-- DROPDOWN NOTIFIKASI -->
                     <div class="top-dropdown-wrap" data-dropdown>
-                        <button type="button" class="top-icon" data-dropdown-button
-                            aria-label="Buka notifikasi" aria-expanded="false">
+                        <button type="button" class="top-icon" data-dropdown-button aria-label="Buka notifikasi"
+                            aria-expanded="false">
                             <i data-lucide="bell"></i>
                             @if ($headerUnreadCount > 0)
                                 <span class="notification-dot"></span>
@@ -1732,7 +1871,8 @@
                                         <div class="notification-symbol"><i data-lucide="clipboard-list"></i></div>
                                         <div class="notification-copy">
                                             <strong>{{ data_get($notification->data, 'title', data_get($notification->data, 'judul', 'Notifikasi baru')) }}</strong>
-                                            <p>{{ data_get($notification->data, 'message', data_get($notification->data, 'pesan', data_get($notification->data, 'body', 'Ada pembaruan pada sistem kebun.'))) }}</p>
+                                            <p>{{ data_get($notification->data, 'message', data_get($notification->data, 'pesan', data_get($notification->data, 'body', 'Ada pembaruan pada sistem kebun.'))) }}
+                                            </p>
                                             <time>{{ $notification->created_at?->diffForHumans() }}</time>
                                         </div>
                                     </div>
@@ -1748,8 +1888,8 @@
 
                     <!-- DROPDOWN PENGATURAN -->
                     <div class="top-dropdown-wrap" data-dropdown>
-                        <button type="button" class="top-icon" data-dropdown-button
-                            aria-label="Buka pengaturan" aria-expanded="false">
+                        <button type="button" class="top-icon" data-dropdown-button aria-label="Buka pengaturan"
+                            aria-expanded="false">
                             <i data-lucide="settings"></i>
                         </button>
                         <div class="dropdown-panel" role="menu" aria-label="Pengaturan akun">
@@ -1892,10 +2032,10 @@
                                 <button type="button" class="btn btn-danger"
                                     onclick="alert('Fitur hapus belum dihubungkan ke database. Tidak ada data yang dihapus.');">
                                     Hapus
-                                <button type="button" class="export-btn" onclick="exportCSV()">
-                                    <i data-lucide="download"></i>
-                                    Ekspor CSV
-                                </button>
+                                    <button type="button" class="export-btn" onclick="exportCSV()">
+                                        <i data-lucide="download"></i>
+                                        Ekspor CSV
+                                    </button>
                                 </button>
                             </div>
                         </form>
