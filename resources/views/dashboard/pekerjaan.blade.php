@@ -190,6 +190,26 @@
 
         }
 
+        /* Label Data Pohon & Lokasi selalu satu baris, baik aktif maupun tidak */
+        .menu-item.menu-item-pohon-lokasi {
+            gap: 7px;
+            padding-left: 12px;
+            padding-right: 6px;
+        }
+
+        .menu-item.menu-item-pohon-lokasi svg {
+            width: 16px;
+            min-width: 16px;
+            flex: 0 0 16px;
+        }
+
+        .menu-item.menu-item-pohon-lokasi span {
+            min-width: 0;
+            white-space: nowrap;
+            font-size: 11.5px;
+            letter-spacing: -0.1px;
+        }
+
         /* =========================
 
            SIDEBAR BOTTOM
@@ -300,7 +320,6 @@
             font-weight: 700;
             line-height: 1.3;
             letter-spacing: -0.4px;
-            transform: translateX(-6px);
         }
 
         .top-right {
@@ -308,52 +327,6 @@
             align-items: center;
             gap: 12px;
             flex-shrink: 0;
-        }
-
-        .search-top {
-            width: 220px;
-            height: 34px;
-            border: 1px solid #d5dad5;
-            border-radius: 20px;
-            display: flex;
-            align-items: center;
-            gap: 9px;
-            padding: 0 12px;
-            background: #f8f9f8;
-        }
-
-        .search-top svg {
-
-            width: 15px;
-
-            height: 15px;
-
-            color: #414841;
-
-        }
-
-        .search-top input {
-
-            width: 100%;
-
-            border: none;
-
-            outline: none;
-
-            background: transparent;
-
-            font-family: inherit;
-
-            font-size: 11px;
-
-            color: #555;
-
-        }
-
-        .search-top input::placeholder {
-
-            color: #8b908b;
-
         }
 
         .top-icon {
@@ -724,10 +697,6 @@
 
             .top-right {
                 gap: 7px;
-            }
-
-            .search-top {
-                width: min(180px, 32vw);
             }
 
             .top-icon {
@@ -1325,6 +1294,47 @@
 
         }
 
+        .task-search {
+            width: 225px;
+            height: 28px;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 0 9px;
+            border: 1px solid #d3d9d3;
+            border-radius: 6px;
+            background: #f8f9f8;
+            flex: 0 1 225px;
+            min-width: 150px;
+        }
+
+        .task-search svg {
+            width: 13px;
+            height: 13px;
+            color: #657065;
+            flex-shrink: 0;
+        }
+
+        .task-search input {
+            width: 100%;
+            min-width: 0;
+            border: 0;
+            outline: 0;
+            background: transparent;
+            color: #505650;
+            font-family: inherit;
+            font-size: 9px;
+        }
+
+        .task-search input::placeholder {
+            color: #8b908b;
+        }
+
+        .task-search:focus-within {
+            border-color: #58a861;
+            box-shadow: 0 0 0 2px rgba(75, 170, 88, .08);
+        }
+
         .table-btn {
 
             height: 28px;
@@ -1848,12 +1858,6 @@
 
             }
 
-            .search-top {
-
-                width: 170px;
-
-            }
-
             .form-grid {
 
                 grid-template-columns: 1fr;
@@ -1869,6 +1873,22 @@
         }
 
         @media (max-width: 650px) {
+
+            .table-header {
+                align-items: flex-start;
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+
+            .table-tools {
+                width: 100%;
+                flex-wrap: wrap;
+            }
+
+            .task-search {
+                flex: 1 1 180px;
+                width: auto;
+            }
 
             .sidebar {
 
@@ -1896,12 +1916,6 @@
             .top-brand {
 
                 font-size: 15px;
-
-            }
-
-            .search-top {
-
-                width: 140px;
 
             }
 
@@ -1960,7 +1974,7 @@
                     </a>
 
                     <a href="{{ route('pemilik.pohon-lokasi') }}"
-                        class="menu-item {{ request()->routeIs('pemilik.pohon-lokasi') ? 'active' : '' }}">
+                        class="menu-item menu-item-pohon-lokasi {{ request()->routeIs('pemilik.pohon-lokasi') ? 'active' : '' }}">
 
                         <i data-lucide="map"></i>
 
@@ -2092,12 +2106,6 @@
                 @endphp
 
                 <div class="top-right">
-                    <!-- PENCARIAN -->
-                    <div class="search-top">
-                        <i data-lucide="search"></i>
-                        <input type="text" id="taskSearch" placeholder="Cari tugas..." oninput="searchTasks()">
-                    </div>
-
                     <!-- NOTIFIKASI -->
                     <div class="dropdown-wrapper" id="notificationWrapper">
                         <button type="button" class="top-icon" id="notificationButton" aria-label="Buka notifikasi"
@@ -2505,6 +2513,12 @@
                         </div>
 
                         <div class="table-tools">
+
+                            <label class="task-search" for="taskSearch">
+                                <i data-lucide="search"></i>
+                                <input type="text" id="taskSearch" placeholder="Cari tugas..." aria-label="Cari tugas"
+                                    oninput="searchTasks()">
+                            </label>
 
                             <button type="button" class="table-btn" onclick="exportTasksCsv()">
 
