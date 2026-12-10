@@ -880,7 +880,7 @@
 
         .activity-header {
 
-            height: 50px;
+            min-height: 50px;
 
             padding: 0 17px;
 
@@ -889,6 +889,8 @@
             align-items: center;
 
             justify-content: space-between;
+
+            gap: 14px;
 
             border-bottom: 1px solid #e1e4e1;
 
@@ -900,6 +902,57 @@
 
             font-weight: 600;
 
+            flex: 0 0 auto;
+
+        }
+
+        .activity-tools {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 14px;
+            min-width: 0;
+        }
+
+        .activity-search {
+            width: 220px;
+            max-width: 34vw;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            padding: 0 10px;
+            border: 1px solid #d5dad5;
+            border-radius: 9px;
+            background: #f8f9f8;
+            min-width: 0;
+        }
+
+        .activity-search svg {
+            width: 13px;
+            height: 13px;
+            color: #687168;
+            flex: 0 0 auto;
+        }
+
+        .activity-search input {
+            width: 100%;
+            min-width: 0;
+            border: 0;
+            outline: 0;
+            background: transparent;
+            color: #444b44;
+            font: inherit;
+            font-size: 10px;
+        }
+
+        .activity-search input::placeholder {
+            color: #8b908b;
+        }
+
+        .activity-search:focus-within {
+            border-color: #58a861;
+            box-shadow: 0 0 0 2px rgba(75, 170, 88, .08);
         }
 
         .view-all {
@@ -1109,6 +1162,23 @@
         }
 
         @media (max-width: 750px) {
+
+            .activity-header {
+                flex-wrap: wrap;
+                padding: 10px 12px;
+                gap: 8px;
+            }
+
+            .activity-tools {
+                width: 100%;
+                justify-content: space-between;
+                gap: 10px;
+            }
+
+            .activity-search {
+                width: min(220px, 65%);
+                max-width: none;
+            }
 
             body {
 
@@ -2221,15 +2291,21 @@
 
                         </div>
 
-                        <a href="#" class="view-all">
+                        <div class="activity-tools">
+                            <label class="activity-search" for="activitySearch">
+                                <i data-lucide="search"></i>
+                                <input type="search" id="activitySearch" placeholder="Cari aktivitas..."
+                                    aria-label="Cari aktivitas berdasarkan tanggal, kegiatan, pekerja, atau status">
+                            </label>
 
-                            Lihat Semua ›
-
-                        </a>
+                            <a href="#" class="view-all">
+                                Lihat Semua ›
+                            </a>
+                        </div>
 
                     </div>
 
-                    <table>
+                    <table id="activityTable">
 
                         <thead>
 
@@ -2269,7 +2345,7 @@
 
                         </thead>
 
-                        <tbody>
+                        <tbody id="activityTableBody">
                             @forelse ($recentActivities as $activity)
                                 @php
                                     $statusText = mb_strtolower($activity['status']);
@@ -2283,7 +2359,7 @@
                                         $statusClass = 'urgent';
                                     }
                                 @endphp
-                                <tr>
+                                <tr class="activity-row">
                                     <td class="date">
                                         {{ $activity['date'] ? $activity['date']->format('d M Y') : '—' }}
                                     </td>
@@ -2307,11 +2383,16 @@
                                     <td class="action"><i data-lucide="activity"></i></td>
                                 </tr>
                             @empty
-                                <tr>
+                                <tr class="activity-empty-db">
                                     <td colspan="5" style="text-align:center;padding:24px;">Belum ada aktivitas yang
                                         tersimpan di database.</td>
                                 </tr>
                             @endforelse
+                            <tr id="activityNoSearchResults" hidden>
+                                <td colspan="5" style="text-align:center;padding:24px;color:#687168;">
+                                    Tidak ada aktivitas yang cocok dengan pencarian.
+                                </td>
+                            </tr>
                         </tbody>
 
                     </table>
@@ -2521,6 +2602,35 @@
                 }
                 applySettings({});
             });
+
+            // PENCARIAN AKTIVITAS TERBARU
+            const activitySearch = document.getElementById('activitySearch');
+            const activityRows = Array.from(document.querySelectorAll('#activityTableBody .activity-row'));
+            const activityNoSearchResults = document.getElementById('activityNoSearchResults');
+            const activityEmptyDatabase = document.querySelector('#activityTableBody .activity-empty-db');
+
+            if (activitySearch) {
+                activitySearch.addEventListener('input', function () {
+                    const keyword = this.value.trim().toLocaleLowerCase('id');
+                    let visibleRows = 0;
+
+                    activityRows.forEach(function (row) {
+                        const rowText = row.textContent.toLocaleLowerCase('id');
+                        const matches = rowText.includes(keyword);
+                        row.style.display = matches ? '' : 'none';
+                        if (matches) visibleRows++;
+                    });
+
+                    // Baris ini hanya muncul ketika database tidak memiliki aktivitas.
+                    if (activityEmptyDatabase) {
+                        activityEmptyDatabase.style.display = activityRows.length === 0 ? '' : 'none';
+                    }
+
+                    if (activityNoSearchResults) {
+                        activityNoSearchResults.hidden = activityRows.length > 0 && visibleRows === 0;
+                    }
+                });
+            }
         });
     </script>
 
