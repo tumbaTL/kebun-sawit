@@ -1697,14 +1697,6 @@
 
                 <div class="top-right">
 
-                    <div class="search-top">
-
-                        <i data-lucide="search"></i>
-
-                        <input type="text" placeholder="Cari data pohon...">
-
-                    </div>
-
                     @php
                         // Ambil notifikasi Laravel jika tabel notifications sudah tersedia.
                         $headerNotifications = collect();
