@@ -185,7 +185,7 @@
 
             margin-top: auto;
 
-            padding: 0 10px 22px;
+            padding: 0 10px 16px;
 
         }
 
@@ -1365,8 +1365,15 @@
         }
 
         @keyframes dashboardDropdownIn {
-            from { opacity: 0; transform: translateY(-5px); }
-            to { opacity: 1; transform: translateY(0); }
+            from {
+                opacity: 0;
+                transform: translateY(-5px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
 
         .dropdown-header {
@@ -1410,9 +1417,19 @@
             cursor: pointer;
         }
 
-        .text-action:hover { text-decoration: underline; }
-        .text-action:disabled { opacity: .45; cursor: default; text-decoration: none; }
-        .clear-action { color: #c43b3b; }
+        .text-action:hover {
+            text-decoration: underline;
+        }
+
+        .text-action:disabled {
+            opacity: .45;
+            cursor: default;
+            text-decoration: none;
+        }
+
+        .clear-action {
+            color: #c43b3b;
+        }
 
         .notification-list {
             max-height: 330px;
@@ -1435,12 +1452,26 @@
             transition: background .18s ease;
         }
 
-        .notification-item:last-of-type { border-bottom: 0; }
-        .notification-item:hover { background: #f5faf5; }
-        .notification-item.is-read { background: #fafbfa; }
+        .notification-item:last-of-type {
+            border-bottom: 0;
+        }
+
+        .notification-item:hover {
+            background: #f5faf5;
+        }
+
+        .notification-item.is-read {
+            background: #fafbfa;
+        }
+
         .notification-item.is-read .notification-content strong,
-        .notification-item.is-read .notification-content small { color: #929a92; }
-        .notification-item.is-dismissed { display: none; }
+        .notification-item.is-read .notification-content small {
+            color: #929a92;
+        }
+
+        .notification-item.is-dismissed {
+            display: none;
+        }
 
         .notification-icon {
             display: flex;
@@ -1452,11 +1483,26 @@
             border-radius: 9px;
         }
 
-        .notification-icon svg { width: 16px; height: 16px; }
-        .urgent-icon { color: #d83232; background: #fff0ef; }
-        .schedule-icon { color: #167a37; background: #edf7ee; }
+        .notification-icon svg {
+            width: 16px;
+            height: 16px;
+        }
 
-        .notification-content { flex: 1; min-width: 0; }
+        .urgent-icon {
+            color: #d83232;
+            background: #fff0ef;
+        }
+
+        .schedule-icon {
+            color: #167a37;
+            background: #edf7ee;
+        }
+
+        .notification-content {
+            flex: 1;
+            min-width: 0;
+        }
+
         .notification-content strong {
             display: block;
             margin-bottom: 3px;
@@ -1464,12 +1510,14 @@
             font-size: 10.5px;
             font-weight: 600;
         }
+
         .notification-content small {
             display: block;
             color: #687268;
             font-size: 9.5px;
             line-height: 1.5;
         }
+
         .notification-content .notification-time {
             margin-top: 4px;
             color: #16803b;
@@ -1484,14 +1532,21 @@
             border-radius: 50%;
             background: #e32929;
         }
-        .notification-item.is-read .unread-indicator { visibility: hidden; }
+
+        .notification-item.is-read .unread-indicator {
+            visibility: hidden;
+        }
 
         .notification-empty {
             padding: 26px 16px;
             color: #7b857b;
             text-align: center;
         }
-        .notification-empty[hidden] { display: none !important; }
+
+        .notification-empty[hidden] {
+            display: none !important;
+        }
+
         .notification-empty svg {
             display: block;
             width: 25px;
@@ -1499,15 +1554,22 @@
             margin: 0 auto 8px;
             color: #91a091;
         }
+
         .notification-empty strong {
             display: block;
             margin-bottom: 4px;
             color: #596359;
             font-size: 10.5px;
         }
-        .notification-empty small { font-size: 9px; }
 
-        .settings-panel { width: 300px; }
+        .notification-empty small {
+            font-size: 9px;
+        }
+
+        .settings-panel {
+            width: 300px;
+        }
+
         .settings-option {
             display: flex;
             align-items: center;
@@ -1516,12 +1578,14 @@
             padding: 14px 16px;
             border-bottom: 1px solid #edf1ed;
         }
+
         .settings-option strong {
             display: block;
             color: #303830;
             font-size: 10.5px;
             font-weight: 600;
         }
+
         .settings-option small {
             display: block;
             margin-top: 3px;
@@ -1537,12 +1601,14 @@
             flex-shrink: 0;
             cursor: pointer;
         }
+
         .switch input {
             position: absolute;
             width: 1px;
             height: 1px;
             opacity: 0;
         }
+
         .switch-slider {
             position: absolute;
             inset: 0;
@@ -1550,6 +1616,7 @@
             background: #cbd3cb;
             transition: background .2s ease;
         }
+
         .switch-slider::before {
             position: absolute;
             top: 3px;
@@ -1561,9 +1628,16 @@
             content: "";
             transition: transform .2s ease;
         }
-        .switch input:checked + .switch-slider { background: #16803b; }
-        .switch input:checked + .switch-slider::before { transform: translateX(16px); }
-        .switch input:focus-visible + .switch-slider {
+
+        .switch input:checked+.switch-slider {
+            background: #16803b;
+        }
+
+        .switch input:checked+.switch-slider::before {
+            transform: translateX(16px);
+        }
+
+        .switch input:focus-visible+.switch-slider {
             outline: 2px solid #16803b;
             outline-offset: 3px;
         }
@@ -1575,6 +1649,7 @@
             gap: 8px;
             padding: 12px 16px;
         }
+
         .settings-footer button {
             display: inline-flex;
             align-items: center;
@@ -1587,8 +1662,16 @@
             font-size: 9.5px;
             cursor: pointer;
         }
-        .settings-footer button:hover { text-decoration: underline; }
-        .settings-footer button svg { width: 13px; height: 13px; }
+
+        .settings-footer button:hover {
+            text-decoration: underline;
+        }
+
+        .settings-footer button svg {
+            width: 13px;
+            height: 13px;
+        }
+
         .settings-footer small {
             color: #899189;
             font-size: 8px;
@@ -1596,13 +1679,34 @@
         }
 
         /* Mode tampilan ringkas */
-        .app.compact-mode .content { padding: 14px; }
-        .app.compact-mode .stat-card { height: 88px; padding: 12px 14px; }
-        .app.compact-mode .stats { margin-bottom: 10px; }
-        .app.compact-mode .middle { margin-bottom: 10px; }
-        .app.compact-mode .chart-card { height: 250px; }
-        .app.compact-mode .activity-header { height: 44px; }
-        .app.compact-mode td { height: 42px; }
+        .app.compact-mode .content {
+            padding: 14px;
+        }
+
+        .app.compact-mode .stat-card {
+            height: 88px;
+            padding: 12px 14px;
+        }
+
+        .app.compact-mode .stats {
+            margin-bottom: 10px;
+        }
+
+        .app.compact-mode .middle {
+            margin-bottom: 10px;
+        }
+
+        .app.compact-mode .chart-card {
+            height: 250px;
+        }
+
+        .app.compact-mode .activity-header {
+            height: 44px;
+        }
+
+        .app.compact-mode td {
+            height: 42px;
+        }
 
         /* Kurangi animasi */
         .app.reduce-motion *,
@@ -1621,10 +1725,15 @@
                 width: min(350px, calc(100vw - 85px));
                 max-width: none;
             }
-            .settings-panel { width: min(300px, calc(100vw - 85px)); }
-            .notification-header-actions { gap: 7px; }
-        }
 
+            .settings-panel {
+                width: min(300px, calc(100vw - 85px));
+            }
+
+            .notification-header-actions {
+                gap: 7px;
+            }
+        }
     </style>
 
     <link rel="stylesheet" href="{{ asset('css/staff-background.css') }}">
@@ -1798,8 +1907,8 @@
 
                     <!-- NOTIFIKASI -->
                     <div class="dropdown-wrapper" id="notificationWrapper">
-                        <button type="button" class="top-icon" id="notificationButton"
-                            aria-label="Buka notifikasi" aria-expanded="false" aria-controls="notificationPanel">
+                        <button type="button" class="top-icon" id="notificationButton" aria-label="Buka notifikasi"
+                            aria-expanded="false" aria-controls="notificationPanel">
                             <i data-lucide="bell"></i>
                             <span class="notification-dot" id="notificationDot" aria-hidden="true"></span>
                         </button>
@@ -1813,7 +1922,8 @@
                                 </div>
                                 <div class="notification-header-actions">
                                     <button type="button" class="text-action" id="markAllRead">Tandai dibaca</button>
-                                    <button type="button" class="text-action clear-action" id="clearNotifications">Bersihkan</button>
+                                    <button type="button" class="text-action clear-action"
+                                        id="clearNotifications">Bersihkan</button>
                                 </div>
                             </div>
 
@@ -1826,7 +1936,8 @@
                                         </span>
                                         <span class="notification-content">
                                             <strong>Tugas terlambat</strong>
-                                            <small>Ada {{ number_format($overdueTasks) }} tugas yang perlu segera diperiksa.</small>
+                                            <small>Ada {{ number_format($overdueTasks) }} tugas yang perlu segera
+                                                diperiksa.</small>
                                             <small class="notification-time">Perlu perhatian</small>
                                         </span>
                                         <span class="unread-indicator" aria-label="Belum dibaca"></span>
@@ -1841,7 +1952,8 @@
                                         </span>
                                         <span class="notification-content">
                                             <strong>Jadwal perawatan hari ini</strong>
-                                            <small>Terdapat {{ number_format($todaySchedules) }} jadwal perawatan hari ini.</small>
+                                            <small>Terdapat {{ number_format($todaySchedules) }} jadwal perawatan hari
+                                                ini.</small>
                                             <small class="notification-time">Jadwal hari ini</small>
                                         </span>
                                         <span class="unread-indicator" aria-label="Belum dibaca"></span>
@@ -1859,8 +1971,8 @@
 
                     <!-- PENGATURAN -->
                     <div class="dropdown-wrapper" id="settingsWrapper">
-                        <button type="button" class="top-icon" id="settingsButton"
-                            aria-label="Buka pengaturan" aria-expanded="false" aria-controls="settingsPanel">
+                        <button type="button" class="top-icon" id="settingsButton" aria-label="Buka pengaturan"
+                            aria-expanded="false" aria-controls="settingsPanel">
                             <i data-lucide="settings"></i>
                         </button>
 
@@ -1900,7 +2012,8 @@
                                     <i data-lucide="rotate-ccw"></i>
                                     Reset pengaturan
                                 </button>
-                                <small id="settingsSavedMessage" role="status" aria-live="polite">Pengaturan tersimpan otomatis di browser ini.</small>
+                                <small id="settingsSavedMessage" role="status" aria-live="polite">Pengaturan tersimpan
+                                    otomatis di browser ini.</small>
                             </div>
                         </section>
                     </div>
