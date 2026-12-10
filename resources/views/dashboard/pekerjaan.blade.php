@@ -57,16 +57,15 @@
 
         ========================= */
 
+        /* Kunci tinggi aplikasi agar scroll hanya terjadi di area content.
+           Ini menjaga posisi header konsisten di semua halaman dashboard. */
         .app {
-
             width: 100%;
-
-            min-height: 100vh;
-
+            height: 100vh;
+            min-height: 0;
             display: flex;
-
+            overflow: hidden;
             background: #f7f8f7;
-
         }
 
         /* =========================
@@ -268,17 +267,12 @@
         ========================= */
 
         .main {
-
             flex: 1;
-
             min-width: 0;
-
-            min-height: 100vh;
-
+            height: 100vh;
+            min-height: 0;
             display: flex;
-
             flex-direction: column;
-
         }
 
         /* =========================
@@ -288,65 +282,44 @@
         ========================= */
 
         .topbar {
-
-            height: 62px;
-
+            min-height: 62px;
             background: #ffffff;
-
-            border-bottom: 1px solid #dfe3df;
-
+            border-bottom: 1px solid #e5eae5;
             display: flex;
-
             align-items: center;
-
             justify-content: space-between;
-
-            padding: 0 22px;
-
+            padding: 0 28px;
+            gap: 20px;
             flex-shrink: 0;
-
         }
 
         .top-brand {
-
-            color: #086b22;
-
+            min-width: 0;
+            color: #117232;
             font-size: 18px;
-
             font-weight: 700;
-
+            line-height: 1.3;
+            letter-spacing: -0.4px;
+            transform: translateX(-6px);
         }
 
         .top-right {
-
             display: flex;
-
             align-items: center;
-
-            gap: 20px;
-
+            gap: 12px;
+            flex-shrink: 0;
         }
 
         .search-top {
-
             width: 220px;
-
             height: 34px;
-
             border: 1px solid #d5dad5;
-
             border-radius: 20px;
-
             display: flex;
-
             align-items: center;
-
             gap: 9px;
-
             padding: 0 12px;
-
             background: #f8f9f8;
-
         }
 
         .search-top svg {
@@ -384,37 +357,383 @@
         }
 
         .top-icon {
-
+            width: 38px;
+            height: 38px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
             position: relative;
+            border: 0;
+            border-radius: 10px;
+            background: #f4f7f4;
+            color: #4e594f;
+            cursor: pointer;
+            transition: all .2s ease;
+            flex-shrink: 0;
+        }
 
-            color: #3f4640;
+        .top-icon:hover {
+            background: #e9f4e9;
+            color: #167a37;
+        }
 
+        .top-icon:focus-visible {
+            outline: 2px solid #16803b;
+            outline-offset: 3px;
         }
 
         .top-icon svg {
-
-            width: 18px;
-
-            height: 18px;
-
+            width: 19px;
+            height: 19px;
+            stroke-width: 1.8;
         }
 
         .notification-dot {
-
+            width: 7px;
+            height: 7px;
             position: absolute;
-
-            width: 6px;
-
-            height: 6px;
-
-            background: #ef2929;
-
+            right: 8px;
+            top: 7px;
+            background: #e32929;
+            border: 1.5px solid #ffffff;
             border-radius: 50%;
+        }
 
-            right: -2px;
+        /* DROPDOWN NOTIFIKASI DAN PENGATURAN */
+        .dropdown-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
 
-            top: 0;
+        .dropdown-panel {
+            display: none;
+            position: absolute;
+            top: calc(100% + 12px);
+            right: 0;
+            width: 340px;
+            max-width: calc(100vw - 24px);
+            background: #ffffff;
+            border: 1px solid #e2e9e2;
+            border-radius: 12px;
+            box-shadow: 0 12px 32px rgba(25, 55, 30, .14);
+            z-index: 1500;
+            overflow: hidden;
+        }
 
+        .dropdown-panel.show {
+            display: block;
+            animation: dropdownFade .18s ease;
+        }
+
+        @keyframes dropdownFade {
+            from {
+                opacity: 0;
+                transform: translateY(-5px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .dropdown-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 14px 16px;
+            border-bottom: 1px solid #edf1ed;
+        }
+
+        .dropdown-header strong {
+            display: block;
+            color: #263329;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .dropdown-header small {
+            display: block;
+            color: #7c877d;
+            font-size: 10px;
+            margin-top: 3px;
+        }
+
+        .text-action {
+            border: 0;
+            background: transparent;
+            color: #08751b;
+            font-family: inherit;
+            font-size: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .text-action:disabled {
+            opacity: .45;
+            cursor: default;
+        }
+
+        .notification-list {
+            max-height: 330px;
+            overflow-y: auto;
+        }
+
+        .notification-item {
+            width: 100%;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 12px 16px;
+            border: 0;
+            border-bottom: 1px solid #f0f3f0;
+            background: #ffffff;
+            text-align: left;
+            font-family: inherit;
+            cursor: pointer;
+        }
+
+        .notification-item:hover {
+            background: #f7faf7;
+        }
+
+        .notification-item.is-read {
+            background: #fafbfa;
+        }
+
+        .notification-symbol {
+            width: 30px;
+            height: 30px;
+            min-width: 30px;
+            border-radius: 9px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #167a37;
+            background: #edf7ee;
+        }
+
+        .notification-symbol.urgent {
+            color: #d53636;
+            background: #fff0ef;
+        }
+
+        .notification-symbol svg {
+            width: 15px;
+            height: 15px;
+        }
+
+        .notification-copy {
+            min-width: 0;
+            flex: 1;
+        }
+
+        .notification-copy strong {
+            display: block;
+            color: #303830;
+            font-size: 11px;
+            font-weight: 600;
+            margin-bottom: 2px;
+        }
+
+        .notification-copy p {
+            color: #687268;
+            font-size: 10px;
+            line-height: 1.5;
+            overflow-wrap: anywhere;
+        }
+
+        .notification-copy time {
+            display: block;
+            color: #929a92;
+            font-size: 9px;
+            margin-top: 4px;
+        }
+
+        .notification-item.is-read .notification-copy strong,
+        .notification-item.is-read .notification-copy p,
+        .notification-item.is-read .notification-copy time {
+            color: #929a92;
+        }
+
+        .unread-indicator {
+            width: 7px;
+            height: 7px;
+            min-width: 7px;
+            margin-top: 5px;
+            border-radius: 50%;
+            background: #e32929;
+        }
+
+        .notification-item.is-read .unread-indicator {
+            display: none;
+        }
+
+        .dropdown-empty {
+            padding: 25px 18px;
+            text-align: center;
+            color: #7b857b;
+            font-size: 11px;
+            line-height: 1.6;
+        }
+
+        .dropdown-empty svg {
+            width: 24px;
+            height: 24px;
+            color: #91a091;
+            margin-bottom: 7px;
+        }
+
+        .settings-panel {
+            width: 290px;
+        }
+
+        .settings-option {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 13px 16px;
+            border-bottom: 1px solid #edf1ed;
+        }
+
+        .settings-option strong {
+            display: block;
+            color: #303830;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .settings-option small {
+            display: block;
+            color: #788278;
+            font-size: 10px;
+            margin-top: 3px;
+        }
+
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 37px;
+            height: 21px;
+            flex-shrink: 0;
+        }
+
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .switch-slider {
+            position: absolute;
+            inset: 0;
+            background: #cdd5cd;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .switch-slider:before {
+            content: "";
+            position: absolute;
+            width: 15px;
+            height: 15px;
+            left: 3px;
+            top: 3px;
+            background: #ffffff;
+            border-radius: 50%;
+            transition: .2s;
+        }
+
+        .switch input:checked+.switch-slider {
+            background: #16813a;
+        }
+
+        .switch input:checked+.switch-slider:before {
+            transform: translateX(16px);
+        }
+
+        .settings-footer {
+            padding: 12px 16px;
+        }
+
+        .settings-footer button {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border: 0;
+            background: transparent;
+            color: #d33a3a;
+            font-family: inherit;
+            font-size: 10px;
+            cursor: pointer;
+        }
+
+        .settings-footer svg {
+            width: 14px;
+            height: 14px;
+        }
+
+        /* PENGATURAN TAMPILAN */
+        .app.compact-mode .content {
+            padding: 6px;
+        }
+
+        .app.compact-mode .form-card {
+            padding: 10px 12px;
+        }
+
+        .app.compact-mode .form-grid {
+            row-gap: 7px;
+        }
+
+        .app.compact-mode .table-header {
+            min-height: 50px;
+            padding: 8px 12px;
+        }
+
+        .app.reduce-motion *,
+        .app.reduce-motion *::before,
+        .app.reduce-motion *::after {
+            animation: none !important;
+            transition: none !important;
+        }
+
+        @media (max-width: 480px) {
+            .dropdown-panel {
+                position: fixed;
+                top: 85px;
+                right: 12px;
+                left: 75px;
+                width: auto;
+                max-width: 340px;
+            }
+
+            .topbar {
+                padding: 0 12px;
+                gap: 8px;
+            }
+
+            .top-brand {
+                font-size: 15px;
+            }
+
+            .top-right {
+                gap: 7px;
+            }
+
+            .search-top {
+                width: min(180px, 32vw);
+            }
+
+            .top-icon {
+                width: 34px;
+                height: 34px;
+            }
         }
 
         .profile-avatar {
@@ -452,15 +771,11 @@
         ========================= */
 
         .content {
-
             flex: 1;
-
+            min-height: 0;
             overflow-y: auto;
-
             padding: 10px;
-
             background: #f7f8f7;
-
         }
 
         /* =========================
@@ -1564,9 +1879,18 @@
             }
 
             .topbar {
-
                 padding: 0 12px;
+                gap: 8px;
+            }
 
+            .top-right {
+                gap: 7px;
+                flex-shrink: 1;
+            }
+
+            .top-icon {
+                width: 34px;
+                height: 34px;
             }
 
             .top-brand {
@@ -1756,55 +2080,116 @@
                     Input Pekerjaan
 
                 </div>
+                @php
+                    // Ambil notifikasi Laravel jika tabel notifications tersedia.
+                    $headerNotifications = collect();
+                    $headerUnreadCount = 0;
+
+                    if (auth()->check() && \Illuminate\Support\Facades\Schema::hasTable('notifications')) {
+                        $headerNotifications = auth()->user()->notifications()->latest()->take(5)->get();
+                        $headerUnreadCount = auth()->user()->unreadNotifications()->count();
+                    }
+                @endphp
 
                 <div class="top-right">
-
+                    <!-- PENCARIAN -->
                     <div class="search-top">
-
                         <i data-lucide="search"></i>
-
                         <input type="text" id="taskSearch" placeholder="Cari tugas..." oninput="searchTasks()">
-
                     </div>
 
-                    <div class="top-icon">
+                    <!-- NOTIFIKASI -->
+                    <div class="dropdown-wrapper" id="notificationWrapper">
+                        <button type="button" class="top-icon" id="notificationButton" aria-label="Buka notifikasi"
+                            aria-expanded="false">
+                            <i data-lucide="bell"></i>
+                            @if ($headerUnreadCount > 0)
+                                <span class="notification-dot" id="notificationDot"></span>
+                            @else
+                                <span class="notification-dot" id="notificationDot" style="display:none;"></span>
+                            @endif
+                        </button>
 
-                        <i data-lucide="bell"></i>
-
-                        <span class="notification-dot"></span>
-
+                        <div class="dropdown-panel notification-panel" id="notificationPanel" role="dialog"
+                            aria-label="Notifikasi terbaru">
+                            <div class="dropdown-header">
+                                <div>
+                                    <strong>Notifikasi</strong>
+                                    <small>Informasi terbaru sistem kebun</small>
+                                </div>
+                                <button type="button" class="text-action" id="markAllRead">Tandai dibaca</button>
+                            </div>
+                            <div class="notification-list" id="notificationList">
+                                @forelse ($headerNotifications as $notification)
+                                    <button type="button" class="notification-item"
+                                        data-notification-id="{{ $notification->id }}"
+                                        data-read="{{ $notification->read_at ? 'true' : 'false' }}">
+                                        <span class="notification-symbol">
+                                            <i data-lucide="clipboard-list"></i>
+                                        </span>
+                                        <span class="notification-copy">
+                                            <strong>{{ data_get($notification->data, 'title', data_get($notification->data, 'judul', 'Notifikasi baru')) }}</strong>
+                                            <p>{{ data_get($notification->data, 'message', data_get($notification->data, 'pesan', data_get($notification->data, 'body', 'Ada pembaruan pada sistem kebun.'))) }}
+                                            </p>
+                                            <time>{{ $notification->created_at?->diffForHumans() }}</time>
+                                        </span>
+                                        @if (!$notification->read_at)
+                                            <span class="unread-indicator"></span>
+                                        @endif
+                                    </button>
+                                @empty
+                                    <div class="dropdown-empty">
+                                        <i data-lucide="bell-off"></i><br>
+                                        Belum ada notifikasi terbaru.
+                                    </div>
+                                @endforelse
+                            </div>
+                        </div>
                     </div>
 
-                    <div class="top-icon">
-
-                        <i data-lucide="settings"></i>
-
+                    <!-- PENGATURAN -->
+                    <div class="dropdown-wrapper" id="settingsWrapper">
+                        <button type="button" class="top-icon" id="settingsButton" aria-label="Buka pengaturan"
+                            aria-expanded="false">
+                            <i data-lucide="settings"></i>
+                        </button>
+                        <div class="dropdown-panel settings-panel" id="settingsPanel" role="dialog"
+                            aria-label="Pengaturan dashboard">
+                            <div class="dropdown-header">
+                                <div>
+                                    <strong>Pengaturan</strong>
+                                    <small>Sesuaikan tampilan dashboard</small>
+                                </div>
+                            </div>
+                            <div class="settings-option">
+                                <div>
+                                    <strong>Tampilan ringkas</strong>
+                                    <small>Mengurangi jarak antar komponen</small>
+                                </div>
+                                <label class="switch">
+                                    <input type="checkbox" id="compactMode">
+                                    <span class="switch-slider"></span>
+                                </label>
+                            </div>
+                            <div class="settings-option">
+                                <div>
+                                    <strong>Kurangi animasi</strong>
+                                    <small>Mematikan efek transisi</small>
+                                </div>
+                                <label class="switch">
+                                    <input type="checkbox" id="reduceMotion">
+                                    <span class="switch-slider"></span>
+                                </label>
+                            </div>
+                            <div class="settings-footer">
+                                <button type="button" id="resetSettings">
+                                    <i data-lucide="rotate-ccw"></i>
+                                    Reset pengaturan
+                                </button>
+                            </div>
+                        </div>
                     </div>
-
-                    <div class="profile-avatar">
-
-                        @php
-
-                            $name = Auth::user()->name ?? 'Pemilik Kebun';
-
-                            $initials = collect(explode(' ', $name))
-
-                                ->filter()
-
-                                ->map(fn($word) => strtoupper(substr($word, 0, 1)))
-
-                                ->take(2)
-
-                                ->implode('');
-
-                        @endphp
-
-                        {{ $initials ?: 'PK' }}
-
-                    </div>
-
                 </div>
-
             </header>
 
             <!-- =================================================
@@ -2444,6 +2829,168 @@
             link.click();
             URL.revokeObjectURL(url);
         }
+
+
+        // =====================================
+        // DROPDOWN NOTIFIKASI DAN PENGATURAN
+        // =====================================
+        document.addEventListener('DOMContentLoaded', function () {
+            const app = document.querySelector('.app');
+            const notificationButton = document.getElementById('notificationButton');
+            const notificationPanel = document.getElementById('notificationPanel');
+            const notificationDot = document.getElementById('notificationDot');
+            const settingsButton = document.getElementById('settingsButton');
+            const settingsPanel = document.getElementById('settingsPanel');
+
+            if (!app || !notificationButton || !notificationPanel || !settingsButton || !settingsPanel) {
+                return;
+            }
+
+            function closeDropdowns() {
+                notificationPanel.classList.remove('show');
+                settingsPanel.classList.remove('show');
+                notificationButton.setAttribute('aria-expanded', 'false');
+                settingsButton.setAttribute('aria-expanded', 'false');
+            }
+
+            notificationButton.addEventListener('click', function (event) {
+                event.stopPropagation();
+                const wasOpen = notificationPanel.classList.contains('show');
+                closeDropdowns();
+                if (!wasOpen) {
+                    notificationPanel.classList.add('show');
+                    notificationButton.setAttribute('aria-expanded', 'true');
+                }
+            });
+
+            settingsButton.addEventListener('click', function (event) {
+                event.stopPropagation();
+                const wasOpen = settingsPanel.classList.contains('show');
+                closeDropdowns();
+                if (!wasOpen) {
+                    settingsPanel.classList.add('show');
+                    settingsButton.setAttribute('aria-expanded', 'true');
+                }
+            });
+
+            document.addEventListener('click', function (event) {
+                if (!event.target.closest('.dropdown-wrapper')) closeDropdowns();
+            });
+
+            document.addEventListener('keydown', function (event) {
+                if (event.key === 'Escape') closeDropdowns();
+            });
+
+            // Status baca disimpan lokal di browser. Untuk sinkronisasi lintas perangkat,
+            // status baca perlu dihubungkan ke endpoint/database Laravel.
+            const READ_KEY = 'kebunsawit_input_pekerjaan_read_notifications';
+            const notificationItems = Array.from(document.querySelectorAll('[data-notification-id]'));
+            const markAllRead = document.getElementById('markAllRead');
+
+            function getReadIds() {
+                try {
+                    return JSON.parse(localStorage.getItem(READ_KEY) || '[]');
+                } catch (error) {
+                    return [];
+                }
+            }
+
+            function updateReadState() {
+                const savedIds = getReadIds();
+                let unreadCount = 0;
+
+                notificationItems.forEach(function (item) {
+                    const id = String(item.dataset.notificationId);
+                    const alreadyReadInDatabase = item.dataset.read === 'true';
+                    const isRead = alreadyReadInDatabase || savedIds.includes(id);
+                    item.classList.toggle('is-read', isRead);
+
+                    const indicator = item.querySelector('.unread-indicator');
+                    if (indicator && isRead) indicator.remove();
+                    if (!isRead) unreadCount++;
+                });
+
+                if (notificationDot) notificationDot.style.display = unreadCount > 0 ? 'block' : 'none';
+                if (markAllRead) markAllRead.disabled = unreadCount === 0;
+            }
+
+            notificationItems.forEach(function (item) {
+                item.addEventListener('click', function () {
+                    const id = String(item.dataset.notificationId);
+                    const savedIds = getReadIds();
+                    if (!savedIds.includes(id)) savedIds.push(id);
+                    try {
+                        localStorage.setItem(READ_KEY, JSON.stringify(savedIds));
+                    } catch (error) {
+                        console.warn('Status baca tidak dapat disimpan di browser:', error);
+                    }
+                    updateReadState();
+                });
+            });
+
+            if (markAllRead) {
+                markAllRead.addEventListener('click', function () {
+                    const allIds = notificationItems.map(item => String(item.dataset.notificationId));
+                    try {
+                        localStorage.setItem(READ_KEY, JSON.stringify(allIds));
+                    } catch (error) {
+                        console.warn('Status baca tidak dapat disimpan di browser:', error);
+                    }
+                    updateReadState();
+                });
+            }
+            updateReadState();
+
+            // Pengaturan tampilan disimpan di browser yang sedang digunakan.
+            const SETTINGS_KEY = 'kebunsawit_input_pekerjaan_settings';
+            const compactMode = document.getElementById('compactMode');
+            const reduceMotion = document.getElementById('reduceMotion');
+            const resetSettings = document.getElementById('resetSettings');
+
+            function getSettings() {
+                try {
+                    return JSON.parse(localStorage.getItem(SETTINGS_KEY) || '{}');
+                } catch (error) {
+                    return {};
+                }
+            }
+
+            function applySettings(settings) {
+                if (!compactMode || !reduceMotion) return;
+                compactMode.checked = settings.compact === true;
+                reduceMotion.checked = settings.reduceMotion === true;
+                app.classList.toggle('compact-mode', compactMode.checked);
+                app.classList.toggle('reduce-motion', reduceMotion.checked);
+            }
+
+            function saveSettings() {
+                const settings = {
+                    compact: compactMode.checked,
+                    reduceMotion: reduceMotion.checked
+                };
+                try {
+                    localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
+                } catch (error) {
+                    console.warn('Pengaturan tidak dapat disimpan di browser:', error);
+                }
+                applySettings(settings);
+            }
+
+            applySettings(getSettings());
+            if (compactMode) compactMode.addEventListener('change', saveSettings);
+            if (reduceMotion) reduceMotion.addEventListener('change', saveSettings);
+
+            if (resetSettings) {
+                resetSettings.addEventListener('click', function () {
+                    try {
+                        localStorage.removeItem(SETTINGS_KEY);
+                    } catch (error) {
+                        console.warn('Pengaturan tidak dapat direset:', error);
+                    }
+                    applySettings({});
+                });
+            }
+        });
 
         lucide.createIcons();
     </script>
