@@ -2009,10 +2009,6 @@
                                     placeholder="Cari ID, Lokasi, atau Kondisi...">
                             </div>
 
-                            <button type="submit" class="filter-btn" title="Terapkan Filter">
-                                <i data-lucide="filter"></i>
-                            </button>
-
                             @if (request()->filled('search') || request()->filled('block_id') || request()->filled('condition'))
                                 <a href="{{ route('pemilik.pohon-lokasi', ['per_page' => request('per_page', 25)]) }}"
                                     class="filter-btn" title="Reset Filter" style="text-decoration: none; color: #dc2020;">
