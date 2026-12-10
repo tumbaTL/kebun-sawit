@@ -95,7 +95,7 @@
 
         .sidebar-bottom {
             margin-top: auto;
-            padding: 0 10px 22px
+            padding: 0 10px 16px
         }
 
         .sidebar-divider {
