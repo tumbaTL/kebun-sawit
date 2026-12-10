@@ -301,171 +301,151 @@
 
         ========================= */
 
+        /* HEADER - disamakan dengan Dashboard */
         .topbar {
-
-            height: 62px;
-
+            min-height: 62px;
             background: #ffffff;
-
-            border-bottom: 1px solid #dfe3df;
-
+            border-bottom: 1px solid #e5eae5;
             display: flex;
-
             align-items: center;
-
             justify-content: space-between;
-
-            padding: 0 22px;
-
+            padding: 0 28px;
+            gap: 20px;
+            flex-shrink: 0;
         }
 
         .top-brand {
-
-            color: #086b22;
-
+            min-width: 0;
+            color: #117232;
             font-size: 18px;
-
             font-weight: 700;
-
+            line-height: 1.3;
+            letter-spacing: -0.4px;
         }
 
         .top-right {
-
             display: flex;
-
             align-items: center;
-
-            gap: 20px;
-
+            gap: 12px;
+            flex-shrink: 0;
         }
 
+        /* Kolom pencarian tetap dipertahankan */
         .search-top {
-
             width: 220px;
-
             height: 34px;
-
             border: 1px solid #d5dad5;
-
             border-radius: 20px;
-
             display: flex;
-
             align-items: center;
-
             gap: 9px;
-
             padding: 0 12px;
-
             background: #f8f9f8;
-
         }
 
         .search-top svg {
-
             width: 15px;
-
             height: 15px;
-
             color: #414841;
-
+            flex-shrink: 0;
         }
 
         .search-top input {
-
             width: 100%;
-
             border: none;
-
             outline: none;
-
             background: transparent;
-
             font-family: inherit;
-
             font-size: 11px;
-
             color: #555;
-
         }
 
         .search-top input::placeholder {
-
             color: #8b908b;
-
         }
 
+        /* Tombol notifikasi dan pengaturan seperti Dashboard */
         .top-icon {
-
+            width: 38px;
+            height: 38px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
             position: relative;
+            border-radius: 10px;
+            background: #f4f7f4;
+            color: #4e594f;
+            cursor: pointer;
+            transition: all .2s ease;
+            flex-shrink: 0;
+        }
 
-            color: #3f4640;
-
+        .top-icon:hover {
+            background: #e9f4e9;
+            color: #167a37;
         }
 
         .top-icon svg {
-
-            width: 18px;
-
-            height: 18px;
-
+            width: 19px;
+            height: 19px;
+            stroke-width: 1.8;
         }
 
         .notification-dot {
-
+            width: 7px;
+            height: 7px;
+            background: #e32929;
+            border: 1.5px solid #ffffff;
+            border-radius: 50%;
             position: absolute;
-
-            width: 6px;
-
-            height: 6px;
-
-            background: #ef2929;
-
-            border-radius: 50%;
-
-            right: -2px;
-
-            top: 0;
-
+            right: 8px;
+            top: 7px;
         }
 
-        .profile-avatar {
 
-            width: 30px;
-
-            height: 30px;
-
-            border-radius: 50%;
-
-            background: #2c853d;
-
-            border: 2px solid #d7ead8;
-
-            color: white;
-
-            display: flex;
-
-            align-items: center;
-
-            justify-content: center;
-
-            font-size: 10px;
-
-            font-weight: 600;
-
-            overflow: hidden;
-
+        /* DROPDOWN NOTIFIKASI DAN PENGATURAN */
+        .top-dropdown-wrap { position: relative; display: flex; align-items: center; }
+        .top-icon { border: 0; font: inherit; }
+        .top-icon:focus-visible { outline: 2px solid #16803b; outline-offset: 3px; }
+        .dropdown-panel {
+            display: none; position: absolute; top: calc(100% + 12px); right: 0;
+            width: 340px; max-width: calc(100vw - 24px); background: #fff;
+            border: 1px solid #e2e9e2; border-radius: 12px;
+            box-shadow: 0 12px 32px rgba(25, 55, 30, .14); z-index: 1500; overflow: hidden;
         }
-
-        .profile-avatar img {
-
-            width: 100%;
-
-            height: 100%;
-
-            object-fit: cover;
-
+        .top-dropdown-wrap.is-open .dropdown-panel { display: block; }
+        .dropdown-heading {
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 14px 16px; border-bottom: 1px solid #edf1ed;
         }
+        .dropdown-heading strong { color: #263329; font-size: 12px; font-weight: 600; }
+        .dropdown-heading small { color: #7c877d; font-size: 10px; }
+        .dropdown-list { max-height: 330px; overflow-y: auto; }
+        .notification-item { display: flex; gap: 10px; padding: 12px 16px; border-bottom: 1px solid #f0f3f0; }
+        .notification-item:last-child { border-bottom: 0; }
+        .notification-symbol {
+            width: 30px; height: 30px; min-width: 30px; border-radius: 9px;
+            display: flex; align-items: center; justify-content: center;
+            color: #167a37; background: #edf7ee;
+        }
+        .notification-symbol svg { width: 15px; height: 15px; }
+        .notification-copy { min-width: 0; flex: 1; }
+        .notification-copy strong { display: block; color: #303830; font-size: 11px; font-weight: 600; margin-bottom: 2px; }
+        .notification-copy p { color: #687268; font-size: 10px; line-height: 1.5; overflow-wrap: anywhere; }
+        .notification-copy time { display: block; color: #929a92; font-size: 9px; margin-top: 4px; }
+        .dropdown-empty { padding: 25px 18px; text-align: center; color: #7b857b; font-size: 11px; line-height: 1.6; }
+        .dropdown-empty svg { width: 24px; height: 24px; color: #91a091; margin-bottom: 7px; }
+        .settings-account { padding: 13px 16px; background: #f8faf8; border-bottom: 1px solid #edf1ed; }
+        .settings-account strong { display: block; color: #303830; font-size: 11px; font-weight: 600; }
+        .settings-account span { display: block; color: #788278; font-size: 10px; margin-top: 3px; overflow-wrap: anywhere; }
+        .settings-action {
+            width: 100%; display: flex; align-items: center; gap: 9px; padding: 12px 16px;
+            border: 0; background: #fff; color: #d33a3a; font-family: inherit;
+            font-size: 11px; text-align: left; cursor: pointer;
+        }
+        .settings-action:hover { background: #fff5f5; }
+        .settings-action svg { width: 15px; height: 15px; }
+        @media (max-width: 480px) { .dropdown-panel { right: -4px; width: 310px; } }
 
         /* =========================
 
@@ -1485,9 +1465,18 @@
             }
 
             .search-top {
+                display: flex;
+                width: min(180px, 32vw);
+                height: 32px;
+            }
 
-                display: none;
+            .top-right {
+                gap: 7px;
+            }
 
+            .top-icon {
+                width: 34px;
+                height: 34px;
             }
 
             .content {
@@ -1711,38 +1700,72 @@
 
                     </div>
 
-                    <div class="top-icon">
+                    @php
+                        // Ambil notifikasi Laravel jika tabel notifications sudah tersedia.
+                        $headerNotifications = collect();
+                        $headerUnreadCount = 0;
 
-                        <i data-lucide="bell"></i>
+                        if (auth()->check() && \Illuminate\Support\Facades\Schema::hasTable('notifications')) {
+                            $headerNotifications = auth()->user()->notifications()->latest()->take(5)->get();
+                            $headerUnreadCount = auth()->user()->unreadNotifications()->count();
+                        }
+                    @endphp
 
-                        <span class="notification-dot"></span>
+                    <!-- DROPDOWN NOTIFIKASI -->
+                    <div class="top-dropdown-wrap" data-dropdown>
+                        <button type="button" class="top-icon" data-dropdown-button
+                            aria-label="Buka notifikasi" aria-expanded="false">
+                            <i data-lucide="bell"></i>
+                            @if ($headerUnreadCount > 0)
+                                <span class="notification-dot"></span>
+                            @endif
+                        </button>
 
+                        <div class="dropdown-panel" role="dialog" aria-label="Notifikasi terbaru">
+                            <div class="dropdown-heading">
+                                <strong>Notifikasi</strong>
+                                <small>{{ $headerUnreadCount }} belum dibaca</small>
+                            </div>
+                            <div class="dropdown-list">
+                                @forelse ($headerNotifications as $notification)
+                                    <div class="notification-item">
+                                        <div class="notification-symbol"><i data-lucide="clipboard-list"></i></div>
+                                        <div class="notification-copy">
+                                            <strong>{{ data_get($notification->data, 'title', data_get($notification->data, 'judul', 'Notifikasi baru')) }}</strong>
+                                            <p>{{ data_get($notification->data, 'message', data_get($notification->data, 'pesan', data_get($notification->data, 'body', 'Ada pembaruan pada sistem kebun.'))) }}</p>
+                                            <time>{{ $notification->created_at?->diffForHumans() }}</time>
+                                        </div>
+                                    </div>
+                                @empty
+                                    <div class="dropdown-empty">
+                                        <i data-lucide="bell-off"></i><br>
+                                        Belum ada notifikasi terbaru.
+                                    </div>
+                                @endforelse
+                            </div>
+                        </div>
                     </div>
 
-                    <div class="top-icon">
-
-                        <i data-lucide="settings"></i>
-
-                    </div>
-
-                    <div class="profile-avatar">
-
-                        @php
-
-                            $name = Auth::user()->name ?? 'Pemilik Kebun';
-
-                            $initials = collect(explode(' ', $name))
-
-                                ->map(fn($word) => strtoupper(substr($word, 0, 1)))
-
-                                ->take(2)
-
-                                ->implode('');
-
-                        @endphp
-
-                        {{ $initials }}
-
+                    <!-- DROPDOWN PENGATURAN -->
+                    <div class="top-dropdown-wrap" data-dropdown>
+                        <button type="button" class="top-icon" data-dropdown-button
+                            aria-label="Buka pengaturan" aria-expanded="false">
+                            <i data-lucide="settings"></i>
+                        </button>
+                        <div class="dropdown-panel" role="menu" aria-label="Pengaturan akun">
+                            <div class="dropdown-heading"><strong>Pengaturan</strong></div>
+                            <div class="settings-account">
+                                <strong>{{ auth()->user()->name ?? 'Pengguna' }}</strong>
+                                <span>{{ auth()->user()->email ?? '' }}</span>
+                                <span>Role: {{ ucfirst(auth()->user()->role ?? 'pengguna') }}</span>
+                            </div>
+                            <form method="POST" action="{{ route('logout') }}">
+                                @csrf
+                                <button type="submit" class="settings-action">
+                                    <i data-lucide="log-out"></i> Keluar dari akun
+                                </button>
+                            </form>
+                        </div>
                     </div>
 
                 </div>
@@ -2149,6 +2172,46 @@
     <script>
 
         lucide.createIcons();
+
+        // DROPDOWN NOTIFIKASI DAN PENGATURAN
+        document.querySelectorAll('[data-dropdown-button]').forEach((button) => {
+            button.addEventListener('click', (event) => {
+                event.stopPropagation();
+                const currentDropdown = button.closest('[data-dropdown]');
+                const wasOpen = currentDropdown.classList.contains('is-open');
+
+                document.querySelectorAll('[data-dropdown].is-open').forEach((dropdown) => {
+                    dropdown.classList.remove('is-open');
+                    const trigger = dropdown.querySelector('[data-dropdown-button]');
+                    if (trigger) trigger.setAttribute('aria-expanded', 'false');
+                });
+
+                if (!wasOpen) {
+                    currentDropdown.classList.add('is-open');
+                    button.setAttribute('aria-expanded', 'true');
+                }
+            });
+        });
+
+        document.addEventListener('click', (event) => {
+            if (!event.target.closest('[data-dropdown]')) {
+                document.querySelectorAll('[data-dropdown].is-open').forEach((dropdown) => {
+                    dropdown.classList.remove('is-open');
+                    const trigger = dropdown.querySelector('[data-dropdown-button]');
+                    if (trigger) trigger.setAttribute('aria-expanded', 'false');
+                });
+            }
+        });
+
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape') {
+                document.querySelectorAll('[data-dropdown].is-open').forEach((dropdown) => {
+                    dropdown.classList.remove('is-open');
+                    const trigger = dropdown.querySelector('[data-dropdown-button]');
+                    if (trigger) trigger.setAttribute('aria-expanded', 'false');
+                });
+            }
+        });
 
         // =========================
 

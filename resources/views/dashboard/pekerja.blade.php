@@ -156,49 +156,67 @@
             gap: 15px;
         }
 
-        .user-pill {
-            border: 1px solid #d0d9cd;
-            background: #f7f8f6;
-            border-radius: 20px;
-            padding: 6px 12px;
+        .search-top {
+            width: 214px;
+            height: 40px;
+            border: 1px solid #d6ded3;
+            border-radius: 22px;
+            padding: 0 12px;
             display: flex;
             align-items: center;
-            gap: 7px;
-            font-size: 10px;
+            gap: 9px;
+            background: #f8f9f8;
         }
 
-        .user-pill svg {
-            width: 13px;
-            height: 13px;
-            color: var(--green);
+        .search-top svg {
+            width: 16px;
+            height: 16px;
+            color: #38513c;
+            flex-shrink: 0;
+        }
+
+        .search-top input {
+            width: 100%;
+            min-width: 0;
+            border: 0;
+            outline: 0;
+            background: transparent;
+            font-family: inherit;
+            font-size: 10px;
         }
 
         .top-icon {
             border: 0;
             background: transparent;
-            color: #455145;
+            color: #354237;
             cursor: pointer;
             display: flex;
+            align-items: center;
+            justify-content: center;
             padding: 3px;
         }
 
         .top-icon svg {
-            width: 17px;
-            height: 17px;
+            width: 18px;
+            height: 18px;
         }
 
         .avatar {
-            width: 28px;
-            height: 28px;
+            width: 36px;
+            height: 36px;
             border-radius: 50%;
-            background: #d9e9d4;
-            border: 1px solid #b6cdb1;
+            border: 1px solid #08752b;
+            background: #f7faf7;
+            color: #08752b;
             display: flex;
             align-items: center;
             justify-content: center;
-            color: var(--green-dark);
-            font-weight: 800;
-            font-size: 11px;
+            flex-shrink: 0;
+        }
+
+        .avatar svg {
+            width: 19px;
+            height: 19px;
         }
 
         .content {
@@ -614,9 +632,14 @@
                 gap: 7px;
             }
 
-            .user-pill {
-                max-width: 110px;
-                overflow: hidden;
+            .search-top {
+                width: 125px;
+                height: 36px;
+            }
+
+            .avatar {
+                width: 32px;
+                height: 32px;
             }
 
             .content {
@@ -717,10 +740,10 @@
             <div class="topbar-title">Dashboard Pekerja</div>
 
             <div class="topbar-right">
-                <div class="user-pill">
-                    <i data-lucide="user-round"></i>
-                    <span>{{ $namaPekerja }}</span>
-                </div>
+                <label class="search-top">
+                    <i data-lucide="search"></i>
+                    <input type="search" id="topSearch" placeholder="Search tasks...">
+                </label>
 
                 <button class="top-icon" type="button" aria-label="Notifikasi"
                     onclick="alert('Belum ada notifikasi baru.')">
@@ -733,7 +756,7 @@
                 </button>
 
                 <div class="avatar" title="{{ $namaPekerja }}">
-                    {{ strtoupper(substr($namaPekerja, 0, 1)) }}
+                    <i data-lucide="user-round"></i>
                 </div>
             </div>
         </header>
@@ -912,9 +935,13 @@
         let currentPage = 1;
 
         function renderTable() {
-            const filteredRows = allRows.filter(row =>
-                currentFilter === 'semua' || row.dataset.status === currentFilter
-            );
+            const searchTerm = (document.getElementById('topSearch')?.value || '').toLowerCase().trim();
+
+            const filteredRows = allRows.filter(row => {
+                const matchesStatus = currentFilter === 'semua' || row.dataset.status === currentFilter;
+                const matchesSearch = row.innerText.toLowerCase().includes(searchTerm);
+                return matchesStatus && matchesSearch;
+            });
 
             const total = filteredRows.length;
             const totalPages = Math.max(1, Math.ceil(total / perPage));
@@ -940,6 +967,14 @@
             prevBtn.style.opacity = currentPage <= 1 ? '0.4' : '1';
             nextBtn.disabled = currentPage >= totalPages;
             nextBtn.style.opacity = currentPage >= totalPages ? '0.4' : '1';
+        }
+
+        const topSearch = document.getElementById('topSearch');
+        if (topSearch) {
+            topSearch.addEventListener('input', function () {
+                currentPage = 1;
+                renderTable();
+            });
         }
 
         filterButton.addEventListener('click', function () {

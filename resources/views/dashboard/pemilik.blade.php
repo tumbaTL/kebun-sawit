@@ -264,151 +264,127 @@
         }
 
         /* =====================================================
-
-           HEADER
-
+           HEADER - MODERN CLEAN
         ===================================================== */
 
         .topbar {
-
-            height: 63px;
-
+            min-height: 62px;
             background: #ffffff;
-
-            border-bottom: 1px solid #d8ddd8;
-
+            border-bottom: 1px solid #e5eae5;
             display: flex;
-
             align-items: center;
-
             justify-content: space-between;
+            padding: 0 28px;
+            gap: 20px;
+            flex-shrink: 0;
+        }
 
-            padding: 0 20px 0 17px;
-
+        .page-heading {
+            min-width: 0;
         }
 
         .page-title {
-
-            color: #086b22;
-
+            color: #117232;
             font-size: 18px;
-
             font-weight: 700;
-
-            line-height: 1.15;
-
+            line-height: 1.3;
             letter-spacing: -0.4px;
+            margin-left: 0;
+            transform: translateX(-6px);
+        }
 
-            margin-left: 6px;
-
+        .page-subtitle {
+            color: #858d85;
+            font-size: 11px;
+            font-weight: 400;
+            margin-top: 3px;
         }
 
         .top-right {
-
             display: flex;
-
             align-items: center;
-
-            gap: 19px;
-
+            gap: 12px;
+            flex-shrink: 0;
         }
 
         .top-icon {
-
-            color: #4e564f;
-
+            width: 38px;
+            height: 38px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
             position: relative;
-
+            border-radius: 10px;
+            background: #f4f7f4;
+            color: #4e594f;
             cursor: pointer;
+            transition: all .2s ease;
+        }
 
+        .top-icon:hover {
+            background: #e9f4e9;
+            color: #167a37;
         }
 
         .top-icon svg {
-
-            width: 16px;
-
-            height: 16px;
-
+            width: 19px;
+            height: 19px;
+            stroke-width: 1.8;
         }
 
         .notification-dot {
-
-            width: 5px;
-
-            height: 5px;
-
-            background: #dc1717;
-
+            width: 7px;
+            height: 7px;
+            background: #e32929;
+            border: 1.5px solid #ffffff;
             border-radius: 50%;
-
             position: absolute;
+            right: 8px;
+            top: 7px;
+        }
 
-            right: 1px;
-
-            top: 0;
-
+        .profile-divider {
+            width: 1px;
+            height: 35px;
+            background: #e5eae5;
+            margin: 0 5px;
         }
 
         .profile {
-
             display: flex;
-
             align-items: center;
-
-            gap: 8px;
-
-            padding-left: 2px;
-
+            gap: 10px;
+            padding-left: 3px;
         }
 
         .profile-avatar {
-
-            width: 28px;
-
-            height: 28px;
-
+            width: 42px;
+            height: 42px;
+            min-width: 42px;
             border-radius: 50%;
-
-            background: #0b6e25;
-
-            color: white;
-
+            background: #087c32;
+            color: #ffffff;
             display: flex;
-
             align-items: center;
-
             justify-content: center;
-
-            font-size: 10px;
-
-            font-weight: 600;
-
-            border: 2px solid #d8ead7;
-
+            font-size: 12px;
+            font-weight: 700;
+            border: 2px solid #dceee0;
         }
 
         .profile-info {
-
-            line-height: 1.3;
-
+            display: none;
         }
 
         .profile-name {
-
-            font-size: 10.5px;
-
+            font-size: 13px;
             font-weight: 600;
-
-            color: #292d29;
-
+            color: #292f29;
         }
 
         .profile-role {
-
-            font-size: 9.5px;
-
-            color: #777;
-
+            font-size: 11px;
+            color: #858d85;
         }
 
         /* =====================================================
@@ -1271,15 +1247,60 @@
             }
 
             .topbar {
+                min-height: 75px;
+                padding: 0 12px;
+                gap: 8px;
+            }
 
-                padding: 0 10px;
+            .page-title {
+                font-size: 18px;
+            }
 
+            .page-subtitle {
+                font-size: 9px;
+            }
+
+            .top-right {
+                gap: 7px;
+            }
+
+            .top-icon {
+                width: 34px;
+                height: 34px;
+            }
+
+            .profile-divider {
+                display: none !important;
+            }
+
+            .profile {
+                gap: 5px;
+            }
+
+            .profile-avatar {
+                width: 36px;
+                height: 36px;
+                min-width: 36px;
+            }
+
+            .profile-name {
+                font-size: 10px;
+            }
+
+            .profile-role {
+                font-size: 9px;
             }
 
             .profile-info {
+                display: block;
+            }
 
-                display: none;
+            @media (max-width: 400px) {
 
+                .page-subtitle,
+                .profile-info {
+                    display: none;
+                }
             }
 
             .activity-card {
@@ -1294,6 +1315,12 @@
 
             }
 
+        }
+
+        /* HILANGKAN AVATAR DAN GARIS PROFIL */
+        .profile,
+        .profile-divider {
+            display: none !important;
         }
     </style>
 
@@ -1456,66 +1483,25 @@
 
             <header class="topbar">
 
-                <div class="page-title">
-
-                    Dashboard
-
+                <!-- JUDUL DAN SUBJUDUL -->
+                <div class="page-heading">
+                    <div class="page-title">
+                        Dashboard
+                    </div>
                 </div>
 
+                <!-- BAGIAN KANAN -->
                 <div class="top-right">
 
+                    <!-- NOTIFIKASI -->
                     <div class="top-icon">
-
                         <i data-lucide="bell"></i>
-
                         <span class="notification-dot"></span>
-
                     </div>
 
+                    <!-- PENGATURAN -->
                     <div class="top-icon">
-
                         <i data-lucide="settings"></i>
-
-                    </div>
-
-                    <div class="profile">
-
-                        <div class="profile-avatar">
-
-                            @php
-
-                                $name = Auth::user()->name ?? 'Pemilik Kebun';
-
-                                $initials = collect(explode(' ', $name))
-
-                                    ->map(fn($word) => strtoupper(substr($word, 0, 1)))
-
-                                    ->take(2)
-
-                                    ->implode('');
-
-                            @endphp
-
-                            {{ $initials }}
-
-                        </div>
-
-                        <div class="profile-info">
-
-                            <div class="profile-name">
-
-                                {{ $name }}
-
-                            </div>
-
-                            <div class="profile-role">
-
-                                {{ auth()->user()->role === 'staf' ? 'Staf Kebun' : (auth()->user()->role === 'pemilik' ? 'Pemilik Kebun' : ucfirst(auth()->user()->role)) }}
-
-                            </div>
-
-                        </div>
-
                     </div>
 
                 </div>
