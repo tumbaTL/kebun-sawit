@@ -1075,16 +1075,6 @@
 
         }
 
-        .filter-icon {
-
-            width: 14px;
-
-            height: 14px;
-
-            color: #4d574e;
-
-        }
-
         .table-wrapper {
 
             width: 100%;
@@ -1323,6 +1313,40 @@
 
                 padding-right: 14px;
 
+            }
+
+        }
+
+        @media (max-width: 600px) {
+
+            .history-header {
+                gap: 10px;
+                padding: 0 12px;
+            }
+
+            .history-title {
+                font-size: 12px;
+                min-width: 0;
+            }
+
+            .history-search {
+                width: min(220px, 48vw);
+                flex-shrink: 0;
+            }
+
+        }
+
+        @media (max-width: 420px) {
+
+            .history-header {
+                align-items: flex-start;
+                flex-direction: column;
+                height: auto;
+                padding: 12px;
+            }
+
+            .history-search {
+                width: 100%;
             }
 
         }
@@ -1823,13 +1847,6 @@
         @endphp
 
         <div class="top-right">
-            <!-- PENCARIAN -->
-            <label class="search-top" for="maintenance-search">
-                <i data-lucide="search"></i>
-                <input type="search" id="maintenance-search" placeholder="Cari data..."
-                    aria-label="Cari riwayat perawatan">
-            </label>
-
             <!-- NOTIFIKASI -->
             <div class="dropdown-wrapper" id="notificationWrapper">
                 <button type="button" class="top-icon" id="notificationButton" aria-label="Buka notifikasi"
@@ -2168,7 +2185,11 @@
 
                         <h2 class="history-title"><i data-lucide="history"></i><span>History Perawatan</span></h2>
 
-                        <i data-lucide="list-filter" class="filter-icon" title="Gunakan pencarian di bagian atas"></i>
+                        <label class="search-top history-search" for="maintenance-search">
+                            <i data-lucide="search"></i>
+                            <input type="search" id="maintenance-search" placeholder="Cari history perawatan..."
+                                aria-label="Cari history perawatan">
+                        </label>
 
                     </div>
 

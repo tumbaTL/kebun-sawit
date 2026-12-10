@@ -26,7 +26,6 @@
 
 
     <style>
-
         :root {
 
             --green: #08752b;
@@ -206,109 +205,494 @@
         }
 
         .topbar {
-            height: 52px;
+            height: 62px;
             background: #fff;
             border-bottom: 1px solid var(--border);
             display: flex;
             align-items: center;
             justify-content: space-between;
-            padding: 0 22px;
+            padding: 0 28px;
+            gap: 16px;
         }
 
         .topbar-title {
-            font-size: 13px;
+            font-size: 16px;
             font-weight: 700;
-            color: #126524;
+            color: #117232;
+            line-height: 1.3;
+            letter-spacing: -.3px;
+            transform: translateX(-6px);
             white-space: nowrap;
         }
 
         .topbar-right {
             display: flex;
             align-items: center;
-            gap: 15px;
+            justify-content: flex-end;
+            gap: 12px;
+            flex-shrink: 0;
         }
-
-
-
-        .search-top {
-
-            width: 172px;
-
-            height: 32px;
-
-            border: 1px solid var(--border);
-
-            border-radius: 20px;
-
-            display: flex;
-
-            align-items: center;
-
-            gap: 10px;
-
-            padding: 0 12px;
-
-            color: #596259;
-
-            background: #f8f9f8;
-
-        }
-
-
-
-        .search-top input {
-
-            width: 100%;
-
-            min-width: 0;
-
-            border: none;
-
-            outline: none;
-
-            background: transparent;
-
-            font-size: 9px;
-
-        }
-
-
 
         .top-icon {
-
-            color: #404840;
-
-            font-size: 14px;
-
+            width: 38px;
+            height: 38px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            border: 0;
+            border-radius: 10px;
+            padding: 0;
+            background: #f4f7f4;
+            color: #4e594f;
             cursor: pointer;
-
+            font-family: inherit;
+            transition: background .2s ease, color .2s ease;
         }
 
+        .top-icon:hover {
+            background: #e9f4e9;
+            color: #167a37;
+        }
 
+        .top-icon svg {
+            width: 19px;
+            height: 19px;
+            color: currentColor;
+            stroke-width: 1.8;
+        }
+
+        .top-icon:focus-visible {
+            outline: 2px solid #16803b;
+            outline-offset: 3px;
+        }
+
+        .notification-dot {
+            width: 7px;
+            height: 7px;
+            background: #e32929;
+            border: 1.5px solid #fff;
+            border-radius: 50%;
+            position: absolute;
+            right: 8px;
+            top: 7px;
+        }
 
         .avatar {
-
-            width: 27px;
-
-            height: 27px;
-
-            border: 1px solid var(--green);
-
+            width: 38px;
+            height: 38px;
             border-radius: 50%;
-
-            background: #eaf5eb;
-
-            display: grid;
-
-            place-items: center;
-
-            color: var(--green);
-
-            overflow: hidden;
-
+            border: 1px solid var(--green-dark);
+            background: #f7faf7;
+            color: var(--green-dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
         }
 
+        .avatar svg {
+            width: 19px;
+            height: 19px;
+        }
 
+        .dropdown-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .dropdown-panel {
+            position: absolute;
+            top: calc(100% + 12px);
+            right: 0;
+            z-index: 2000;
+            display: none;
+            width: 350px;
+            max-width: calc(100vw - 24px);
+            overflow: hidden;
+            background: #fff;
+            border: 1px solid #e0e7e0;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(20, 55, 25, .14);
+        }
+
+        .dropdown-panel.show {
+            display: block;
+            animation: dashboardDropdownIn .16s ease-out;
+        }
+
+        @keyframes dashboardDropdownIn {
+            from {
+                opacity: 0;
+                transform: translateY(-5px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .dropdown-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 14px 16px;
+            border-bottom: 1px solid #edf1ed;
+        }
+
+        .dropdown-header strong {
+            display: block;
+            color: #263329;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .dropdown-header small {
+            display: block;
+            margin-top: 3px;
+            color: #7c877d;
+            font-size: 9px;
+        }
+
+        .notification-header-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-shrink: 0;
+        }
+
+        .text-action {
+            border: 0;
+            padding: 3px 0;
+            background: transparent;
+            color: #08751b;
+            font-family: inherit;
+            font-size: 9px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .text-action:hover {
+            text-decoration: underline;
+        }
+
+        .text-action:disabled {
+            opacity: .45;
+            cursor: default;
+            text-decoration: none;
+        }
+
+        .clear-action {
+            color: #c43b3b;
+        }
+
+        .notification-list {
+            max-height: 330px;
+            overflow-y: auto;
+        }
+
+        .notification-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            width: 100%;
+            padding: 13px 15px;
+            border: 0;
+            border-bottom: 1px solid #f0f3f0;
+            background: #fff;
+            color: inherit;
+            text-align: left;
+            font-family: inherit;
+            cursor: pointer;
+            transition: background .18s ease;
+        }
+
+        .notification-item:last-of-type {
+            border-bottom: 0;
+        }
+
+        .notification-item:hover {
+            background: #f5faf5;
+        }
+
+        .notification-item.is-read {
+            background: #fafbfa;
+        }
+
+        .notification-item.is-read .notification-content strong,
+        .notification-item.is-read .notification-content small {
+            color: #929a92;
+        }
+
+        .notification-item.is-dismissed {
+            display: none;
+        }
+
+        .notification-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px;
+            height: 32px;
+            min-width: 32px;
+            border-radius: 9px;
+        }
+
+        .notification-icon svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        .urgent-icon {
+            color: #d83232;
+            background: #fff0ef;
+        }
+
+        .schedule-icon {
+            color: #167a37;
+            background: #edf7ee;
+        }
+
+        .notification-content {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .notification-content strong {
+            display: block;
+            margin-bottom: 3px;
+            color: #303830;
+            font-size: 10.5px;
+            font-weight: 600;
+        }
+
+        .notification-content small {
+            display: block;
+            color: #687268;
+            font-size: 9.5px;
+            line-height: 1.5;
+        }
+
+        .notification-content .notification-time {
+            margin-top: 4px;
+            color: #16803b;
+            font-size: 9px;
+        }
+
+        .unread-indicator {
+            width: 7px;
+            height: 7px;
+            min-width: 7px;
+            margin-top: 4px;
+            border-radius: 50%;
+            background: #e32929;
+        }
+
+        .notification-item.is-read .unread-indicator {
+            visibility: hidden;
+        }
+
+        .notification-empty {
+            padding: 26px 16px;
+            color: #7b857b;
+            text-align: center;
+        }
+
+        .notification-empty[hidden] {
+            display: none !important;
+        }
+
+        .notification-empty svg {
+            display: block;
+            width: 25px;
+            height: 25px;
+            margin: 0 auto 8px;
+            color: #91a091;
+        }
+
+        .notification-empty strong {
+            display: block;
+            margin-bottom: 4px;
+            color: #596359;
+            font-size: 10.5px;
+        }
+
+        .notification-empty small {
+            font-size: 9px;
+        }
+
+        .settings-panel {
+            width: 300px;
+        }
+
+        .settings-option {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 14px 16px;
+            border-bottom: 1px solid #edf1ed;
+        }
+
+        .settings-option strong {
+            display: block;
+            color: #303830;
+            font-size: 10.5px;
+            font-weight: 600;
+        }
+
+        .settings-option small {
+            display: block;
+            margin-top: 3px;
+            color: #788278;
+            font-size: 9px;
+        }
+
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 37px;
+            height: 21px;
+            flex-shrink: 0;
+            cursor: pointer;
+        }
+
+        .switch input {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            opacity: 0;
+        }
+
+        .switch-slider {
+            position: absolute;
+            inset: 0;
+            border-radius: 20px;
+            background: #cbd3cb;
+            transition: background .2s ease;
+        }
+
+        .switch-slider::before {
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            background: #fff;
+            content: "";
+            transition: transform .2s ease;
+        }
+
+        .switch input:checked+.switch-slider {
+            background: #16803b;
+        }
+
+        .switch input:checked+.switch-slider::before {
+            transform: translateX(16px);
+        }
+
+        .switch input:focus-visible+.switch-slider {
+            outline: 2px solid #16803b;
+            outline-offset: 3px;
+        }
+
+        .settings-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 12px 16px;
+        }
+
+        .settings-footer button {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            border: 0;
+            padding: 3px 0;
+            background: transparent;
+            color: #c43b3b;
+            font-family: inherit;
+            font-size: 9.5px;
+            cursor: pointer;
+        }
+
+        .settings-footer button:hover {
+            text-decoration: underline;
+        }
+
+        .settings-footer button svg {
+            width: 13px;
+            height: 13px;
+        }
+
+        .settings-footer small {
+            color: #899189;
+            font-size: 8px;
+            text-align: right;
+        }
+
+        /* Pengaturan tampilan ringkas dan pengurangan animasi */
+        .main.compact-mode .content {
+            padding: 14px;
+        }
+
+        .main.compact-mode .stat-card {
+            min-height: 74px;
+            padding: 12px 14px;
+        }
+
+        .main.compact-mode .stats {
+            margin-bottom: 14px;
+        }
+
+        .main.compact-mode td {
+            padding-top: 11px;
+            padding-bottom: 11px;
+        }
+
+        .main.reduce-motion *,
+        .main.reduce-motion *::before,
+        .main.reduce-motion *::after {
+            scroll-behavior: auto !important;
+            animation: none !important;
+            transition: none !important;
+        }
+
+        @media (max-width: 600px) {
+            .topbar {
+                height: 56px;
+                padding: 0 12px;
+                gap: 8px;
+            }
+
+            .topbar-title {
+                font-size: 12px;
+                transform: none;
+            }
+
+            .topbar-right {
+                gap: 7px;
+            }
+
+            .top-icon {
+                width: 34px;
+                height: 34px;
+            }
+
+            .dropdown-panel {
+                position: fixed;
+                top: 72px;
+                right: 12px;
+                left: 80px;
+                width: auto;
+                max-width: 340px;
+            }
+        }
 
         .content {
             padding: 24px 20px 35px;
@@ -1029,7 +1413,6 @@
             }
 
         }
-
     </style>
 
     <link rel="stylesheet" href="{{ asset('css/staff-background.css') }}">
@@ -1044,6 +1427,12 @@
 
     @php
         $tasks = $tasks ?? [];
+        $jumlahTugasHeader = isset($totalTugas)
+            ? (int) $totalTugas
+            : (is_countable($tasks) ? count($tasks) : 0);
+        $jumlahTerlambatHeader = isset($terlambat)
+            ? (int) $terlambat
+            : collect($tasks)->where('status', 'Urgent')->count();
     @endphp
 
 
@@ -1067,7 +1456,7 @@
             </a>
 
             <a href="{{ route('pekerja.laporan-pekerjaan') }}"
-               class="{{ request()->routeIs('pekerja.laporan-pekerjaan') ? 'active' : '' }}">
+                class="{{ request()->routeIs('pekerja.laporan-pekerjaan') ? 'active' : '' }}">
                 <i data-lucide="file-text"></i>
                 <span>Laporan Pekerjaan</span>
             </a>
@@ -1080,7 +1469,7 @@
             </a>
 
             <a href="{{ route('logout') }}" class="logout"
-               onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
+                onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
                 <i data-lucide="log-out"></i>
                 <span>Logout</span>
             </a>
@@ -1091,22 +1480,124 @@
         </div>
     </aside>
 
-    <main class="main">         
+    <main class="main">
 
         <header class="topbar">
             <div class="topbar-title">Arahan Tugas</div>
 
             <div class="topbar-right">
-                <label class="search-top">
-                    <i class="fa-solid fa-magnifying-glass"></i>
-                    <input type="text" id="topSearch" placeholder="Search tasks...">
-                </label>
+                <!-- NOTIFIKASI PEKERJA -->
+                <div class="dropdown-wrapper" id="notificationWrapper">
+                    <button type="button" class="top-icon" id="notificationButton" aria-label="Buka notifikasi"
+                        aria-expanded="false" aria-controls="notificationPanel">
+                        <i data-lucide="bell"></i>
+                        <span class="notification-dot" id="notificationDot" aria-hidden="true"></span>
+                    </button>
 
-                <i class="fa-regular fa-bell top-icon" title="Notifikasi"></i>
-                <i class="fa-solid fa-gear top-icon" title="Pengaturan"></i>
+                    <section class="dropdown-panel notification-panel" id="notificationPanel"
+                        aria-label="Notifikasi terbaru" aria-hidden="true">
+                        <div class="dropdown-header">
+                            <div>
+                                <strong>Notifikasi</strong>
+                                <small>Informasi tugas terbaru untuk Anda</small>
+                            </div>
+                            <div class="notification-header-actions">
+                                <button type="button" class="text-action" id="markAllRead">Tandai dibaca</button>
+                                <button type="button" class="text-action clear-action"
+                                    id="clearNotifications">Bersihkan</button>
+                            </div>
+                        </div>
 
-                <div class="avatar">
-                    <i class="fa-regular fa-user"></i>
+                        <div class="notification-list" id="notificationList">
+                            @if ((int) $jumlahTerlambatHeader > 0)
+                                <button type="button" class="notification-item"
+                                    data-notification-id="tugas-terlambat-{{ now()->format('Y-m-d') }}-{{ (int) $jumlahTerlambatHeader }}">
+                                    <span class="notification-icon urgent-icon">
+                                        <i data-lucide="alert-triangle"></i>
+                                    </span>
+                                    <span class="notification-content">
+                                        <strong>Tugas terlambat</strong>
+                                        <small>Ada {{ number_format($jumlahTerlambatHeader) }} tugas yang perlu segera
+                                            diselesaikan.</small>
+                                        <small class="notification-time">Perlu perhatian</small>
+                                    </span>
+                                    <span class="unread-indicator" aria-label="Belum dibaca"></span>
+                                </button>
+                            @endif
+
+                            @if ((int) $jumlahTugasHeader > 0)
+                                <button type="button" class="notification-item"
+                                    data-notification-id="tugas-hari-ini-{{ now()->format('Y-m-d') }}-{{ (int) $jumlahTugasHeader }}">
+                                    <span class="notification-icon schedule-icon">
+                                        <i data-lucide="clipboard-list"></i>
+                                    </span>
+                                    <span class="notification-content">
+                                        <strong>Tugas ditugaskan</strong>
+                                        <small>Anda memiliki {{ number_format($jumlahTugasHeader) }} tugas dalam daftar
+                                            arahan.</small>
+                                        <small class="notification-time">Daftar tugas Anda</small>
+                                    </span>
+                                    <span class="unread-indicator" aria-label="Belum dibaca"></span>
+                                </button>
+                            @endif
+
+                            <div class="notification-empty" id="notificationEmpty" hidden>
+                                <i data-lucide="bell-off"></i>
+                                <strong>Tidak ada notifikasi baru</strong>
+                                <small>Semua informasi tugas sudah dibaca atau dibersihkan.</small>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+                <!-- PENGATURAN -->
+                <div class="dropdown-wrapper" id="settingsWrapper">
+                    <button type="button" class="top-icon" id="settingsButton" aria-label="Buka pengaturan"
+                        aria-expanded="false" aria-controls="settingsPanel">
+                        <i data-lucide="settings"></i>
+                    </button>
+
+                    <section class="dropdown-panel settings-panel" id="settingsPanel" aria-label="Pengaturan tampilan"
+                        aria-hidden="true">
+                        <div class="dropdown-header">
+                            <div>
+                                <strong>Pengaturan</strong>
+                                <small>Sesuaikan tampilan halaman arahan tugas</small>
+                            </div>
+                        </div>
+
+                        <div class="settings-option">
+                            <div>
+                                <strong>Tampilan ringkas</strong>
+                                <small>Mengurangi jarak dan tinggi komponen</small>
+                            </div>
+                            <label class="switch" for="compactMode">
+                                <input type="checkbox" id="compactMode">
+                                <span class="switch-slider"></span>
+                            </label>
+                        </div>
+
+                        <div class="settings-option">
+                            <div>
+                                <strong>Kurangi animasi</strong>
+                                <small>Mematikan efek gerak pada halaman</small>
+                            </div>
+                            <label class="switch" for="reduceMotion">
+                                <input type="checkbox" id="reduceMotion">
+                                <span class="switch-slider"></span>
+                            </label>
+                        </div>
+
+                        <div class="settings-footer">
+                            <button type="button" id="resetSettings">
+                                <i data-lucide="rotate-ccw"></i>
+                                Reset pengaturan
+                            </button>
+                            <small id="settingsSavedMessage" role="status" aria-live="polite">
+                                Pengaturan tersimpan otomatis di browser ini.
+                            </small>
+                        </div>
+                    </section>
                 </div>
             </div>
         </header>
@@ -1114,9 +1605,9 @@
 
 
         <section class="content">
-
             @if (session('success'))
-                <div style="margin-top:12px; padding:10px 14px; border-radius:8px; background:#e1f3e3; border:1px solid #08752b; color:#08752b; font-size:11px; font-weight:600;">
+                <div
+                    style="margin-top:12px; padding:10px 14px; border-radius:8px; background:#e1f3e3; border:1px solid #08752b; color:#08752b; font-size:11px; font-weight:600;">
                     {{ session('success') }}
                 </div>
             @endif
@@ -1202,38 +1693,11 @@
             <section class="task-panel">
 
                 <div class="filter-bar">
-
-                    <label class="task-search">
-
+                    <label class="task-search" for="jenisTugasSearch" aria-label="Cari berdasarkan jenis tugas">
                         <i class="fa-solid fa-magnifying-glass"></i>
-
-                        <input type="text" id="taskSearch" placeholder="Search by Task Name or ID...">
-
+                        <input type="search" id="jenisTugasSearch" placeholder="Cari jenis tugas..." autocomplete="off">
                     </label>
-
-
-
-                    <span class="filter-label">Filter Status:</span>
-
-
-
-                    <div class="filter-buttons">
-
-                        <button type="button" class="filter-button active" data-status="All">All Tasks</button>
-
-                        <button type="button" class="filter-button" data-status="Pending">Pending</button>
-
-                        <button type="button" class="filter-button" data-status="In Progress">In Progress</button>
-
-                        <button type="button" class="filter-button" data-status="Completed">Completed</button>
-
-                        <button type="button" class="filter-button" data-status="Urgent">Urgent</button>
-
-                    </div>
-
                 </div>
-
-
 
                 <div class="table-wrap">
 
@@ -1345,10 +1809,12 @@
 
                                     <td>
                                         @if (($task['raw_status'] ?? '') === 'Belum Dimulai')
-                                            <form action="{{ route('pekerja.arahan-tugas.start', $task['raw_id']) }}" method="POST" style="margin:0;">
+                                            <form action="{{ route('pekerja.arahan-tugas.start', $task['raw_id']) }}"
+                                                method="POST" style="margin:0;">
                                                 @csrf
                                                 @method('PATCH')
-                                                <button type="submit" class="detail-button" style="background:#08752b; color:#fff;">
+                                                <button type="submit" class="detail-button"
+                                                    style="background:#08752b; color:#fff;">
                                                     Mulai
                                                 </button>
                                             </form>
@@ -1392,7 +1858,6 @@
                     <div class="pagination">
 
                         <button class="page-button" type="button" aria-label="Halaman sebelumnya"
-
                             onclick="changePage(-1)">
 
                             <i class="fa-solid fa-chevron-left"></i>
@@ -1406,7 +1871,6 @@
                         <button class="page-button" type="button" data-page="3">3</button>
 
                         <button class="page-button" type="button" aria-label="Halaman berikutnya"
-
                             onclick="changePage(1)">
 
                             <i class="fa-solid fa-chevron-right"></i>
@@ -1426,154 +1890,282 @@
 
 
     <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            if (window.lucide) {
+                window.lucide.createIcons();
+            }
 
-        const taskRows = Array.from(document.querySelectorAll('.task-row'));
+            const main = document.querySelector('.main');
 
-        const taskSearch = document.getElementById('taskSearch');
+            // =========================================
+            // DROPDOWN NOTIFIKASI DAN PENGATURAN
+            // =========================================
+            const notificationButton = document.getElementById('notificationButton');
+            const notificationPanel = document.getElementById('notificationPanel');
+            const settingsButton = document.getElementById('settingsButton');
+            const settingsPanel = document.getElementById('settingsPanel');
 
-        const topSearch = document.getElementById('topSearch');
+            function closeDropdowns() {
+                if (notificationPanel) {
+                    notificationPanel.classList.remove('show');
+                    notificationPanel.setAttribute('aria-hidden', 'true');
+                }
+                if (settingsPanel) {
+                    settingsPanel.classList.remove('show');
+                    settingsPanel.setAttribute('aria-hidden', 'true');
+                }
+                if (notificationButton) notificationButton.setAttribute('aria-expanded', 'false');
+                if (settingsButton) settingsButton.setAttribute('aria-expanded', 'false');
+            }
 
-        const filterButtons = document.querySelectorAll('.filter-button');
+            if (notificationButton && notificationPanel) {
+                notificationButton.addEventListener('click', function (event) {
+                    event.stopPropagation();
+                    const shouldOpen = !notificationPanel.classList.contains('show');
+                    closeDropdowns();
+                    if (shouldOpen) {
+                        notificationPanel.classList.add('show');
+                        notificationPanel.setAttribute('aria-hidden', 'false');
+                        notificationButton.setAttribute('aria-expanded', 'true');
+                    }
+                });
+            }
 
-        const pageButtons = document.querySelectorAll('.page-button[data-page]');
+            if (settingsButton && settingsPanel) {
+                settingsButton.addEventListener('click', function (event) {
+                    event.stopPropagation();
+                    const shouldOpen = !settingsPanel.classList.contains('show');
+                    closeDropdowns();
+                    if (shouldOpen) {
+                        settingsPanel.classList.add('show');
+                        settingsPanel.setAttribute('aria-hidden', 'false');
+                        settingsButton.setAttribute('aria-expanded', 'true');
+                    }
+                });
+            }
 
-        const emptyRow = document.getElementById('emptyRow');
-
-        const taskCount = document.getElementById('taskCount');
-
-
-
-        let selectedStatus = 'All';
-
-        let currentPage = 1;
-
-
-
-        function filterTasks() {
-
-            const keyword = taskSearch.value.trim().toLowerCase();
-
-            const topKeyword = topSearch.value.trim().toLowerCase();
-
-            const combinedKeyword = [keyword, topKeyword].filter(Boolean).join(' ');
-
-
-
-            let visibleCount = 0;
-
-
-
-            taskRows.forEach(row => {
-
-                const matchesText = row.textContent.toLowerCase().includes(combinedKeyword);
-
-                const rowStatus = row.dataset.status;
-
-                const matchesStatus = selectedStatus === 'All'
-
-                    || rowStatus === selectedStatus;
-
-
-
-                const visible = matchesText && matchesStatus;
-
-                row.style.display = visible ? '' : 'none';
-
-
-
-                if (visible) visibleCount++;
-
+            document.addEventListener('click', function (event) {
+                if (!event.target.closest('.dropdown-wrapper')) closeDropdowns();
             });
 
-
-
-            emptyRow.style.display = visibleCount === 0 ? '' : 'none';
-
-            taskCount.textContent = `Showing ${visibleCount} of ${taskRows.length} tasks`;
-
-        }
-
-
-
-        taskSearch.addEventListener('input', filterTasks);
-
-        topSearch.addEventListener('input', filterTasks);
-
-
-
-        filterButtons.forEach(button => {
-
-            button.addEventListener('click', () => {
-
-                selectedStatus = button.dataset.status;
-
-
-
-                filterButtons.forEach(item => item.classList.remove('active'));
-
-                button.classList.add('active');
-
-
-
-                filterTasks();
-
+            document.addEventListener('keydown', function (event) {
+                if (event.key === 'Escape') closeDropdowns();
             });
 
+            // =========================================
+            // NOTIFIKASI PEKERJA
+            // Preferensi baca/disembunyikan sama dengan Dashboard Pekerja.
+            // =========================================
+            const notificationItems = Array.from(
+                document.querySelectorAll('#notificationList [data-notification-id]')
+            );
+            const notificationDot = document.getElementById('notificationDot');
+            const notificationEmpty = document.getElementById('notificationEmpty');
+            const markAllReadButton = document.getElementById('markAllRead');
+            const clearNotificationsButton = document.getElementById('clearNotifications');
+
+            const READ_KEY = 'sihombing_pekerja_dashboard_read_notifications_v1';
+            const DISMISSED_KEY = 'sihombing_pekerja_dashboard_dismissed_notifications_v1';
+
+            function readStoredArray(key) {
+                try {
+                    const value = JSON.parse(localStorage.getItem(key) || '[]');
+                    return Array.isArray(value) ? value : [];
+                } catch (error) {
+                    return [];
+                }
+            }
+
+            function storeArray(key, value) {
+                try {
+                    localStorage.setItem(key, JSON.stringify(value));
+                } catch (error) {
+                    console.warn('Preferensi notifikasi tidak dapat disimpan:', error);
+                }
+            }
+
+            function updateNotificationDisplay() {
+                const readIds = readStoredArray(READ_KEY);
+                const dismissedIds = readStoredArray(DISMISSED_KEY);
+                let visibleCount = 0;
+                let unreadCount = 0;
+
+                notificationItems.forEach(function (item) {
+                    const id = item.dataset.notificationId;
+                    const isDismissed = dismissedIds.includes(id);
+                    const isRead = readIds.includes(id);
+
+                    item.classList.toggle('is-dismissed', isDismissed);
+                    item.classList.toggle('is-read', isRead);
+                    item.setAttribute('aria-pressed', isRead ? 'true' : 'false');
+
+                    if (!isDismissed) {
+                        visibleCount++;
+                        if (!isRead) unreadCount++;
+                    }
+                });
+
+                if (notificationDot) notificationDot.style.display = unreadCount > 0 ? 'block' : 'none';
+                if (notificationEmpty) notificationEmpty.hidden = visibleCount > 0;
+                if (markAllReadButton) markAllReadButton.disabled = unreadCount === 0;
+                if (clearNotificationsButton) clearNotificationsButton.disabled = visibleCount === 0;
+
+                if (window.lucide) window.lucide.createIcons();
+            }
+
+            notificationItems.forEach(function (item) {
+                item.addEventListener('click', function () {
+                    const id = item.dataset.notificationId;
+                    const readIds = readStoredArray(READ_KEY);
+                    if (!readIds.includes(id)) readIds.push(id);
+                    storeArray(READ_KEY, readIds);
+                    updateNotificationDisplay();
+                });
+            });
+
+            if (markAllReadButton) {
+                markAllReadButton.addEventListener('click', function () {
+                    const readIds = readStoredArray(READ_KEY);
+                    notificationItems.forEach(function (item) {
+                        const id = item.dataset.notificationId;
+                        if (!readIds.includes(id)) readIds.push(id);
+                    });
+                    storeArray(READ_KEY, readIds);
+                    updateNotificationDisplay();
+                });
+            }
+
+            if (clearNotificationsButton) {
+                clearNotificationsButton.addEventListener('click', function () {
+                    const dismissedIds = readStoredArray(DISMISSED_KEY);
+                    notificationItems.forEach(function (item) {
+                        const id = item.dataset.notificationId;
+                        if (!dismissedIds.includes(id)) dismissedIds.push(id);
+                    });
+                    storeArray(DISMISSED_KEY, dismissedIds);
+                    updateNotificationDisplay();
+                });
+            }
+
+            updateNotificationDisplay();
+
+            // =========================================
+            // PENGATURAN TAMPILAN
+            // Preferensi sama dengan Dashboard Pekerja.
+            // =========================================
+            const compactMode = document.getElementById('compactMode');
+            const reduceMotion = document.getElementById('reduceMotion');
+            const resetSettingsButton = document.getElementById('resetSettings');
+            const SETTINGS_KEY = 'sihombing_pekerja_dashboard_settings_v1';
+
+            function getSettings() {
+                try {
+                    const value = JSON.parse(localStorage.getItem(SETTINGS_KEY) || '{}');
+                    return value && typeof value === 'object' ? value : {};
+                } catch (error) {
+                    return {};
+                }
+            }
+
+            function applySettings(settings) {
+                if (!main || !compactMode || !reduceMotion) return;
+                compactMode.checked = settings.compact === true;
+                reduceMotion.checked = settings.reduceMotion === true;
+                main.classList.toggle('compact-mode', compactMode.checked);
+                main.classList.toggle('reduce-motion', reduceMotion.checked);
+            }
+
+            function saveSettings() {
+                const settings = {
+                    compact: compactMode.checked,
+                    reduceMotion: reduceMotion.checked
+                };
+                try {
+                    localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
+                } catch (error) {
+                    console.warn('Pengaturan tidak dapat disimpan:', error);
+                }
+                applySettings(settings);
+            }
+
+            applySettings(getSettings());
+            if (compactMode) compactMode.addEventListener('change', saveSettings);
+            if (reduceMotion) reduceMotion.addEventListener('change', saveSettings);
+
+            if (resetSettingsButton) {
+                resetSettingsButton.addEventListener('click', function () {
+                    try {
+                        localStorage.removeItem(SETTINGS_KEY);
+                    } catch (error) {
+                        console.warn('Pengaturan tidak dapat direset:', error);
+                    }
+                    applySettings({});
+                });
+            }
+
+            // =========================================
+            // PENCARIAN KHUSUS KOLOM JENIS / NAMA TUGAS
+            // =========================================
+            const taskRows = Array.from(document.querySelectorAll('.task-row'));
+            const taskSearch = document.getElementById('jenisTugasSearch');
+            const emptyRow = document.getElementById('emptyRow');
+            const taskCount = document.getElementById('taskCount');
+
+            function filterTasks() {
+                const keyword = (taskSearch?.value || '').toLocaleLowerCase('id').trim();
+                let visibleCount = 0;
+
+                taskRows.forEach(function (row) {
+                    const taskName = (row.querySelector('.task-name')?.textContent || '')
+                        .toLocaleLowerCase('id')
+                        .trim();
+                    const visible = taskName.includes(keyword);
+                    row.style.display = visible ? '' : 'none';
+                    if (visible) visibleCount++;
+                });
+
+                if (emptyRow) emptyRow.style.display = visibleCount === 0 ? '' : 'none';
+                if (taskCount) {
+                    taskCount.textContent = `Showing ${visibleCount} of ${taskRows.length} tasks`;
+                }
+            }
+
+            if (taskSearch) taskSearch.addEventListener('input', filterTasks);
+
+            // Nomor halaman dipertahankan seperti tampilan sebelumnya.
+            const pageButtons = document.querySelectorAll('.page-button[data-page]');
+            let currentPage = 1;
+
+            function setPage(page) {
+                currentPage = Math.max(1, Math.min(3, page));
+                pageButtons.forEach(function (button) {
+                    button.classList.toggle('active', Number(button.dataset.page) === currentPage);
+                });
+            }
+
+            document.querySelectorAll('.page-button[data-page]').forEach(function (button) {
+                button.addEventListener('click', function () {
+                    setPage(Number(button.dataset.page));
+                });
+            });
+
+            const paginationButtons = document.querySelectorAll('.page-button[aria-label]');
+            if (paginationButtons.length >= 2) {
+                paginationButtons[0].addEventListener('click', function () {
+                    setPage(currentPage - 1);
+                });
+                paginationButtons[paginationButtons.length - 1].addEventListener('click', function () {
+                    setPage(currentPage + 1);
+                });
+            }
+
+            filterTasks();
         });
-
-
-
-        function changePage(direction) {
-
-            const nextPage = Math.max(1, Math.min(3, currentPage + direction));
-
-            setPage(nextPage);
-
-        }
-
-
-
-        function setPage(page) {
-
-            currentPage = page;
-
-
-
-            pageButtons.forEach(button => {
-
-                button.classList.toggle(
-
-                    'active',
-
-                    Number(button.dataset.page) === currentPage
-
-                );
-
-            });
-
-        }
-
-
-
-        pageButtons.forEach(button => {
-
-            button.addEventListener('click', () => {
-
-                setPage(Number(button.dataset.page));
-
-            });
-
-        });
-
-
-
-        filterTasks();
-
     </script>
 
 
 
-<script>
+    <script>
         if (window.lucide) lucide.createIcons();
     </script>
 </body>

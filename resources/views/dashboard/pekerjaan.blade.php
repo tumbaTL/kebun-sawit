@@ -190,24 +190,17 @@
 
         }
 
-        /* Label Data Pohon & Lokasi selalu satu baris, baik aktif maupun tidak */
+        /* Samakan label Data Pohon & Lokasi dengan halaman lain */
         .menu-item.menu-item-pohon-lokasi {
-            gap: 7px;
-            padding-left: 12px;
-            padding-right: 6px;
-        }
-
-        .menu-item.menu-item-pohon-lokasi svg {
-            width: 16px;
-            min-width: 16px;
-            flex: 0 0 16px;
+            gap: 12px;
         }
 
         .menu-item.menu-item-pohon-lokasi span {
+            display: inline-block;
             min-width: 0;
-            white-space: nowrap;
+            white-space: normal;
+            line-height: 1.3;
             font-size: 11.5px;
-            letter-spacing: -0.1px;
         }
 
         /* =========================
@@ -1978,7 +1971,7 @@
 
                         <i data-lucide="map"></i>
 
-                        <span>Data Pohon &amp; Lokasi</span>
+                        <span>Data Pohon &amp;<br>Lokasi</span>
 
                     </a>
 
