@@ -345,8 +345,8 @@
         }
 
         .search-top svg {
-            width: 15px;
-            height: 15px;
+            width: 13px;
+            height: 13px;
             color: #414841;
             flex-shrink: 0;
         }
